@@ -287,3 +287,5 @@ body.nvhc-menu-open { overflow: hidden; }
 /* Elementor 4 container variables override plain rules; enforce DS container width + gutters. */
 .nvhc-page--elementor .e-con.nvhc-el-section { padding-left: var(--nvhc-gutter) !important; padding-right: var(--nvhc-gutter) !important; }
 .nvhc-page--elementor .e-con.nvhc-el-section > .e-con-inner { box-sizing: border-box; width: 100% !important; max-width: var(--nvhc-container) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+/* Demo-label icon drawn in CSS: the "ⓘ" glyph is missing from common system fonts (tofu box). */
+.nvhc-demo-label::before { content: "i"; display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border: 2px solid currentColor; border-radius: 50%; font: 700 .8em/1 Georgia, serif; vertical-align: .05em; }
