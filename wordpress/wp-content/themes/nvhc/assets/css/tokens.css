@@ -1,39 +1,65 @@
-/* NVHC provisional design tokens — docs/design-system.md §3.
- * PROVISIONAL, pending NVHC approval. Not official brand standards. */
+/* NVHC Design System V2 "High Desert" — docs/design-system.md.
+ * PROVISIONAL, pending NVHC approval. Not official brand standards. (V1: docs/design-system-v1.md)
+ * Fonts: self-hosted, SIL OFL 1.1, licence + source verified (safeguard S-3) — see assets/fonts/README.md. */
+
+@font-face {
+	font-family: "Plus Jakarta Sans";
+	src: url("../fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2");
+	font-weight: 600 800;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Public Sans";
+	src: url("../fonts/public-sans-regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Public Sans";
+	src: url("../fonts/public-sans-bold.woff2") format("woff2");
+	font-weight: 600 700;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
-	/* Brand: brown */
-	--nvhc-brown-900: #3A2718;
-	--nvhc-brown-800: #4A3020;
-	--nvhc-brown-700: #6B462E;
-	--nvhc-brown-50: #F7F0E8;
-	/* Brand: green */
-	--nvhc-green-800: #33571A;
-	--nvhc-green-700: #3F6B21;
-	--nvhc-green-500: #98BA57; /* decorative only */
-	--nvhc-green-300: #AAB66B; /* decorative only */
-	--nvhc-green-200: #C9D99A;
-	--nvhc-green-50: #F3F6EA;
-	/* Accents */
-	--nvhc-gold-700: #7A5A12;
-	--nvhc-gold-500: #B78D25; /* non-text only */
-	--nvhc-gold-100: #F6E7B5;
-	--nvhc-gold-50: #FBF4DF;
-	--nvhc-yellow-300: #E8D96A; /* on dark only */
-	--nvhc-yellow-200: #F2E58A;
-	/* Neutrals */
-	--nvhc-text: #2B2118;
-	--nvhc-text-secondary: #5C4D40;
-	--nvhc-text-placeholder: #6E6052;
-	--nvhc-border-strong: #8C7B6B;
-	--nvhc-border-subtle: #E6DDD0;
-	--nvhc-stone: #F2ECE3;
-	--nvhc-sand: #FAF7F2;
+	/* Pine (primary + dark surfaces) */
+	--nvhc-pine-950: #081F1B;
+	--nvhc-pine-800: #08513F;
+	--nvhc-pine-700: #0B6B57;
+	--nvhc-pine-600: #0F735E;
+	--nvhc-mint: #DDEFE6;
+	--nvhc-mist-100: #E3F1EA;
+	/* Ink + neutrals */
+	--nvhc-ink: #0E2A25;
+	--nvhc-text: #22332F;
+	--nvhc-text-secondary: #4A5D57;
+	--nvhc-text-placeholder: #62736D;
+	--nvhc-border-strong: #7E918A;
+	--nvhc-border-subtle: #DCE6E1;
+	/* Backgrounds */
 	--nvhc-white: #FFFFFF;
-	--nvhc-cream: #F7F0E8;
-	--nvhc-muted-on-dark: #D9CBB8;
+	--nvhc-linen: #F8F5EF;
+	--nvhc-mist: #F1F7F3;
+	--nvhc-fog: #EEF1F0;
+	/* Accents */
+	--nvhc-gold-500: #E7AE3A; /* fills with ink text; decorative on light. Never text on white. */
+	--nvhc-gold-400: #F0C25E; /* accent text + focus on dark */
+	--nvhc-gold-300: #F6D488; /* decorative on hero */
+	--nvhc-gold-800: #855A0B; /* eyebrow text on light */
+	--nvhc-gold-100: #FCEFD2;
+	--nvhc-terra-700: #A9472F;
+	--nvhc-terra-800: #8B3824;
+	--nvhc-blush: #FBEEE8;
+	/* On-dark text */
+	--nvhc-on-dark: #D9E7E1;
+	--nvhc-muted-on-dark: #A9C2B8;
 	/* Status */
 	--nvhc-critical-900: #7F1D1D;
-	--nvhc-critical-800: #9B1C1C;
+	--nvhc-critical-800: #A61B1B;
 	--nvhc-critical-600: #B42318;
 	--nvhc-critical-50: #FDECEA;
 	--nvhc-warning-700: #A16207;
@@ -43,15 +69,23 @@
 	--nvhc-demo-600: #7C4DAA;
 	--nvhc-demo-50: #F3ECFA;
 
-	/* Typography: system stack until Mulish licence/source is verified (S-3) */
-	--nvhc-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	/* Semantic roles */
+	--nvhc-primary: var(--nvhc-pine-700);
+	--nvhc-primary-hover: var(--nvhc-pine-800);
+	--nvhc-heading: var(--nvhc-ink);
+	--nvhc-donate: var(--nvhc-terra-700);
+	--nvhc-donate-hover: var(--nvhc-terra-800);
+
+	/* Typography */
+	--nvhc-font-head: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--nvhc-font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 	--nvhc-fs-body: 1.125rem;
 	--nvhc-fs-small: 1rem;
-	--nvhc-fs-lead: clamp(1.25rem, 1.15rem + .4vw, 1.375rem);
-	--nvhc-fs-h1: clamp(2.25rem, 1.8rem + 1.9vw, 3rem);
-	--nvhc-fs-h2: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
-	--nvhc-fs-h3: clamp(1.375rem, 1.3rem + .4vw, 1.625rem);
-	--nvhc-fs-h4: 1.25rem;
+	--nvhc-fs-lead: clamp(1.25rem, 1.15rem + .4vw, 1.3125rem);
+	--nvhc-fs-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+	--nvhc-fs-h2: clamp(1.75rem, 1.45rem + 1.1vw, 2.125rem);
+	--nvhc-fs-h3: clamp(1.25rem, 1.18rem + .3vw, 1.375rem);
+	--nvhc-fs-h4: 1.1875rem;
 
 	/* Spacing (4px base) */
 	--nvhc-space-1: .25rem; --nvhc-space-2: .5rem; --nvhc-space-3: .75rem; --nvhc-space-4: 1rem;
@@ -64,28 +98,28 @@
 	--nvhc-container-narrow: 760px;
 	--nvhc-gutter: 1rem;
 
-	/* Shape, elevation */
-	--nvhc-radius-sm: 6px; --nvhc-radius-md: 10px; --nvhc-radius-lg: 16px; --nvhc-radius-pill: 999px;
-	--nvhc-shadow-sm: 0 1px 2px rgba(43,33,24,.06), 0 1px 3px rgba(43,33,24,.08);
-	--nvhc-shadow-md: 0 4px 12px rgba(43,33,24,.10);
-	--nvhc-shadow-lg: 0 12px 32px rgba(43,33,24,.14);
-	--nvhc-focus: 3px solid var(--nvhc-brown-800);
-	--nvhc-motion: 180ms ease-out;
+	/* Shape + elevation (soft, pine-tinted) */
+	--nvhc-radius-sm: 12px; --nvhc-radius-md: 14px; --nvhc-radius-lg: 20px; --nvhc-radius-xl: 28px; --nvhc-radius-pill: 999px;
+	--nvhc-shadow-sm: 0 1px 2px rgba(14,42,37,.05), 0 6px 18px rgba(14,42,37,.06);
+	--nvhc-shadow-md: 0 2px 4px rgba(14,42,37,.06), 0 14px 32px rgba(14,42,37,.10);
+	--nvhc-shadow-lg: 0 18px 44px rgba(14,42,37,.16);
+	--nvhc-shadow-btn: 0 6px 16px rgba(11,107,87,.24);
+	--nvhc-focus: 3px solid var(--nvhc-ink);
+	--nvhc-motion: 160ms ease-out;
 }
 @media (min-width: 30em) { :root { --nvhc-gutter: 1.5rem; } }
 @media (min-width: 64em) { :root { --nvhc-gutter: 2rem; } }
 @media (prefers-reduced-motion: reduce) { :root { --nvhc-motion: 0ms; } }
 
-/* Astra global palette mapped to the provisional tokens (DS §8). Astra's own button/link/heading
-   defaults (e.g. button:hover/focus) use these variables; without this they render Astra blue. */
+/* Astra global palette mapped to V2 (Astra defaults such as button:hover/focus use these). */
 :root {
-	--ast-global-color-0: #3F6B21; /* primary: green-700 */
-	--ast-global-color-1: #33571A; /* hover: green-800 */
-	--ast-global-color-2: #2B2118; /* headings */
-	--ast-global-color-3: #2B2118; /* body text */
-	--ast-global-color-4: #FFFFFF; /* Astra site background: white (not stone) */
-	--ast-global-color-5: #FFFFFF; /* white */
-	--ast-global-color-6: #FAF7F2; /* sand */
-	--ast-global-color-7: #3A2718; /* brown-900 */
-	--ast-global-color-8: #5C4D40; /* text-secondary */
+	--ast-global-color-0: #0B6B57; /* primary */
+	--ast-global-color-1: #08513F; /* hover */
+	--ast-global-color-2: #0E2A25; /* headings */
+	--ast-global-color-3: #22332F; /* body text */
+	--ast-global-color-4: #FFFFFF; /* site background */
+	--ast-global-color-5: #FFFFFF;
+	--ast-global-color-6: #F8F5EF; /* linen */
+	--ast-global-color-7: #081F1B; /* pine 950 */
+	--ast-global-color-8: #4A5D57; /* secondary text */
 }

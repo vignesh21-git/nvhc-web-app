@@ -1,0 +1,4 @@
+# Third-party licence texts are kept verbatim (upstream trailing whitespace preserved).
+wordpress/wp-content/themes/nvhc/assets/fonts/OFL-*.txt -whitespace
+# Font binaries
+*.woff2 binary

@@ -15,21 +15,21 @@ h1, h2, h3, h4, h5, h6, .entry-content h1, .entry-content h2, .entry-content h3 
 	color: var(--nvhc-text);
 	margin: 0 0 var(--nvhc-space-4);
 }
-h1, .nvhc-h1 { font-size: var(--nvhc-fs-h1); font-weight: 800; line-height: 1.15; color: var(--nvhc-brown-700); }
-h2, .nvhc-h2 { font-size: var(--nvhc-fs-h2); font-weight: 800; line-height: 1.2; color: var(--nvhc-brown-700); }
+h1, .nvhc-h1 { font-size: var(--nvhc-fs-h1); font-weight: 800; line-height: 1.15; color: var(--nvhc-heading); }
+h2, .nvhc-h2 { font-size: var(--nvhc-fs-h2); font-weight: 800; line-height: 1.2; color: var(--nvhc-heading); }
 h3, .nvhc-h3 { font-size: var(--nvhc-fs-h3); font-weight: 700; line-height: 1.25; }
 h4 { font-size: var(--nvhc-fs-h4); font-weight: 700; line-height: 1.3; }
 h5 { font-size: 1.125rem; font-weight: 700; }
 h6 { font-size: 1rem; font-weight: 700; color: var(--nvhc-text-secondary); }
 p { margin: 0 0 1em; }
 .nvhc-lead { font-size: var(--nvhc-fs-lead); line-height: 1.5; }
-.nvhc-eyebrow { font-size: .9375rem; font-weight: 700; letter-spacing: .04em; color: var(--nvhc-gold-700); margin-bottom: var(--nvhc-space-2); display: block; }
+.nvhc-eyebrow { font-size: .9375rem; font-weight: 700; letter-spacing: .04em; color: var(--nvhc-gold-800); margin-bottom: var(--nvhc-space-2); display: block; }
 .nvhc-prose { max-width: 70ch; }
 
 /* Links: underlined in content (SC 1.4.1) */
-a { color: var(--nvhc-green-700); text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
-a:hover { color: var(--nvhc-green-800); text-decoration-thickness: 2px; }
-a:visited { color: var(--nvhc-green-800); }
+a { color: var(--nvhc-primary); text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+a:hover { color: var(--nvhc-primary-hover); text-decoration-thickness: 2px; }
+a:visited { color: var(--nvhc-primary-hover); }
 
 /* Focus: always visible, never removed */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -37,7 +37,7 @@ a:visited { color: var(--nvhc-green-800); }
 	outline-offset: 2px;
 	box-shadow: none;
 }
-.nvhc-on-dark :where(a, button, input, select, summary):focus-visible { outline-color: var(--nvhc-yellow-300); }
+.nvhc-on-dark :where(a, button, input, select, summary):focus-visible { outline-color: var(--nvhc-gold-400); }
 
 /* Containers */
 .nvhc-container { width: 100%; max-width: calc(var(--nvhc-container) + 2 * var(--nvhc-gutter)); margin-inline: auto; padding-inline: var(--nvhc-gutter); }
@@ -46,10 +46,10 @@ a:visited { color: var(--nvhc-green-800); }
 .nvhc-main { padding-block: var(--nvhc-space-6) var(--nvhc-space-8); }
 .nvhc-section { padding-block: var(--nvhc-space-7); }
 @media (min-width: 64em) { .nvhc-section { padding-block: var(--nvhc-space-9); } }
-.nvhc-bg-sand { background: var(--nvhc-sand); }
-.nvhc-bg-stone { background: var(--nvhc-stone); }
-.nvhc-bg-green { background: var(--nvhc-green-50); }
-.nvhc-bg-brown { background: var(--nvhc-brown-50); }
+.nvhc-bg-sand { background: var(--nvhc-linen); }
+.nvhc-bg-stone { background: var(--nvhc-fog); }
+.nvhc-bg-green { background: var(--nvhc-mist); }
+.nvhc-bg-brown { background: var(--nvhc-blush); }
 
 /* Astra overrides: our templates control layout */
 .ast-page-builder-template .site-content > .ast-container { display: block; max-width: none; padding: 0; }
@@ -57,22 +57,22 @@ a:visited { color: var(--nvhc-green-800); }
 
 /* Utilities */
 .screen-reader-text:not(:focus) { clip: rect(1px,1px,1px,1px); clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; position: absolute !important; white-space: nowrap; }
-.skip-link:focus { position: fixed; top: .5rem; left: .5rem; z-index: 100000; background: var(--nvhc-white); color: var(--nvhc-brown-900); padding: .75rem 1rem; outline: var(--nvhc-focus); border-radius: var(--nvhc-radius-md); clip: auto; clip-path: none; width: auto; height: auto; }
+.skip-link:focus { position: fixed; top: .5rem; left: .5rem; z-index: 100000; background: var(--nvhc-white); color: var(--nvhc-pine-950); padding: .75rem 1rem; outline: var(--nvhc-focus); border-radius: var(--nvhc-radius-md); clip: auto; clip-path: none; width: auto; height: auto; }
 img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
 /* Focus must win over Astra's `outline: none` rules (found by automated focus test). */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-	outline: 3px solid var(--nvhc-brown-800) !important;
+	outline: 3px solid var(--nvhc-ink) !important;
 	outline-offset: 2px !important;
 }
 .nvhc-on-dark a:focus-visible, .nvhc-on-dark button:focus-visible, .nvhc-alert--critical a:focus-visible, .nvhc-alert--critical button:focus-visible {
-	outline-color: var(--nvhc-yellow-300) !important;
+	outline-color: var(--nvhc-gold-400) !important;
 }
-.skip-link:focus, .skip-link:focus-visible { outline: 3px solid var(--nvhc-brown-800) !important; outline-offset: 2px !important; }
+.skip-link:focus, .skip-link:focus-visible { outline: 3px solid var(--nvhc-ink) !important; outline-offset: 2px !important; }
 /* In-page skip link ("Skip to results"): hidden until focused, then a visible button-like link. */
 .nvhc-skip { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-.nvhc-skip:focus, .nvhc-skip:focus-visible { position: static; left: auto; width: auto; height: auto; overflow: visible; display: inline-block; margin-bottom: 1rem; padding: .75rem 1rem; background: var(--nvhc-white); color: var(--nvhc-brown-900); border: 2px solid var(--nvhc-brown-800); border-radius: var(--nvhc-radius-md); outline: 3px solid var(--nvhc-brown-800) !important; outline-offset: 2px !important; }
+.nvhc-skip:focus, .nvhc-skip:focus-visible { position: static; left: auto; width: auto; height: auto; overflow: visible; display: inline-block; margin-bottom: 1rem; padding: .75rem 1rem; background: var(--nvhc-white); color: var(--nvhc-pine-950); border: 2px solid var(--nvhc-ink); border-radius: var(--nvhc-radius-md); outline: 3px solid var(--nvhc-ink) !important; outline-offset: 2px !important; }
 /* Focus indicator must appear instantly: inherited transitions (e.g. Elementor link styles) were
    animating the outline from currentColor, leaving a near-invisible ring for ~200ms (found by S-1 test). */
 :focus-visible { transition: none !important; }

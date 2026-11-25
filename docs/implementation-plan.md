@@ -1,6 +1,7 @@
 # NVHC Website: Implementation Plan (Phase 3)
 
 **Status:** Planning document, **awaiting approval**. Nothing described here has been built.
+**Design-system section references ("DS §n") in this plan point to V1 (`design-system-v1.md`)**, which still defines component behaviour; V2 (`design-system.md`) replaces colours, fonts and finishes. DS §n references in this plan are kept as written.
 **Sources of truth:** `CLAUDE.md`, `information-architecture.md` (IA), `technical-architecture.md` (TA), `development-roadmap.md` (RM), `open-decisions.md` (OD), `design-system.md` (DS). If this plan conflicts with one of them, that document wins, and this plan gets corrected.
 
 Labels: **[R x]** confirmed RFP/Q&A requirement · **[AP]** approved proposal · **[P]** proposed in this plan, awaiting approval · **[A]** unresolved (ID in OD) · **[ENV]** verified fact about the dev environment.
@@ -592,6 +593,13 @@ This records where the build differs from §1–§9, so the plan stays consisten
   - Donate losing its button style in the mobile menu
   - contradictory "0 results" wording when synonyms matched
 - How evaluators view the demo is still D-T1.
+
+**Design System V2 (25 Nov, evening; R-16):**
+- Presentation-only re-skin: new tokens, a V2 layer in `components.css`, self-hosted OFL fonts with preload, the home hero section class, and the Elementor kit colours.
+- Found while testing:
+  - The hero needed a **solid fallback colour** under its gradient: without one, contrast tools (and browsers without gradient support) fall through to white.
+  - Empty shortcode sections are now hidden.
+- All suites pass (a11y 114, review 36×2, security 23, relationships 29).
 
 **Not yet done:**
 - ~~MariaDB run (B-1)~~ **done 25 Nov:** `tests/mariadb-compat.sh` on MariaDB 11.4.5, 29/29 plus finder parity (limitations in `open-decisions.md` B-1)

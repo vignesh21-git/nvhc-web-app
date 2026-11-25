@@ -1,13 +1,13 @@
 # NVHC Website Demo: Handover (25 Nov 2026)
 
-**Branch:** `feature/phase3-build`, 13 commits ahead of `main`. **Not merged**; `main` stays at `522dcab` until review.
+**Branch:** `feature/phase3-build`, 14 commits ahead of `main`. **Not merged**; `main` stays at `522dcab` until review.
 **Demo URL:** http://localhost:8080 (through VS Code port forwarding from the SNA Labs host). Admin: `/wp-admin/`; credentials are in `.admin-credentials` (mode 600, not in git).
-**Status:** working demo. Design, copy and demo data are **provisional, pending NVHC approval**.
+**Status:** working demo with **Design System V2 "High Desert"** (`design-system.md`; V1 kept in `design-system-v1.md`). Design, copy and demo data are **provisional, pending NVHC approval**.
 
 ## 1. Completed features
 | Area | What works (tested) |
 |---|---|
-| Child theme `nvhc` (Astra 4.14.3) | Provisional design tokens; system fonts; text wordmark (no logo artwork); Astra header, footer and title banners replaced through Astra's own filters |
+| Child theme `nvhc` (Astra 4.14.3) | **Design System V2** tokens (pine/ink, Nevada gold, terracotta; white/linen/mist sections); **self-hosted Plus Jakarta Sans + Public Sans** (OFL, licence and source verified); welcoming dark-pine home hero; pill buttons, soft shadows; text wordmark (no logo artwork); Astra header, footer and title banners replaced through Astra's own filters |
 | Header and navigation | Desktop and mobile header; utility row; Donate (secondary) and Request an Appointment (primary) buttons; dropdowns open on click/Enter and close with Esc; mobile menu with Donate first and focus kept inside; works without JS |
 | Global components | Site alert banner (dismissible unless critical); breadcrumbs; footer with donate band; Español entry point |
 | Content model `nvhc-core` | Providers, Locations, Services, Site alerts; native fields with validation; relationships entered once (one row per link) with cleanup on delete; capabilities for admins and editors; NVHC settings page (Settings API) |
@@ -72,7 +72,7 @@
 | `npm run test:a11y` (Playwright + axe) | **114/114**: axe WCAG 2.x A/AA (21 pages × 2 sizes); 78 rendered default/hover/focus states; 320 px reflow; keyboard and Esc; no-JS finders; focus visibility; Spanish-length text; brand-colour regression; performance budgets |
 | `tests/security.sh` | **23/23** |
 | `tests/relationships.php` | **29/29 on SQLite and on MariaDB 11.4.5** (`tests/mariadb-compat.sh`); finder results identical on both |
-| Performance (local dev server, mobile; indicative) | LCP about 0.12–0.15 s; CLS 0.055; Home 625 KB / 23 requests; finders about 385 KB / 9 requests; 0 web fonts; 0 third-party hosts |
+| Performance (local dev server, mobile; indicative) | LCP about 0.1–0.35 s; CLS ≤ 0.029; Home about 730 KB / 26 requests; finders about 490 KB / 12 requests (incl. about 95 KB self-hosted fonts); 0 third-party hosts |
 | PHP error log during all runs | Clean (only WP-CLI "broken pipe" notices from piped CLI commands) |
 
 **Known limitations:**

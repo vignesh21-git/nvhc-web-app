@@ -49,13 +49,13 @@
 
 ## 3. Design system questions (unresolved)
 
-These come from `design-system.md` §10. All brand choices stay **provisional** until NVHC approves them.
+These come from `design-system-v1.md` §10 (V1, now history); V2 open items are in `design-system.md` §6. All brand choices stay **provisional** until NVHC approves them.
 
 | ID | Question | Owner | Related | Blocks |
 |---|---|---|---|---|
 | DS-1 | **Official logo files** (vector SVG or EPS) and usage rules (clear space, minimum size, versions for dark backgrounds). The website PNG is only 256×102 px. Until they arrive, a **temporary text-based wordmark** is used (safeguard S-2). | NVHC | D-N9 | Final header and footer branding |
 | DS-2 | Does the **RFP's logo artwork** match the website logo? It isn't included in our requirements brief. | Team, then NVHC | D-N9 | Final logo choice |
-| DS-3 | **Brand colours and fonts:** confirm, replace or adjust the provisional palette and Mulish | NVHC | D-N9 | Final tokens (provisional tokens may be used meanwhile) |
+| DS-3 | **Brand colours and fonts:** confirm, replace or adjust the provisional palette and fonts. *(Now V2 palette + Plus Jakarta Sans / Public Sans, R-16; still provisional.)* | NVHC | D-N9 | Final tokens (provisional tokens may be used meanwhile) |
 | DS-4 | **Photography:** existing NVHC photo library and licensing, or approval of a stock or illustration approach | NVHC | [R 10] | Hero and section imagery |
 | DS-5 | **Icon set:** approve an open-source SVG set; its licence must be disclosed | Team | [R 8] | Icon implementation |
 | DS-6 | **Demo-data label colour** (purple, deliberately off-brand): confirm | Team | — | Demo label styling |
@@ -84,9 +84,10 @@ These come from `design-system.md` §10. All brand choices stay **provisional** 
 | R-7 | Demo services | Family Medicine, Dental, Behavioral Health, Pharmacy only | 25 Nov 2026 |
 | R-8 | Sitemap | v2 approved as the baseline | 25 Nov 2026 |
 | R-9 | Existing PDFs | Not assumed to become online forms; handling decided in discovery | 25 Nov 2026 |
-| R-10 | Design system | `design-system.md` approved as the **provisional baseline and approved for development**. All brand choices (colours, fonts, logo, copy) stay **provisional pending NVHC approval** (DS-1 to DS-8 remain open). Implementation safeguards S-1 to S-3 are recorded in `design-system.md` §0. | 25 Nov 2026 |
+| R-10 | Design system | `design-system.md` (now `design-system-v1.md`, superseded by V2 under R-16) approved as the **provisional baseline and approved for development**. All brand choices (colours, fonts, logo, copy) stay **provisional pending NVHC approval** (DS-1 to DS-8 remain open). Implementation safeguards S-1 to S-3 are recorded in `design-system-v1.md` §0. | 25 Nov 2026 |
 | R-11 | D-T4: field storage | **Native WordPress fields** (`register_post_meta()` + meta boxes); **no ACF**. Recommendation adopted unchanged. | 25 Nov 2026 |
 | R-12 | Git workflow | Work on a **separate feature branch** created from the baseline (`main` @ `522dcab`); **`main` stays stable**. **Milestone commits only after the user reviews and approves each milestone**; nothing is committed without that approval. | 25 Nov 2026 |
 | R-13 | IP-1: automated browser testing (raised in `implementation-plan.md` §0) | **Approved:** install Playwright and axe **locally in the project only, never globally**. Dependency manifests and lockfiles (`package.json`, `package-lock.json`) are **tracked in git**; browser binaries and generated test artefacts (reports, results, screenshots, traces) are **excluded**. Installation happens only after the M0 review. | 25 Nov 2026 |
 | R-14 | IP-2: site-settings storage (raised in `implementation-plan.md` §0) | **Approved:** use the **WordPress Settings API** for the configurable main phone number and the MyChart, Careers and Donate URLs, with validation, sanitising and output escaping. Empty values hide the related link; no invented URLs. | 25 Nov 2026 |
 | R-15 | Implementation plan | `implementation-plan.md` **approved** subject to R-11 to R-14 and these safeguards: (1) **during M2, test relationship storage on both SQLite and MySQL** (create, update, delete, lookup); (2) **no unverified real location information**; (3) **D-T7, D-T2 and D-T1 stay unresolved**; (4) the 6.5–7.5 working-day estimate is **never a reason to reduce accessibility or QA scope**. Work proceeds one milestone at a time with an approval gate after each. | 25 Nov 2026 |
+| R-16 | Design System V2 "High Desert" | Team decision (25 Nov 2026): adopt V2 as the **provisional** design baseline, **pending NVHC approval**. Original palette (pine/ink, Nevada gold, desert terracotta; white, linen and mist sections), welcoming dark-pine hero, pill buttons, soft shadows. **Plus Jakarta Sans** (headings/UI) + **Public Sans** (body), self-hosted after licence and source verification (S-3; both SIL OFL 1.1; see `themes/nvhc/assets/fonts/README.md`). Apollo Hospitals used as an aesthetic reference only; nothing copied. **V1 (R-10) kept as history** in `design-system-v1.md`. Functionality, content model, finders and accessibility unchanged; all suites re-run and passing. |

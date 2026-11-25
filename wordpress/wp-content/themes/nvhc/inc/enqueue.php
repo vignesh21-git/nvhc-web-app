@@ -1,11 +1,22 @@
 <?php
 /**
- * Styles and scripts. No web fonts (system stack until safeguard S-3), no third-party scripts.
+ * Styles and scripts. Self-hosted OFL webfonts (S-3 verified; assets/fonts/README.md); no third-party scripts or CDNs.
  *
  * @package nvhc
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/** Preload the two above-the-fold webfonts (self-hosted, OFL; see assets/fonts/README.md). */
+add_action(
+	'wp_head',
+	function () {
+		foreach ( array( 'plus-jakarta-sans-latin-wght.woff2', 'public-sans-regular.woff2' ) as $font ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( NVHC_THEME_URI . '/assets/fonts/' . $font ) );
+		}
+	},
+	2
+);
 
 add_action(
 	'wp_enqueue_scripts',

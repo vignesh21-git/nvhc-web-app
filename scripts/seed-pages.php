@@ -66,7 +66,7 @@ $home = $page(
 	'',
 	0,
 	array(
-		$sec( 'nvhc-bg-sand', array( $h( 'Health care for you and your family, close to home', 'h1' ), $t( '<p class="nvhc-lead">Nevada Health Centers offers family medicine, dental care, behavioral health and pharmacy services across Nevada.</p>' ), $sc( '[nvhc_task_tiles]' ) ) ),
+		$sec( 'nvhc-hero', array( $t( '<p class="nvhc-eyebrow nvhc-eyebrow--on-dark">Community health care since 1977</p>' ), $h( 'Health care for you and your family, close to home', 'h1' ), $t( '<p class="nvhc-lead">Nevada Health Centers offers family medicine, dental care, behavioral health and pharmacy services across Nevada.</p>' ), $sc( '[nvhc_task_tiles]' ) ) ),
 		$sec( '', array( $h( 'Find care near you' ), $sc( '[nvhc_quick_find]' ) ) ),
 		$sec( 'nvhc-bg-stone', array( $h( 'Our services' ), $sc( '[nvhc_services]' ) ) ),
 		$sec( 'nvhc-bg-green', array( $h( 'Ready to make an appointment?' ), $sc( '[nvhc_appointment_options]' ) ) ),
@@ -122,6 +122,27 @@ $page( 'request-an-appointment', 'Request an Appointment', '[nvhc_appointment_op
 $page( 'contact-us', 'Contact Us', '<h2>Call us</h2><p>Appointments: [nvhc_main_phone]</p><p><a href="/locations/">Find a location</a> for the address of each health center.</p><p class="nvhc-help">Please do not send medical information through this website.</p>', 0, null, 'How to reach Nevada Health Centers.' );
 $page( 'accessibility-statement', 'Accessibility Statement', '<p>We want this website to be usable by everyone. This demonstration site is being built to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, applying WCAG 2.2 practices where feasible.</p><p>Accessibility is tested with automated tools and by hand (keyboard and screen reader). We do not rely on an accessibility overlay.</p><p>If something on this site is hard to use, please call [nvhc_main_phone] and tell us.</p><div class="nvhc-notice"><strong>Demonstration note:</strong> this statement is provisional. A formal accessibility report will be produced before launch.</div>' );
 $page( 'espanol', 'Información en español', '<div lang="es"><p class="nvhc-lead">Estamos preparando la versión en español de este sitio web.</p><p>Esta es una demostración. La traducción completa del sitio todavía no está disponible.</p><h2>Citas</h2><p>Llame al [nvhc_main_phone].</p><p><a href="/locations/">Buscar una ubicación</a> (página en inglés)</p></div><div class="nvhc-notice" lang="en"><strong>Demonstration note:</strong> the Spanish translation approach (D-T2) is not decided yet. This page is an honest entry point and needs human review before publication.</div>' );
+
+// ---- Elementor kit global colours: Design System V2 (provisional) ----
+$kit = (int) get_option( 'elementor_active_kit' );
+if ( $kit ) {
+	$ks                  = get_post_meta( $kit, '_elementor_page_settings', true );
+	$ks                  = is_array( $ks ) ? $ks : array();
+	$ks['system_colors'] = array(
+		array( '_id' => 'primary', 'title' => 'Primary (Pine 700, V2 provisional)', 'color' => '#0B6B57' ),
+		array( '_id' => 'secondary', 'title' => 'Secondary (Pine 800)', 'color' => '#08513F' ),
+		array( '_id' => 'text', 'title' => 'Text', 'color' => '#22332F' ),
+		array( '_id' => 'accent', 'title' => 'Accent (Terracotta 700, donate)', 'color' => '#A9472F' ),
+	);
+	$ks['custom_colors'] = array(
+		array( '_id' => 'nvhcink', 'title' => 'Ink', 'color' => '#0E2A25' ),
+		array( '_id' => 'nvhclinen', 'title' => 'Linen', 'color' => '#F8F5EF' ),
+		array( '_id' => 'nvhcmist', 'title' => 'Mist', 'color' => '#F1F7F3' ),
+		array( '_id' => 'nvhcgold', 'title' => 'Gold 500 (fills/decor only)', 'color' => '#E7AE3A' ),
+		array( '_id' => 'nvhcpine950', 'title' => 'Pine 950', 'color' => '#081F1B' ),
+	);
+	update_post_meta( $kit, '_elementor_page_settings', $ks );
+}
 
 // ---- Front page ----
 update_option( 'show_on_front', 'page' );
