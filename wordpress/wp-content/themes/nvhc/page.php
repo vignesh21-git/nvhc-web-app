@@ -18,7 +18,7 @@ while ( have_posts() ) :
 			<?php endif; ?>
 			<?php the_content(); ?>
 		<?php else : ?>
-			<?php nvhc_page_header( get_the_title(), has_excerpt() ? get_the_excerpt() : '' ); ?>
+			<?php nvhc_page_header( get_the_title(), has_excerpt() ? get_the_excerpt() : '', '', is_page( 'espanol' ) ? 'es' : '' ); ?>
 			<div class="nvhc-container nvhc-main">
 				<div class="nvhc-prose entry-content"><?php the_content(); ?></div>
 			</div>

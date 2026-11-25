@@ -66,6 +66,14 @@
 	} );
 	desktop.addEventListener( 'change', function () { if ( nav && nav.classList.contains( 'is-open' ) ) { setMenu( false ); } closeAllSubs(); } );
 
+	// Finder filters: on phones show results first (panel collapsed; its summary shows "Filters (n applied)"
+	// and active chips sit above the results). On desktop the panel is always open. Without JS it stays open.
+	document.querySelectorAll( 'details.nvhc-filters' ).forEach( function ( d ) {
+		var sync = function () { d.open = desktop.matches; };
+		sync();
+		desktop.addEventListener( 'change', sync );
+	} );
+
 	// Header search toggle (mobile).
 	var sBtn = document.querySelector( '.nvhc-search-toggle' );
 	var sBox = document.getElementById( 'nvhc-header-search' );

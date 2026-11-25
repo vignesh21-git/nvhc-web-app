@@ -47,7 +47,7 @@ function nvhc_breadcrumbs() {
 		if ( $crumb[1] ) {
 			echo '<li><a href="' . esc_url( $crumb[1] ) . '">' . esc_html( $crumb[0] ) . '</a></li>';
 		} else {
-			echo '<li><span aria-current="page">' . esc_html( $crumb[0] ) . '</span></li>';
+			echo '<li><span aria-current="page"' . ( is_page( 'espanol' ) ? ' lang="es"' : '' ) . '>' . esc_html( $crumb[0] ) . '</span></li>';
 		}
 	}
 	echo '</ol></nav>';

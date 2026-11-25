@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /** Render donate band (suppressed on Home, which has its own Donate section) and footer. */
 function nvhc_render_footer() {
 	$donate = nvhc_page_url( 'donate' );
-	if ( $donate && ! is_front_page() ) :
+	if ( $donate && ! is_front_page() && ! is_page( 'donate' ) ) : // Home and Donate have their own donate content.
 		?>
 		<section class="nvhc-donate-band" aria-labelledby="nvhc-donate-band-title">
 			<div class="nvhc-container nvhc-donate-band__inner">

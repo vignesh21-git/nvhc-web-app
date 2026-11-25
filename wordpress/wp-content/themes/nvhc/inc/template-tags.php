@@ -57,15 +57,15 @@ function nvhc_initials( $name ) {
 }
 
 /** Page header block with breadcrumbs, H1 and optional intro. */
-function nvhc_page_header( $title, $intro = '', $eyebrow = '' ) {
+function nvhc_page_header( $title, $intro = '', $eyebrow = '', $lang = '' ) {
 	echo '<div class="nvhc-page-header"><div class="nvhc-container">';
 	nvhc_breadcrumbs();
 	if ( $eyebrow ) {
 		echo '<span class="nvhc-eyebrow">' . esc_html( $eyebrow ) . '</span>';
 	}
-	echo '<h1>' . esc_html( $title ) . '</h1>';
+	echo '<h1' . ( $lang ? ' lang="' . esc_attr( $lang ) . '"' : '' ) . '>' . esc_html( $title ) . '</h1>';
 	if ( $intro ) {
-		echo '<p class="nvhc-lead">' . wp_kses_post( $intro ) . '</p>';
+		echo '<p class="nvhc-lead"' . ( $lang ? ' lang="' . esc_attr( $lang ) . '"' : '' ) . '>' . wp_kses_post( $intro ) . '</p>';
 	}
 	echo '</div></div>';
 }

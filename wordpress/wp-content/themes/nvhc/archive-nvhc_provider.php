@@ -15,7 +15,7 @@ get_header();
 	<div class="nvhc-container nvhc-main">
 		<a class="nvhc-skip" href="#results"><?php esc_html_e( 'Skip to results', 'nvhc' ); ?></a>
 		<div class="nvhc-finder">
-			<details class="nvhc-filters" open>
+			<details class="nvhc-filters" open data-applied="<?php echo (int) count( $result['chips'] ); ?>">
 				<summary><?php echo esc_html( sprintf( __( 'Filters (%d applied)', 'nvhc' ), count( $result['chips'] ) ) ); ?></summary>
 				<form method="get" action="<?php echo esc_url( nvhc_core_finder_url( 'provider', array() ) ); ?>">
 					<div class="nvhc-field"><label for="f-q"><?php esc_html_e( 'Provider name', 'nvhc' ); ?></label><input class="nvhc-input" id="f-q" name="q" type="text" maxlength="80" value="<?php echo esc_attr( $v['q'] ?? '' ); ?>"></div>
@@ -44,6 +44,8 @@ get_header();
 					</div>
 				</form>
 			</details>
+			<?php // Collapse the filter panel on phones before first paint (results first, no layout shift). ?>
+			<script>(function(d){if(d&&!window.matchMedia('(min-width: 64em)').matches){d.open=false;}}(document.currentScript.previousElementSibling));</script>
 			<?php get_template_part( 'template-parts/finder/results', null, array( 'result' => $result ) ); ?>
 		</div>
 	</div>
