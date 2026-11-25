@@ -1,0 +1,77 @@
+/* NVHC provisional design tokens — docs/design-system.md §3.
+ * PROVISIONAL, pending NVHC approval. Not official brand standards. */
+:root {
+	/* Brand: brown */
+	--nvhc-brown-900: #3A2718;
+	--nvhc-brown-800: #4A3020;
+	--nvhc-brown-700: #6B462E;
+	--nvhc-brown-50: #F7F0E8;
+	/* Brand: green */
+	--nvhc-green-800: #33571A;
+	--nvhc-green-700: #3F6B21;
+	--nvhc-green-500: #98BA57; /* decorative only */
+	--nvhc-green-300: #AAB66B; /* decorative only */
+	--nvhc-green-200: #C9D99A;
+	--nvhc-green-50: #F3F6EA;
+	/* Accents */
+	--nvhc-gold-700: #7A5A12;
+	--nvhc-gold-500: #B78D25; /* non-text only */
+	--nvhc-gold-100: #F6E7B5;
+	--nvhc-gold-50: #FBF4DF;
+	--nvhc-yellow-300: #E8D96A; /* on dark only */
+	--nvhc-yellow-200: #F2E58A;
+	/* Neutrals */
+	--nvhc-text: #2B2118;
+	--nvhc-text-secondary: #5C4D40;
+	--nvhc-text-placeholder: #6E6052;
+	--nvhc-border-strong: #8C7B6B;
+	--nvhc-border-subtle: #E6DDD0;
+	--nvhc-stone: #F2ECE3;
+	--nvhc-sand: #FAF7F2;
+	--nvhc-white: #FFFFFF;
+	--nvhc-cream: #F7F0E8;
+	--nvhc-muted-on-dark: #D9CBB8;
+	/* Status */
+	--nvhc-critical-900: #7F1D1D;
+	--nvhc-critical-800: #9B1C1C;
+	--nvhc-critical-600: #B42318;
+	--nvhc-critical-50: #FDECEA;
+	--nvhc-warning-700: #A16207;
+	--nvhc-warning-50: #FFF4CC;
+	/* Demo-data label (deliberately off-brand) */
+	--nvhc-demo-800: #5B2C83;
+	--nvhc-demo-600: #7C4DAA;
+	--nvhc-demo-50: #F3ECFA;
+
+	/* Typography: system stack until Mulish licence/source is verified (S-3) */
+	--nvhc-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--nvhc-fs-body: 1.125rem;
+	--nvhc-fs-small: 1rem;
+	--nvhc-fs-lead: clamp(1.25rem, 1.15rem + .4vw, 1.375rem);
+	--nvhc-fs-h1: clamp(2.25rem, 1.8rem + 1.9vw, 3rem);
+	--nvhc-fs-h2: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+	--nvhc-fs-h3: clamp(1.375rem, 1.3rem + .4vw, 1.625rem);
+	--nvhc-fs-h4: 1.25rem;
+
+	/* Spacing (4px base) */
+	--nvhc-space-1: .25rem; --nvhc-space-2: .5rem; --nvhc-space-3: .75rem; --nvhc-space-4: 1rem;
+	--nvhc-space-5: 1.5rem; --nvhc-space-6: 2rem; --nvhc-space-7: 3rem; --nvhc-space-8: 4rem;
+	--nvhc-space-9: 6rem; --nvhc-space-10: 8rem;
+
+	/* Layout */
+	--nvhc-container: 1200px;
+	--nvhc-container-wide: 1360px;
+	--nvhc-container-narrow: 760px;
+	--nvhc-gutter: 1rem;
+
+	/* Shape, elevation */
+	--nvhc-radius-sm: 6px; --nvhc-radius-md: 10px; --nvhc-radius-lg: 16px; --nvhc-radius-pill: 999px;
+	--nvhc-shadow-sm: 0 1px 2px rgba(43,33,24,.06), 0 1px 3px rgba(43,33,24,.08);
+	--nvhc-shadow-md: 0 4px 12px rgba(43,33,24,.10);
+	--nvhc-shadow-lg: 0 12px 32px rgba(43,33,24,.14);
+	--nvhc-focus: 3px solid var(--nvhc-brown-800);
+	--nvhc-motion: 180ms ease-out;
+}
+@media (min-width: 30em) { :root { --nvhc-gutter: 1.5rem; } }
+@media (min-width: 64em) { :root { --nvhc-gutter: 2rem; } }
+@media (prefers-reduced-motion: reduce) { :root { --nvhc-motion: 0ms; } }
