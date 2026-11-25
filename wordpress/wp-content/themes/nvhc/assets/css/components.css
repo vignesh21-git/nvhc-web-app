@@ -289,3 +289,15 @@ body.nvhc-menu-open { overflow: hidden; }
 .nvhc-page--elementor .e-con.nvhc-el-section > .e-con-inner { box-sizing: border-box; width: 100% !important; max-width: var(--nvhc-container) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
 /* Demo-label icon drawn in CSS: the "ⓘ" glyph is missing from common system fonts (tofu box). */
 .nvhc-demo-label::before { content: "i"; display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border: 2px solid currentColor; border-radius: 50%; font: 700 .8em/1 Georgia, serif; vertical-align: .05em; }
+
+/* ---------- Visual QA (demo capture review): pin NVHC control states over Astra button defaults ---------- */
+.nvhc-header .nvhc-nav__toggle, .nvhc-header .nvhc-nav__toggle:hover, .nvhc-header .nvhc-nav__toggle:focus, .nvhc-header .nvhc-nav__toggle[aria-expanded="true"] { background: transparent; color: var(--nvhc-text); border: 0; }
+.nvhc-icon-btn, button.nvhc-icon-btn:focus { background: var(--nvhc-white); color: var(--nvhc-text); border: 2px solid var(--nvhc-border-strong); }
+button.nvhc-icon-btn:hover { background: var(--nvhc-stone); color: var(--nvhc-text); border-color: var(--nvhc-border-strong); }
+button.nvhc-icon-btn[aria-expanded="true"] { background: var(--nvhc-brown-50); border-color: var(--nvhc-brown-700); color: var(--nvhc-text); }
+button.nvhc-alert__dismiss, button.nvhc-alert__dismiss:hover, button.nvhc-alert__dismiss:focus { background: transparent; color: inherit; border: 1px solid currentColor; }
+button.nvhc-alert__dismiss:hover { text-decoration: underline; }
+/* Donate keeps its button styling inside the mobile menu (beats .nvhc-nav a). */
+.nvhc-nav a.nvhc-btn--donate { justify-content: center; min-height: 48px; padding: .75rem 1.5rem; border: 2px solid var(--nvhc-brown-700); border-radius: var(--nvhc-radius-md); background: var(--nvhc-white); color: var(--nvhc-brown-700); font-weight: 700; }
+.nvhc-nav a.nvhc-btn--donate:hover { background: var(--nvhc-brown-50); text-decoration: none; }
+.nvhc-nav__donate { width: 100%; }

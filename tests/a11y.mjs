@@ -232,6 +232,30 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 	await ctx.close();
 }
 
+// 8b. Brand regression: no Astra default blue on any button in hover/focus/open state (found in demo-capture review).
+{
+	const blues = ['rgb(4, 92, 180)', 'rgb(4, 108, 214)', 'rgb(8, 70, 133)'];
+	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const page = await ctx.newPage();
+	let hits = [];
+	for (const u of ['/', '/providers/', '/?s=dentist']) {
+		await page.goto(BASE + u, { waitUntil: 'networkidle' });
+		const n = await page.$$eval('button', (bs) => bs.length);
+		for (let i = 0; i < n; i++) {
+			const b = (await page.$$('button'))[i];
+			if (!(await b.isVisible())) continue;
+			await b.hover(); await b.focus(); await page.waitForTimeout(220);
+			const c = await b.evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color, e.textContent.trim().slice(0, 24)]);
+			if (blues.includes(c[0]) || blues.includes(c[1])) hits.push(`${u} "${c[2]}" ${c[0]}`);
+		}
+	}
+	const m = await browser.newContext({ viewport: { width: 390, height: 844 } }); const mp = await m.newPage();
+	await mp.goto(BASE + '/', { waitUntil: 'networkidle' }); await mp.click('.nvhc-menu-toggle');
+	for (const b of await mp.$$('#nvhc-site-nav button')) { if (!(await b.isVisible())) continue; await b.hover(); await mp.waitForTimeout(220); const bg = await b.evaluate((e) => getComputedStyle(e).backgroundColor); if (blues.includes(bg)) hits.push(`mobile menu button ${bg}`); }
+	hits.length ? fail('states', `Astra default blue rendered: ${hits.slice(0, 4).join('; ')}`) : pass('states', 'no Astra default blue on any visible button (hover/focus, desktop + open mobile menu)');
+	await ctx.close(); await m.close();
+}
+
 // 9. Performance budgets (indicative: local PHP dev server, no CDN/caching). Mobile viewport.
 {
 	const budgets = { lcp: 2500, cls: 0.1, kb: 1500, requests: 60 };

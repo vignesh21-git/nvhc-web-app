@@ -43,13 +43,5 @@ add_filter( 'astra_page_layout', fn() => 'no-sidebar' );
 // Full-width "page builder" container: NVHC templates and Elementor sections manage their own containers.
 add_filter( 'astra_get_content_layout', fn() => 'page-builder' );
 
-/** Astra global palette mirrors the provisional tokens (DS §8). Filtered, not saved. */
-add_filter(
-	'astra_global_color_palette',
-	function ( $palette ) {
-		if ( is_array( $palette ) && isset( $palette['palette'] ) ) {
-			$palette['palette'] = array( '#6B462E', '#3F6B21', '#2B2118', '#5C4D40', '#FFFFFF', '#FAF7F2', '#F2ECE3', '#3A2718', '#B78D25' );
-		}
-		return $palette;
-	}
-);
+// Astra global palette: mapped via --ast-global-color-* custom properties in assets/css/tokens.css
+// (a PHP palette filter had no effect on the saved palette; found in visual QA).

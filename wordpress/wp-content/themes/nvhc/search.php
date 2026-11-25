@@ -35,6 +35,8 @@ global $wp_query;
 					</li>
 				<?php endwhile; ?>
 			</ol>
+		<?php elseif ( $promoted ) : ?>
+			<p><?php esc_html_e( 'No pages matched those exact words, but the top tasks above match your search.', 'nvhc' ); ?></p>
 		<?php else : ?>
 			<div class="nvhc-empty">
 				<p><strong><?php esc_html_e( 'We could not find anything for that search.', 'nvhc' ); ?></strong></p>

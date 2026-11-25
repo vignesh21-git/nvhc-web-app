@@ -75,3 +75,17 @@
 @media (min-width: 30em) { :root { --nvhc-gutter: 1.5rem; } }
 @media (min-width: 64em) { :root { --nvhc-gutter: 2rem; } }
 @media (prefers-reduced-motion: reduce) { :root { --nvhc-motion: 0ms; } }
+
+/* Astra global palette mapped to the provisional tokens (DS §8). Astra's own button/link/heading
+   defaults (e.g. button:hover/focus) use these variables; without this they render Astra blue. */
+:root {
+	--ast-global-color-0: #3F6B21; /* primary: green-700 */
+	--ast-global-color-1: #33571A; /* hover: green-800 */
+	--ast-global-color-2: #2B2118; /* headings */
+	--ast-global-color-3: #2B2118; /* body text */
+	--ast-global-color-4: #FFFFFF; /* Astra site background: white (not stone) */
+	--ast-global-color-5: #FFFFFF; /* white */
+	--ast-global-color-6: #FAF7F2; /* sand */
+	--ast-global-color-7: #3A2718; /* brown-900 */
+	--ast-global-color-8: #5C4D40; /* text-secondary */
+}

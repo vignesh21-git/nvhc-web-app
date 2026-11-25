@@ -552,7 +552,7 @@ This records where the build differs from §1–§9, so the plan stays consisten
 | Demo data | — | Pages, providers, locations, services and the demo alert are all flagged `_nvhc_demo_data`; on MySQL/MariaDB `demo remove` requires `--skip-db-backup` (operator confirms a dump); `wp nvhc demo remove --yes` backs up (CSV + WAL-safe SQLite copy), removes, verifies 0 flagged / 0 orphans | Tested end to end, then restored |
 
 **Tests in the repo:**
-- `tests/a11y.mjs` (Playwright + axe): **113 checks passing** on 25 Nov, including rendered states and performance.
+- `tests/a11y.mjs` (Playwright + axe): **114 checks passing** on 25 Nov, including rendered states and performance.
 - `tests/relationships.php`: **29 checks passing** on SQLite **and MariaDB 11.4.5**.
 - `tests/security.sh`: **23 checks passing**.
 - `tests/mariadb-compat.sh`: MariaDB run.
@@ -583,6 +583,15 @@ This records where the build differs from §1–§9, so the plan stays consisten
   - Home 622 KB / 23 requests (Elementor assets); finders about 380 KB / 9 requests
   - 0 web fonts, 0 third-party hosts
 - **Production web-server rules still needed:** deny `readme.html`, `license.txt` and `xmlrpc.php`; security headers (CSP, HSTS); real backups and monitoring [R 21].
+
+**M9 demo package (25 Nov):**
+- `docs/demo-walkthrough.md`: presenter script, evidence and honest answers to open questions
+- `tests/demo-capture.mjs`: 26 screenshots (desktop and mobile) plus a walkthrough video, written to git-ignored `tests/artifacts/demo/`
+- Visual review of the pack found and fixed three issues:
+  - Astra default blue on menu and close buttons, now prevented by mapping Astra's `--ast-global-color-*` variables to the tokens, plus a new regression check
+  - Donate losing its button style in the mobile menu
+  - contradictory "0 results" wording when synonyms matched
+- How evaluators view the demo is still D-T1.
 
 **Not yet done:**
 - ~~MariaDB run (B-1)~~ **done 25 Nov:** `tests/mariadb-compat.sh` on MariaDB 11.4.5, 29/29 plus finder parity (limitations in `open-decisions.md` B-1)

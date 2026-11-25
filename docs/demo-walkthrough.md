@@ -1,0 +1,85 @@
+# NVHC Website Demo: Presenter Walkthrough
+
+**For:** the Fat Elephant team presenting the working demo to NVHC.
+**Demo date and viewing method: TBD (D-T1).** The dev server is only reachable from the SNA Labs network and through VS Code port forwarding. If evaluators can't view it live, use the screenshot and video pack (see "Before the demo").
+**Status:** provisional design and demo data, pending NVHC approval. Say so up front.
+
+---
+
+## Before the demo (10 minutes)
+
+1. Start the site and check it:
+   ```bash
+   scripts/serve.sh status        # or: scripts/serve.sh start
+   npm run test:a11y              # 114 checks; expect "ALL CHECKS PASSED"
+   tests/security.sh              # 23 checks
+   ```
+2. Open **http://localhost:8080** (VS Code forwards port 8080).
+3. Regenerate the offline pack if needed. It produces 26 screenshots and a walkthrough video in `tests/artifacts/demo/` (not in git):
+   ```bash
+   PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-capture.mjs
+   ```
+4. If the demo data was changed or removed:
+   - restore the latest backup from `backups/` with the SQLite backup API (see CLAUDE.md), or
+   - re-import `data-seed/*.csv` with `wp nvhc import … --demo` and re-run `scripts/seed-pages.php`.
+
+## Opening statement (30 seconds)
+
+> "This is a working WordPress build of the approved sitemap, using a provisional design based on NVHC's current colours. Provider profiles are **fictional and labelled as demonstration data**. Location names and addresses come from NVHC's public website. Anything we couldn't verify, such as phone numbers and hours, is deliberately left blank."
+
+## Walkthrough (about 12 minutes)
+
+Each step lists what to click, what to point out, and the evaluation criteria it supports [RFP 35].
+
+| # | Do this | Point out | Evidence for |
+|---|---|---|---|
+| 1 | Home page | Patient tasks first: four task tiles; Request an Appointment is the one filled tile; Donate is visible but secondary; demo notice banner | Understanding of needs [R 1, 7.2]; UX |
+| 2 | Press **Tab** once, then keep tabbing | "Skip to content" is the first stop; every control shows a thick brown focus ring | Accessibility [R 17] |
+| 3 | Open **Services ▾** with Enter, then press **Esc** | Menus open on click or Enter, not hover; Escape closes and returns focus | Accessibility |
+| 4 | **Find a Location** tile → type `Henderson` → Show results | List-first finder, results count announced, removable filter chip, shareable URL; no map API cost | Location finder [R 12]; architecture |
+| 5 | Try `N. Las Vegas`, then `north las vegas`, then `zzz` | Both spellings match; the empty state suggests next steps and the main phone number | Search UX [R 13] |
+| 6 | Open **Elko Family Medical & Dental Center** | Verified address and source date; "Call for hours" instead of guessed hours; directions link; providers listed automatically | Data integrity; "enter once" relationships [R 11] |
+| 7 | Click a provider card | **"Demonstration data — fictional provider"** label (EN + ES); initials avatar, no fake photos; accepting new patients and telehealth | Provider profiles [R 11]; honesty |
+| 8 | **Find a Provider** → tick Spanish + Accepting new patients | Filters combine; each chip removes one filter | Provider finder [R 11] |
+| 9 | Search `dentist` | Synonym "top tasks" point to the Dental service and the locations that offer it | Search with health terms [R 13] |
+| 10 | **Request an Appointment** | Phone and patient-portal paths only; **no form, no patient health information collected**; MyChart link waits for NVHC's confirmed URL | Privacy [R 15, 21]; integrations [R 14.1] |
+| 11 | **Insurance & Payment** → Sliding-Fee | Plain language; facts only from the RFP; notes where NVHC-approved policy text is needed | Health communication |
+| 12 | Resize to phone width (or use DevTools) | Español and Request an Appointment stay visible; Menu opens with Donate first; Escape closes | Mobile [R 7.3, 20] |
+| 13 | Click **Español** | Honest entry page: the translation approach is still being decided; nothing is presented as translated | Language access [R 16] |
+| 14 | (Optional) Show `/wp-admin` → Providers → edit one | Native fields, relationship checkboxes, "Demo data" column; editors can manage this without a developer; CSV import/export exists | CMS ease of use [R 8, 11] |
+
+## Evidence to quote (25 Nov 2026)
+
+- **Automated accessibility:**
+  - axe scans with 0 WCAG violations on 21 pages at desktop and mobile size
+  - 78 rendered states with AA contrast
+  - 320 px reflow, keyboard operation, no-JavaScript finders, focus visibility
+- **We don't claim WCAG conformance from automated tests alone.** A manual screen-reader pass and Safari/iOS testing are still to do.
+- **Security:**
+  - no user enumeration, XML-RPC off, no version disclosure
+  - database not web-accessible
+  - reflected-XSS and malformed-input checks
+- **Database portability:** the same relationship tests (29) pass on SQLite and MariaDB 11.4. Finder results are identical on both.
+- **Performance** (local dev server, so indicative):
+  - LCP about 0.2 s on mobile, CLS 0.055 or less
+  - no web fonts, no third-party requests
+- **Demo data can be removed with one command** (`wp nvhc demo remove`), which backs up first and verifies nothing is left.
+
+## Things to say if asked (open decisions, see `open-decisions.md`)
+
+| Question | Honest answer |
+|---|---|
+| "Is this our brand?" | Provisional, based on NVHC's current site and logo colours. We need your brand standards and logo files (D-N9, DS-1 to DS-3). |
+| "Where's the logo?" | A temporary text wordmark. We won't recreate the logo without official files (S-2). |
+| "Are these your providers?" | No. They're fictional and labelled. Real provider data needs an export or a source from NVHC (D-N10). |
+| "Phone numbers and hours?" | Left blank until verified. The main appointments line is from your public website. |
+| "Can patients book online?" | Not in the demo. Phone and MyChart only, pending NVHC's privacy review of any form (D-N2). |
+| "Spanish?" | The tool choice is open (D-T2). The site is translation-ready (273 strings prepared), and anything untranslatable will be disclosed [R 16]. |
+| "Maps / near me?" | List-first by design. A maps or geolocation service is an optional, separately costed item (D-T3). |
+| "Hosting?" | Built portable. It runs on standard MySQL/MariaDB hosting; InMotion suitability is still to be confirmed (D-T10). |
+
+## Do not
+
+- Don't present fictional providers as real, or call the design "NVHC's brand".
+- Don't enter real patient information anywhere (there are no forms, by design).
+- Don't claim full WCAG 2.1 AA conformance yet.
