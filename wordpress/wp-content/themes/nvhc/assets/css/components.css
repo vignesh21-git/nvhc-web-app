@@ -270,3 +270,20 @@ body.nvhc-menu-open { overflow: hidden; }
 /* Demo label must wrap at 320px: plain block, not flex (long bilingual text). */
 .nvhc-demo-label { display: block; overflow-wrap: anywhere; }
 .nvhc-demo-label::before { margin-right: .4rem; }
+
+/* ---------- Visual QA fixes (manual screenshot review) ---------- */
+/* Mobile-only controls must stay hidden on desktop (beat .nvhc-icon-btn / .nvhc-lang display rules). */
+.nvhc-header .nvhc-menu-toggle, .nvhc-header .nvhc-search-toggle { display: none; }
+@media (max-width: 63.99em) {
+	.js .nvhc-header .nvhc-menu-toggle, .js .nvhc-header .nvhc-search-toggle { display: inline-flex; }
+	.nvhc-header .nvhc-lang--desktop { display: none; }
+}
+@media (min-width: 64em) { .nvhc-header .nvhc-lang--mobile { display: none; } }
+/* Elementor containers: constrain inner width to the design-system container and gutters. */
+.nvhc-page--elementor .e-con.nvhc-el-section { padding-inline: 0; }
+.nvhc-page--elementor .e-con.nvhc-el-section > .e-con-inner { width: 100%; max-width: calc(var(--nvhc-container) + 2 * var(--nvhc-gutter)); margin-inline: auto; padding-inline: var(--nvhc-gutter); }
+/* Footer wordmark keeps its two-line stack. */
+.nvhc-footer .nvhc-wordmark, .nvhc-footer .nvhc-wordmark:visited { display: inline-flex; flex-direction: column; }
+/* Elementor 4 container variables override plain rules; enforce DS container width + gutters. */
+.nvhc-page--elementor .e-con.nvhc-el-section { padding-left: var(--nvhc-gutter) !important; padding-right: var(--nvhc-gutter) !important; }
+.nvhc-page--elementor .e-con.nvhc-el-section > .e-con-inner { box-sizing: border-box; width: 100% !important; max-width: var(--nvhc-container) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; }

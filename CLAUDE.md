@@ -44,6 +44,7 @@ To preview, VS Code forwards port 8080 (configured in `.vscode/settings.json`), 
 - Elementor editor load and save, front-end rendering, CSS generation and revisions were verified on SQLite on 25 Nov 2026.
 - SQLite runs in **WAL mode**: copying `data/nvhc.sqlite` alone can miss recent writes. Use `scripts/db-backup.php`.
 - `wp db export` / `wp db query` don't work on SQLite.
+- After changing Elementor data or kit settings from code/CLI, run `tools/wp --path=wordpress elementor flush-css` and load the affected pages (or use `scripts/seed-pages.php`, which regenerates CSS). Otherwise pages can link to a missing `uploads/elementor/css/post-N.css` and containers render unstyled.
 
 ## Astra architecture (for child-theme work)
 

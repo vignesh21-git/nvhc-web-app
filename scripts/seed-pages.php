@@ -155,4 +155,13 @@ $menu( 'NVHC Footer About', 'nvhc-footer-3', array( array( 'About NVHC', $u( '/a
 $menu( 'NVHC Footer Get Involved', 'nvhc-footer-4', array( array( 'Donate', $u( '/donate/' ) ), array( 'Contact Us', $u( '/contact-us/' ) ) ) );
 $menu( 'NVHC Legal', 'nvhc-legal', array( array( 'Accessibility Statement', $u( '/accessibility-statement/' ) ) ) );
 
-WP_CLI::success( 'Pages, menus and settings seeded.' );
+// Regenerate Elementor CSS. clear_cache() alone leaves stale "file exists" metadata, so pages
+// link to a missing post-N.css and Elementor containers render unstyled (found in visual QA).
+\Elementor\Plugin::$instance->files_manager->clear_cache();
+foreach ( array( 'home', 'about', 'donate', 'insurance-payment' ) as $slug ) {
+	$p = get_page_by_path( $slug );
+	if ( $p ) {
+		\Elementor\Core\Files\CSS\Post::create( $p->ID )->update();
+	}
+}
+WP_CLI::success( 'Pages, menus and settings seeded; Elementor CSS regenerated.' );
