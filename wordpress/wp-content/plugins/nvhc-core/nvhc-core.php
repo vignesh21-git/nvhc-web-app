@@ -18,6 +18,8 @@ define( 'NVHC_CORE_DIR', __DIR__ );
 foreach ( array( 'post-types', 'meta', 'relationships', 'settings', 'alerts', 'hours', 'finder', 'search', 'shortcodes', 'admin/meta-boxes', 'admin/columns' ) as $nvhc_core_file ) {
 	require_once NVHC_CORE_DIR . '/includes/' . $nvhc_core_file . '.php';
 }
+// M7 prep: translation-ready (languages/nvhc-core.pot). Tool choice is D-T2 (unresolved).
+add_action( 'init', fn() => load_plugin_textdomain( 'nvhc-core', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' ), 1 );
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once NVHC_CORE_DIR . '/includes/cli/class-nvhc-cli.php';
 }

@@ -1,0 +1,530 @@
+# Copyright (C) 2026
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: NVHC Core (demo) 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-25T13:15:28+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nvhc-core\n"
+
+#. Plugin Name of the plugin
+#: nvhc-core.php
+msgid "NVHC Core (demo)"
+msgstr ""
+
+#. Description of the plugin
+#: nvhc-core.php
+msgid "Content model (Providers, Locations, Services, Site alerts), relationships, finders, settings and data tools for the Nevada Health Centers website demo."
+msgstr ""
+
+#: includes/admin/columns.php:14
+msgid "Demo data"
+msgstr ""
+
+#: includes/admin/columns.php:16
+msgid "Verified on"
+msgstr ""
+
+#: includes/admin/columns.php:25
+#: includes/admin/meta-boxes.php:65
+msgid "Yes"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:14
+msgid "Credentials (e.g. MD, DDS)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:15
+#: includes/finder.php:209
+msgid "Accepting new patients"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:16
+msgid "Telehealth available"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:17
+msgid "Scheduling link (future; leave empty)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:18
+msgid "Street address"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:19
+msgid "City"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:20
+msgid "State (2 letters)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:21
+msgid "ZIP code"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:22
+msgid "Phone"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:23
+msgid "Hours (JSON, e.g. {\"mon\":[[\"08:00\",\"17:00\"]]}; leave empty if unverified)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:24
+msgid "Hours note"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:25
+msgid "Appointment information"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:26
+msgid "Pharmacy information"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:27
+msgid "Accessibility and transportation"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:28
+msgid "Temporary closure notice"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:29
+msgid "Closure start (YYYY-MM-DD)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:30
+msgid "Closure end (YYYY-MM-DD)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:31
+msgid "Public source URL (required for real location data)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:32
+msgid "Verified on (YYYY-MM-DD)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:33
+msgid "Who it is for"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:34
+msgid "What to expect"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:35
+msgid "Search synonyms (comma separated)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:36
+msgid "Severity"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:37
+msgid "Show from (YYYY-MM-DD, optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:38
+msgid "Show until (YYYY-MM-DD, optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:39
+msgid "Details link (optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:47
+msgid "Details"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:49
+msgid "Locations and services"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:50
+msgid "Services offered here"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:51
+msgid "Providers at this location (edit on the provider)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Unknown"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "No"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Info"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Warning"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Critical"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:79
+msgid "Demonstration data"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:79
+msgid "This record is demonstration data (fictional providers must be flagged)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:102
+msgid "None yet."
+msgstr ""
+
+#: includes/finder.php:210
+msgid "Telehealth"
+msgstr ""
+
+#: includes/finder.php:213
+#, php-format
+msgid "Open on %s"
+msgstr ""
+
+#: includes/hours.php:14
+msgid "Monday"
+msgstr ""
+
+#: includes/hours.php:15
+msgid "Tuesday"
+msgstr ""
+
+#: includes/hours.php:16
+msgid "Wednesday"
+msgstr ""
+
+#: includes/hours.php:17
+msgid "Thursday"
+msgstr ""
+
+#: includes/hours.php:18
+msgid "Friday"
+msgstr ""
+
+#: includes/hours.php:19
+msgid "Saturday"
+msgstr ""
+
+#: includes/hours.php:20
+msgid "Sunday"
+msgstr ""
+
+#: includes/hours.php:83
+msgid "Closed"
+msgstr ""
+
+#: includes/post-types.php:34
+msgid "Providers"
+msgstr ""
+
+#: includes/post-types.php:34
+msgid "Provider"
+msgstr ""
+
+#: includes/post-types.php:34
+msgid "Add provider"
+msgstr ""
+
+#: includes/post-types.php:34
+msgid "Edit provider"
+msgstr ""
+
+#: includes/post-types.php:43
+msgid "Locations"
+msgstr ""
+
+#: includes/post-types.php:43
+msgid "Location"
+msgstr ""
+
+#: includes/post-types.php:43
+msgid "Add location"
+msgstr ""
+
+#: includes/post-types.php:43
+msgid "Edit location"
+msgstr ""
+
+#: includes/post-types.php:52
+msgid "Services"
+msgstr ""
+
+#: includes/post-types.php:52
+#: includes/shortcodes.php:82
+msgid "Service"
+msgstr ""
+
+#: includes/post-types.php:52
+msgid "Add service"
+msgstr ""
+
+#: includes/post-types.php:52
+msgid "Edit service"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Site alerts"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Site alert"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Add site alert"
+msgstr ""
+
+#: includes/post-types.php:87
+msgid "Location types"
+msgstr ""
+
+#: includes/post-types.php:87
+#: includes/shortcodes.php:73
+msgid "Location type"
+msgstr ""
+
+#: includes/post-types.php:88
+msgid "Languages"
+msgstr ""
+
+#: includes/post-types.php:88
+msgid "Language"
+msgstr ""
+
+#: includes/post-types.php:89
+msgid "Patient populations"
+msgstr ""
+
+#: includes/post-types.php:89
+msgid "Patient population"
+msgstr ""
+
+#: includes/post-types.php:90
+msgid "Specialties"
+msgstr ""
+
+#: includes/post-types.php:90
+msgid "Specialty"
+msgstr ""
+
+#: includes/settings.php:14
+msgid "Main appointments phone"
+msgstr ""
+
+#: includes/settings.php:14
+msgid "Shown in the header, footer and appointment page. Use a verified public number."
+msgstr ""
+
+#: includes/settings.php:15
+msgid "Patient Portal (MyChart) URL"
+msgstr ""
+
+#: includes/settings.php:15
+msgid "HTTPS only. Leave empty to hide all Patient Portal links (D-N8)."
+msgstr ""
+
+#: includes/settings.php:16
+msgid "Careers URL"
+msgstr ""
+
+#: includes/settings.php:16
+msgid "HTTPS only. Leave empty to hide the Careers link (D-N16)."
+msgstr ""
+
+#: includes/settings.php:17
+msgid "Online donation URL (Raiser's Edge)"
+msgstr ""
+
+#: includes/settings.php:17
+msgid "HTTPS only. Donate buttons always go to the internal Donate page; this link is shown there when set (D-N14)."
+msgstr ""
+
+#. translators: %s field label
+#: includes/settings.php:39
+#, php-format
+msgid "%s must be a valid https:// address. The previous value was kept."
+msgstr ""
+
+#: includes/settings.php:47
+#, php-format
+msgid "%s may only contain digits, spaces and . ( ) + -"
+msgstr ""
+
+#: includes/settings.php:61
+msgid "Contact and external links"
+msgstr ""
+
+#: includes/settings.php:87
+#: includes/settings.php:88
+#: includes/settings.php:95
+msgid "NVHC settings"
+msgstr ""
+
+#: includes/shortcodes.php:22
+msgid "Find a Location"
+msgstr ""
+
+#: includes/shortcodes.php:22
+msgid "Search by city or ZIP code"
+msgstr ""
+
+#: includes/shortcodes.php:23
+msgid "Find a Provider"
+msgstr ""
+
+#: includes/shortcodes.php:23
+msgid "Filter by specialty and language"
+msgstr ""
+
+#: includes/shortcodes.php:24
+msgid "Request an Appointment"
+msgstr ""
+
+#: includes/shortcodes.php:24
+msgid "Call your health center"
+msgstr ""
+
+#: includes/shortcodes.php:28
+msgid "Patient Portal"
+msgstr ""
+
+#: includes/shortcodes.php:28
+msgid "MyChart for existing patients"
+msgstr ""
+
+#: includes/shortcodes.php:30
+msgid "Our Services"
+msgstr ""
+
+#: includes/shortcodes.php:30
+msgid "Family medicine, dental, behavioral health, pharmacy"
+msgstr ""
+
+#: includes/shortcodes.php:43
+#: includes/shortcodes.php:123
+#: includes/shortcodes.php:164
+msgid "(opens in a new window)"
+msgstr ""
+
+#: includes/shortcodes.php:47
+msgid "Insurance & Payment"
+msgstr ""
+
+#: includes/shortcodes.php:48
+msgid "Sliding-Fee Discount"
+msgstr ""
+
+#: includes/shortcodes.php:49
+msgid "Pharmacy"
+msgstr ""
+
+#: includes/shortcodes.php:70
+msgid "Find a location"
+msgstr ""
+
+#: includes/shortcodes.php:72
+msgid "City or ZIP code"
+msgstr ""
+
+#: includes/shortcodes.php:73
+msgid "All types"
+msgstr ""
+
+#: includes/shortcodes.php:75
+msgid "Find locations"
+msgstr ""
+
+#: includes/shortcodes.php:77
+msgid "See all locations"
+msgstr ""
+
+#: includes/shortcodes.php:80
+msgid "Find a provider"
+msgstr ""
+
+#: includes/shortcodes.php:82
+msgid "Any service"
+msgstr ""
+
+#: includes/shortcodes.php:84
+msgid "Language spoken"
+msgstr ""
+
+#: includes/shortcodes.php:84
+msgid "Any language"
+msgstr ""
+
+#: includes/shortcodes.php:86
+msgid "Find providers"
+msgstr ""
+
+#: includes/shortcodes.php:88
+msgid "See all providers"
+msgstr ""
+
+#: includes/shortcodes.php:103
+#, php-format
+msgid "Find locations offering %s"
+msgstr ""
+
+#: includes/shortcodes.php:105
+msgid "All services"
+msgstr ""
+
+#: includes/shortcodes.php:116
+msgid "Call to make an appointment"
+msgstr ""
+
+#: includes/shortcodes.php:120
+msgid "Find your health center"
+msgstr ""
+
+#: includes/shortcodes.php:121
+msgid "Existing patients"
+msgstr ""
+
+#: includes/shortcodes.php:123
+msgid "Open the Patient Portal (MyChart)"
+msgstr ""
+
+#: includes/shortcodes.php:125
+msgid "Patient Portal (MyChart) link: to be added once NVHC confirms the address."
+msgstr ""
+
+#: includes/shortcodes.php:127
+msgid "Please do not send medical information through this website."
+msgstr ""
+
+#: includes/shortcodes.php:150
+msgid "News"
+msgstr ""
+
+#: includes/shortcodes.php:164
+msgid "Give online"
+msgstr ""
+
+#: includes/shortcodes.php:166
+msgid "Demonstration note:"
+msgstr ""
+
+#: includes/shortcodes.php:166
+msgid "the online donation form (Raiser's Edge) will be connected once NVHC confirms the link or embed approach."
+msgstr ""

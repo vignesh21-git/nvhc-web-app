@@ -555,8 +555,20 @@ This records where the build differs from §1–§9, so the plan stays consisten
 - `tests/a11y.mjs` (Playwright + axe): **108 checks passing** on 25 Nov.
 - `tests/relationships.php`: **29 checks passing on SQLite**.
 
+**Visual QA (manual screenshot review), 25 Nov:** found and fixed four issues the automated suite missed:
+- mobile-only header controls showing on desktop (CSS specificity)
+- the footer wordmark running together
+- Elementor sections rendering unstyled: `clear_cache()` left stale CSS metadata, so the seed script now regenerates Elementor CSS (CLAUDE.md documents the `flush-css` step)
+- the demo-label ⓘ glyph rendering as an empty box (now drawn in CSS)
+
+**M7 preparation (no tool chosen, D-T2):**
+- `languages/nvhc.pot` (147 strings) and `languages/nvhc-core.pot` (126 strings) generated
+- the plugin loads its text domain
+- the language switcher and `/espanol/` page are built
+- Elementor page copy and seeded content are English-only content that the chosen tool (D-T2) or human translation must cover
+
 **Not yet done:**
-- MariaDB run of `tests/relationships.php` (B-1)
+- MariaDB run (B-1): harness `tests/mariadb-compat.sh` written, not yet run
 - manual screen-reader pass
 - Safari/iOS testing
 - Lighthouse performance run

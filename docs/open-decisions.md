@@ -66,7 +66,7 @@ These come from `design-system.md` §10. All brand choices stay **provisional** 
 
 | ID | Item | Status |
 |---|---|---|
-| B-1 | **MariaDB compatibility test (R-15 safeguard 1).** Relationship tests pass on SQLite (`tests/relationships.php`, 29 checks). The user-space MariaDB 11.4.5 tarball download failed twice (archive 504, mirror 404); a third attempt was in progress. | **Open:** MySQL/MariaDB half of the M2 safeguard not yet run. |
+| B-1 | **MariaDB compatibility test (R-15 safeguard 1).** Relationship tests pass on SQLite (`tests/relationships.php`, 29 checks). The user-space MariaDB 11.4.5 download (349 MB) failed twice (archive 504, mirror 404); a resumed download was still running at ~8 MB/min when the 25 Nov session time box ended. A harness (`tests/mariadb-compat.sh`: checksum-verified tarball, libaio from Ubuntu .deb without root, mariadbd on 127.0.0.1:3307, throwaway WP with nvhc-core, same relationship tests + finder comparison against the SQLite baseline) is written but **not yet run, so not committed**. | **Open:** run the harness next session. |
 | B-2 | Main appointments phone **800.787.2568** used in the demo (setting `main_phone`) | Verified from the header of https://www.nevadahealthcenters.org/ on 25 Nov 2026 |
 | B-3 | MyChart, Careers and online-donation URLs | Left empty (links hidden / pending note) until verified URLs are supplied (D-N8, D-N16, D-N14) |
 
