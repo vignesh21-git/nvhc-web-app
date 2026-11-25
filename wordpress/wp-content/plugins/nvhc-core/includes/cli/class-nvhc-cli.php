@@ -371,6 +371,9 @@ class NVHC_CLI {
 	 * : Required for remove.
 	 * [--backup-dir=<dir>]
 	 * : Where to write the pre-removal backup (default: <ABSPATH>/../backups).
+	 * [--skip-db-backup]
+	 * : Required on MySQL/MariaDB, where this command cannot dump the database itself.
+	 *   Pass it only after taking a database dump (e.g. mysqldump or host backup).
 	 *
 	 * @when after_wp_load
 	 */
@@ -389,6 +392,12 @@ class NVHC_CLI {
 		if ( empty( $assoc['yes'] ) ) {
 			WP_CLI::error( 'Refusing to remove demo data without --yes.' );
 		}
+		$on_sqlite = defined( 'FQDB' ) && class_exists( 'SQLite3' );
+		if ( ! $on_sqlite && empty( $assoc['skip-db-backup'] ) ) {
+			// Production databases: this command cannot take a full database backup itself, so it refuses
+			// to delete anything until the operator confirms a dump exists. Nothing has been changed.
+			WP_CLI::error( 'Not on SQLite: take a database dump first, then re-run with --skip-db-backup. Nothing was removed.' );
+		}
 		// 1. Backup first: CSV export of flagged records + WAL-safe SQLite copy when on SQLite.
 		$dir = rtrim( $assoc['backup-dir'] ?? dirname( untrailingslashit( ABSPATH ) ) . '/backups', '/' ) . '/demo-export-' . gmdate( 'Ymd-His' );
 		if ( ! wp_mkdir_p( $dir ) ) {
@@ -399,7 +408,7 @@ class NVHC_CLI {
 			self::export_to( $fh, $t, true );
 			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		}
-		if ( defined( 'FQDB' ) && class_exists( 'SQLite3' ) ) {
+		if ( $on_sqlite ) {
 			$src = new SQLite3( FQDB, SQLITE3_OPEN_READONLY );
 			$dst = new SQLite3( "{$dir}/database.sqlite" );
 			if ( ! $src->backup( $dst ) || 'ok' !== $dst->querySingle( 'PRAGMA integrity_check' ) ) {
@@ -407,7 +416,7 @@ class NVHC_CLI {
 			}
 			$dst->close();
 		} else {
-			WP_CLI::warning( 'Not on SQLite: only CSV backups were written. Take a database dump before continuing in production.' );
+			WP_CLI::warning( 'Not on SQLite: CSV backups written; the operator confirmed a database dump (--skip-db-backup).' );
 		}
 		WP_CLI::log( "Backup written to {$dir}" );
 		// 2. Remove flagged posts, their revisions and meta. Explicit types: 'any' skips types excluded from search (nvhc_alert).

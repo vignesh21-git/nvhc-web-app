@@ -549,7 +549,7 @@ This records where the build differs from §1–§9, so the plan stays consisten
 | Elementor colours | Map tokens later | Default Kit global colours set to provisional tokens; text-editor colour/underline enforced in CSS; Google Fonts disabled (`elementor_google_font=0`) | Kit defaults failed contrast (found by axe) |
 | Demo label | English text | Bilingual (EN + `lang="es"` ES) block | Spanish entry point; wraps at 320 px |
 | Spanish (M7) | Tool per D-T2 | **Not chosen.** Switcher UI + honest `/espanol/` page only | D-T2 unresolved |
-| Demo data | — | Pages, providers, locations, services and the demo alert are all flagged `_nvhc_demo_data`; `wp nvhc demo remove --yes` backs up (CSV + WAL-safe SQLite copy), removes, verifies 0 flagged / 0 orphans | Tested end to end, then restored |
+| Demo data | — | Pages, providers, locations, services and the demo alert are all flagged `_nvhc_demo_data`; on MySQL/MariaDB `demo remove` requires `--skip-db-backup` (operator confirms a dump); `wp nvhc demo remove --yes` backs up (CSV + WAL-safe SQLite copy), removes, verifies 0 flagged / 0 orphans | Tested end to end, then restored |
 
 **Tests in the repo:**
 - `tests/a11y.mjs` (Playwright + axe): **108 checks passing** on 25 Nov.
@@ -568,7 +568,7 @@ This records where the build differs from §1–§9, so the plan stays consisten
 - Elementor page copy and seeded content are English-only content that the chosen tool (D-T2) or human translation must cover
 
 **Not yet done:**
-- MariaDB run (B-1): harness `tests/mariadb-compat.sh` written, not yet run
+- ~~MariaDB run (B-1)~~ **done 25 Nov:** `tests/mariadb-compat.sh` on MariaDB 11.4.5, 29/29 plus finder parity (limitations in `open-decisions.md` B-1)
 - manual screen-reader pass
 - Safari/iOS testing
 - Lighthouse performance run

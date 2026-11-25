@@ -13,6 +13,8 @@ $from = new SQLite3($src, SQLITE3_OPEN_READONLY);
 $from->busyTimeout(5000);
 $to = new SQLite3($dst);
 if (!$from->backup($to)) { fwrite(STDERR, "Backup failed\n"); exit(1); }
+// Make the copy self-contained: no -wal/-shm side files when it is opened later.
+$to->exec('PRAGMA journal_mode=DELETE');
 $to->close(); $from->close();
 chmod($dst, 0600);
 $chk = new SQLite3($dst, SQLITE3_OPEN_READONLY);

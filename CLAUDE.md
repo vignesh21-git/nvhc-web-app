@@ -32,6 +32,7 @@ npm run test:a11y                                # Playwright + axe browser suit
 tools/wp --path=wordpress eval-file tests/relationships.php   # relationship/sanitising/permission tests
 tools/wp --path=wordpress nvhc import|export|demo ...         # CSV data tools (see plugin README / implementation-plan §6)
 tools/wp --path=wordpress eval-file scripts/seed-pages.php    # (re)seed demo pages, menus, main phone setting
+tests/mariadb-compat.sh [stop]                   # MariaDB 11.4 compat run (user-space, 127.0.0.1:3307, throwaway WP in tools/mariadb/)
 ```
 
 To preview, VS Code forwards port 8080 (configured in `.vscode/settings.json`), so the site opens at `http://localhost:8080` in the Windows browser. **URLs follow the request's Host header:** `wp-config.php` sets `WP_HOME` dynamically and rejects malformed hosts with a 400. When testing with curl, send `-H 'Host: localhost:8080'`.

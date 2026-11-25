@@ -66,8 +66,9 @@ These come from `design-system.md` §10. All brand choices stay **provisional** 
 
 | ID | Item | Status |
 |---|---|---|
-| B-1 | **MariaDB compatibility test (R-15 safeguard 1).** Relationship tests pass on SQLite (`tests/relationships.php`, 29 checks). The user-space MariaDB 11.4.5 download (349 MB) failed twice (archive 504, mirror 404); a resumed download was still running at ~8 MB/min when the 25 Nov session time box ended. A harness (`tests/mariadb-compat.sh`: checksum-verified tarball, libaio from Ubuntu .deb without root, mariadbd on 127.0.0.1:3307, throwaway WP with nvhc-core, same relationship tests + finder comparison against the SQLite baseline) is written but **not yet run, so not committed**. | **Open:** run the harness next session. |
+| B-1 | **MariaDB compatibility test (R-15 safeguard 1).** Ran `tests/mariadb-compat.sh` on 25 Nov 2026 against **MariaDB 11.4.5** (user-space, 127.0.0.1:3307, `utf8mb4_unicode_ci`): `tests/relationships.php` **29/29 pass** (create, update, trash, delete, lookups, sanitising, permissions); seed CSV import OK; **13 finder cases return identical counts and order** to SQLite; export round trip lossless; `demo remove` verified. **Limitations vs production:** MariaDB is not MySQL 8 (production engine at InMotion still unknown, D-T10); MySQL 8 defaults to `utf8mb4_0900_ai_ci` and stricter `sql_mode`, so re-run the harness on the real staging DB; the throwaway site had no Astra/Elementor (Elementor pages not tested on MariaDB); demo-volume data only, no performance test. | **Resolved for MariaDB** (re-run on staging MySQL before launch). |
 | B-2 | Main appointments phone **800.787.2568** used in the demo (setting `main_phone`) | Verified from the header of https://www.nevadahealthcenters.org/ on 25 Nov 2026 |
+| B-4 | `wp nvhc demo remove` on MySQL/MariaDB | Now **refuses** unless `--skip-db-backup` confirms a database dump exists (it can only dump SQLite itself). Tested both branches on 25 Nov. |
 | B-3 | MyChart, Careers and online-donation URLs | Left empty (links hidden / pending note) until verified URLs are supplied (D-N8, D-N16, D-N14) |
 
 ## 5. Resolved
