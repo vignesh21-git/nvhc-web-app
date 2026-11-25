@@ -1,0 +1,5 @@
+external_id,title,summary,audience,expect,synonyms,demo
+svc-family-medicine,Family Medicine,"Primary care for patients of all ages, from checkups to ongoing care.","Children, adults and families.","Demonstration copy pending NVHC content review.","doctor, primary care, checkup, family doctor",1
+svc-dental,Dental,"Dental care to keep your teeth and gums healthy.","Children and adults.","Demonstration copy pending NVHC content review.","dentist, teeth, tooth, dental care",1
+svc-behavioral-health,Behavioral Health,"Support for mental and emotional health.","Children, teens and adults.","Demonstration copy pending NVHC content review.","counseling, mental health, therapy, therapist",1
+svc-pharmacy,Pharmacy,"Pharmacy services for NVHC patients.","NVHC patients.","Demonstration copy pending NVHC content review.","prescription, medication, medicine, refill",1

@@ -1,0 +1,2 @@
+external_id,name,credentials,specialties,languages,populations,services,locations,accepting_new,telehealth,bio,demo
+test-unflagged,Unflagged Person,MD,Family Medicine,English,Adults,svc-family-medicine,loc-elko,yes,no,"Validation test: must be rejected because demo=0.",0

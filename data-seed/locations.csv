@@ -1,0 +1,8 @@
+external_id,name,type,street,city,state,zip,phone,hours_mon,hours_tue,hours_wed,hours_thu,hours_fri,hours_sat,hours_sun,hours_note,services,appointment_info,pharmacy_info,access_info,closure_text,closure_start,closure_end,source_url,verified_on,demo
+loc-elko,Elko Family Medical & Dental Center,health-center,762 14th Street,Elko,NV,89801,,,,,,,,,,svc-behavioral-health|svc-dental|svc-family-medicine|svc-pharmacy,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-25,1
+loc-henderson,Henderson Family Health Center,health-center,"98 E. Lake Mead Pkwy, #103",Henderson,NV,89015,,,,,,,,,,svc-behavioral-health|svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-25,1
+loc-nellis,Nellis Family Medical Center,health-center,691 N. Nellis Blvd.,Las Vegas,NV,89110,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-25,1
+loc-north-las-vegas,North Las Vegas Family Health,health-center,"2225 Civic Center Dr., #224",N. Las Vegas,NV,89030,,,,,,,,,,svc-behavioral-health|svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-25,1
+loc-carlin,Carlin Community Health Center,health-center,310 Memory Lane,Carlin,NV,89822,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-25,1
+loc-wic-cambridge,WIC Cambridge,wic-office,"3900 Cambridge St., #202",Las Vegas,NV,89119,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-25,1
+loc-rmh-care-mobile,Ronald McDonald Care Mobile,mobile-program,,,,,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/ronald-mcdonald-care-mobile/,2026-11-25,1
