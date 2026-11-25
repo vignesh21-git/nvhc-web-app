@@ -57,6 +57,29 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 	await ctx.close();
 }
 
+// 2b. Responsive review widths (1440 / 1024 / 768 / 390): no horizontal scroll, nothing clipped past the
+//     viewport (footer copyright, hero, cards), hero art never overlaps the headline.
+{
+	for (const w of [1440, 1024, 768, 390]) {
+		const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+		const page = await ctx.newPage();
+		const bad = [];
+		for (const p of ['/', '/providers/', '/locations/', '/services/', '/about/', '/request-an-appointment/']) {
+			await page.goto(BASE + p, { waitUntil: 'networkidle' });
+			const m = await page.evaluate(() => {
+				const W = document.documentElement.clientWidth;
+				const clipped = [...document.querySelectorAll('body *')].filter((e) => !e.closest('.screen-reader-text, .nvhc-skip') && e.offsetParent !== null && e.getBoundingClientRect().right > W + 1).length;
+				const art = document.querySelector('.nvhc-hero-art'); const h1 = document.querySelector('.nvhc-hero h1');
+				const overlap = art && h1 && getComputedStyle(art).display !== 'none' ? art.getBoundingClientRect().left < h1.getBoundingClientRect().right : false;
+				return { over: document.documentElement.scrollWidth - W, clipped, overlap };
+			});
+			if (m.over > 1 || m.clipped || m.overlap) bad.push(`${p} overflow=${m.over} clipped=${m.clipped} artOverlap=${m.overlap}`);
+		}
+		bad.length ? fail('reflow', `${w}px: ${bad.join('; ')}`) : pass('reflow', `${w}px: 6 key pages — no horizontal scroll, nothing clipped, hero art clear of headline`);
+		await ctx.close();
+	}
+}
+
 // 3. Keyboard: desktop disclosure menus + mobile menu, Escape closes, focus returns
 {
 	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });

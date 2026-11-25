@@ -418,3 +418,49 @@ h3, .nvhc-h3 { font-weight: 700; letter-spacing: -.005em; }
 .nvhc-eyebrow--on-dark::before { background: var(--nvhc-gold-300); }
 /* Hide an Elementor section whose only content is a shortcode that rendered nothing (e.g. News with no posts). */
 .nvhc-page--elementor .e-con.nvhc-el-section:has(> .e-con-inner > .elementor-widget-shortcode:only-child .elementor-shortcode:empty) { display: none; }
+
+/* =====================================================================================
+   Final visual refinements (V2): hero balance, service icons, single appointment card, footer.
+   ===================================================================================== */
+
+/* Hero: two-column balance on desktop — copy left, original abstract art right; actions full width. */
+.nvhc-hero-art { display: none; }
+@media (min-width: 64em) {
+	.nvhc-page--elementor .e-con.nvhc-hero > .e-con-inner {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+		column-gap: clamp(2rem, 4vw, 4rem);
+		align-items: start;
+	}
+	.nvhc-page--elementor .e-con.nvhc-hero > .e-con-inner > * { grid-column: 1; min-width: 0; }
+	.nvhc-page--elementor .e-con.nvhc-hero > .e-con-inner > .nvhc-hero-art { display: block; grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+	.nvhc-page--elementor .e-con.nvhc-hero > .e-con-inner > .nvhc-hero-actions { grid-column: 1 / -1; margin-top: var(--nvhc-space-6); }
+	.nvhc-hero .nvhc-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.nvhc-hero-art__frame { position: relative; width: 100%; max-width: 520px; margin-inline: auto 0; aspect-ratio: 520 / 440; filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .22)); }
+.nvhc-hero-art__svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+	.nvhc-hero-art__frame { animation: nvhc-float 9s ease-in-out infinite alternate; }
+	@keyframes nvhc-float { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+}
+
+/* Service cards: subtle distinction via a tinted icon tile per service (palette-only, decorative). */
+.nvhc-card--service { gap: .5rem; }
+.nvhc-svc-icon { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; margin-bottom: .25rem; background: var(--nvhc-mint); color: var(--nvhc-pine-700); box-shadow: inset 0 0 0 1px rgba(11, 107, 87, .10); }
+.nvhc-svc--dental .nvhc-svc-icon { background: var(--nvhc-mist-100); color: var(--nvhc-pine-800); }
+.nvhc-svc--behavioral-health .nvhc-svc-icon { background: var(--nvhc-gold-100); color: var(--nvhc-gold-800); box-shadow: inset 0 0 0 1px rgba(133, 90, 11, .12); }
+.nvhc-svc--pharmacy .nvhc-svc-icon { background: var(--nvhc-blush); color: var(--nvhc-terra-700); box-shadow: inset 0 0 0 1px rgba(169, 71, 47, .12); }
+.nvhc-card--service:hover .nvhc-svc-icon { transform: scale(1.04); transition: transform var(--nvhc-motion); }
+
+/* Appointment options: a single card (no Patient Portal until the official URL exists) stays readable. */
+.nvhc-options--single { grid-template-columns: minmax(0, 560px); }
+
+/* Footer bottom: legal + language on one row, copyright on its own wrapping row; stacks on small screens. */
+.nvhc-footer__bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem 2rem; }
+.nvhc-footer__bottom > nav { min-width: 0; }
+.nvhc-footer__bottom > .nvhc-lang { justify-self: end; }
+.nvhc-footer__bottom > p { grid-column: 1 / -1; margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: .9375rem; line-height: 1.5; color: var(--nvhc-muted-on-dark); }
+@media (max-width: 47.99em) {
+	.nvhc-footer__bottom { grid-template-columns: minmax(0, 1fr); }
+	.nvhc-footer__bottom > .nvhc-lang { justify-self: start; }
+}

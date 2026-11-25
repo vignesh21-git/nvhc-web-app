@@ -101,6 +101,24 @@ Implementation touched presentation only: `tokens.css`, `components.css` (V2 lay
 - **Alert bar (info):** dark pine-950 strip, gold label, pill dismiss button. Warning and critical keep their status colours.
 - **Footer:** pine-950, on-dark text, white headings, gold hover links, gold-400 focus.
 
+### 3.1 Final refinements (25 Nov 2026)
+- **Hero visual balance:** an original, hand-coded abstract SVG fills the right column at ≥ 1024 px:
+  - layered pine ridges, a soft gold sun with faint "care" rings, a small constellation suggesting connected communities, a winding path
+  - **no text, logos or NVHC branding; no third-party or stock assets**; decorative (`aria-hidden`)
+  - drifts slowly; static under reduced motion
+  - hidden below 1024 px, so the headline and actions lead on tablet and phone
+  - the four action tiles sit in one row beneath on desktop
+  - **interim until approved NVHC photography exists (DS-4)**
+- **Service cards:** a 56 px tinted icon tile per service. Icons are original line drawings in palette tints:
+  - Family Medicine: mint/pine
+  - Dental: mist/pine-800
+  - Behavioral Health: gold-100/gold-800
+  - Pharmacy: blush/terracotta
+
+  The icons are decorative and the labels are text. The icon set is still provisional (DS-5).
+- **Patient Portal:** no placeholder wording. The portal card, tile and utility link appear **only** when an official MyChart URL is configured (D-N8). Until then the appointment section shows a single "Call" card.
+- **Footer bottom row:** a grid, with legal links and language switcher on one row and the copyright on its own wrapping row; everything stacks below 768 px. Verified at 1440, 1024, 768, 390 and 320 px with no horizontal scroll or clipping (automated in `tests/a11y.mjs`).
+
 ## 4. Section treatments
 | Section | Background |
 |---|---|
@@ -113,7 +131,7 @@ Implementation touched presentation only: `tokens.css`, `components.css` (V2 lay
 The homepage keeps the approved section order. An Elementor section whose only content is an empty shortcode (News with no posts) is hidden, so there's no blank gap.
 
 ## 5. Verification (25 Nov 2026)
-- `tests/a11y.mjs`: **114/114**, including axe WCAG A/AA on 21 pages × 2 sizes and **78 rendered default/hover/focus states** (S-1).
+- `tests/a11y.mjs`: **118/118** (incl. responsive checks at 1440/1024/768/390), including axe WCAG A/AA on 21 pages × 2 sizes and **78 rendered default/hover/focus states** (S-1).
 - `tests/demo-review.mjs`: 36 URLs × 2 sizes, **no problems**.
 - `tests/security.sh`: 23/23.
 - `tests/relationships.php`: 29/29.

@@ -56,8 +56,8 @@ These come from `design-system-v1.md` §10 (V1, now history); V2 open items are 
 | DS-1 | **Official logo files** (vector SVG or EPS) and usage rules (clear space, minimum size, versions for dark backgrounds). The website PNG is only 256×102 px. Until they arrive, a **temporary text-based wordmark** is used (safeguard S-2). | NVHC | D-N9 | Final header and footer branding |
 | DS-2 | Does the **RFP's logo artwork** match the website logo? It isn't included in our requirements brief. | Team, then NVHC | D-N9 | Final logo choice |
 | DS-3 | **Brand colours and fonts:** confirm, replace or adjust the provisional palette and fonts. *(Now V2 palette + Plus Jakarta Sans / Public Sans, R-16; still provisional.)* | NVHC | D-N9 | Final tokens (provisional tokens may be used meanwhile) |
-| DS-4 | **Photography:** existing NVHC photo library and licensing, or approval of a stock or illustration approach | NVHC | [R 10] | Hero and section imagery |
-| DS-5 | **Icon set:** approve an open-source SVG set; its licence must be disclosed | Team | [R 8] | Icon implementation |
+| DS-4 | **Photography:** existing NVHC photo library and licensing, or approval of a stock or illustration approach. *(Interim: original abstract SVG hero art, no third-party assets.)* | NVHC | [R 10] | Hero and section imagery |
+| DS-5 | **Icon set:** approve an open-source SVG set; its licence must be disclosed. *(Interim: four original hand-drawn service icons; no licence dependency.)* | Team | [R 8] | Icon implementation |
 | DS-6 | **Demo-data label colour** (purple, deliberately off-brand): confirm | Team | — | Demo label styling |
 | DS-7 | Is the current site's **orange accent #CF5F2B** part of NVHC's identity? It isn't used in the provisional system. | NVHC | D-N9 | Final palette |
 | DS-8 | **Homepage copy** (H1, section headings, donate message) is provisional and needs NVHC's tone and a Spanish review | NVHC | [R 16], D-N11 | Final homepage copy |

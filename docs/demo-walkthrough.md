@@ -11,7 +11,7 @@
 1. Start the site and check it:
    ```bash
    scripts/serve.sh status        # or: scripts/serve.sh start
-   npm run test:a11y              # 114 checks; expect "ALL CHECKS PASSED"
+   npm run test:a11y              # 118 checks; expect "ALL CHECKS PASSED"
    tests/security.sh              # 23 checks
    ```
 2. Open **http://localhost:8080** (VS Code forwards port 8080).
@@ -42,7 +42,7 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | 7 | Click a provider card | **"Demonstration data — fictional provider"** label (EN + ES); initials avatar, no fake photos; accepting new patients and telehealth | Provider profiles [R 11]; honesty |
 | 8 | **Find a Provider** → tick Spanish + Accepting new patients | Filters combine; each chip removes one filter | Provider finder [R 11] |
 | 9 | Search `dentist` | Synonym "top tasks" point to the Dental service and the locations that offer it | Search with health terms [R 13] |
-| 10 | **Request an Appointment** | Phone and patient-portal paths only; **no form, no patient health information collected**; MyChart link waits for NVHC's confirmed URL | Privacy [R 15, 21]; integrations [R 14.1] |
+| 10 | **Request an Appointment** | Phone path only for now; **no form, no patient health information collected**; the Patient Portal (MyChart) option appears automatically once NVHC confirms the official URL | Privacy [R 15, 21]; integrations [R 14.1] |
 | 11 | **Insurance & Payment** → Sliding-Fee | Plain language; facts only from the RFP; notes where NVHC-approved policy text is needed | Health communication |
 | 12 | Resize to phone width (or use DevTools) | Español and Request an Appointment stay visible; Menu opens with Donate first; Escape closes | Mobile [R 7.3, 20] |
 | 13 | Click **Español** | Honest entry page: the translation approach is still being decided; nothing is presented as translated | Language access [R 16] |

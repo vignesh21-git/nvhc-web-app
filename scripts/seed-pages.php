@@ -29,6 +29,7 @@ $w   = function ( $type, $settings ) use ( $eid ) {
 $h   = fn( $text, $tag = 'h2' ) => $w( 'heading', array( 'title' => $text, 'header_size' => $tag ) );
 $t   = fn( $html ) => $w( 'text-editor', array( 'editor' => $html ) );
 $sc  = fn( $code ) => $w( 'shortcode', array( 'shortcode' => $code ) );
+$scc = fn( $code, $class ) => $w( 'shortcode', array( 'shortcode' => $code, '_css_classes' => $class ) ); // shortcode widget with a CSS class hook
 $sec = function ( $classes, array $widgets ) use ( $eid ) {
 	return array( 'id' => $eid(), 'elType' => 'container', 'settings' => array( 'content_width' => 'boxed', 'css_classes' => 'nvhc-el-section ' . $classes, 'flex_direction' => 'column' ), 'elements' => $widgets );
 };
@@ -66,7 +67,7 @@ $home = $page(
 	'',
 	0,
 	array(
-		$sec( 'nvhc-hero', array( $t( '<p class="nvhc-eyebrow nvhc-eyebrow--on-dark">Community health care since 1977</p>' ), $h( 'Health care for you and your family, close to home', 'h1' ), $t( '<p class="nvhc-lead">Nevada Health Centers offers family medicine, dental care, behavioral health and pharmacy services across Nevada.</p>' ), $sc( '[nvhc_task_tiles]' ) ) ),
+		$sec( 'nvhc-hero', array( $t( '<p class="nvhc-eyebrow nvhc-eyebrow--on-dark">Community health care since 1977</p>' ), $h( 'Health care for you and your family, close to home', 'h1' ), $t( '<p class="nvhc-lead">Nevada Health Centers offers family medicine, dental care, behavioral health and pharmacy services across Nevada.</p>' ), $scc( '[nvhc_hero_art]', 'nvhc-hero-art' ), $scc( '[nvhc_task_tiles]', 'nvhc-hero-actions' ) ) ),
 		$sec( '', array( $h( 'Find care near you' ), $sc( '[nvhc_quick_find]' ) ) ),
 		$sec( 'nvhc-bg-stone', array( $h( 'Our services' ), $sc( '[nvhc_services]' ) ) ),
 		$sec( 'nvhc-bg-green', array( $h( 'Ready to make an appointment?' ), $sc( '[nvhc_appointment_options]' ) ) ),
@@ -118,7 +119,7 @@ $page(
 );
 
 // ---- Plain pages ----
-$page( 'request-an-appointment', 'Request an Appointment', '[nvhc_appointment_options]<h2>Before your visit</h2><p>Have your insurance card (if you have one) and a photo ID ready when you call.</p>', 0, null, 'Call your health center or use the Patient Portal. Appointments are not booked through this website.' );
+$page( 'request-an-appointment', 'Request an Appointment', '[nvhc_appointment_options]<h2>Before your visit</h2><p>Have your insurance card (if you have one) and a photo ID ready when you call.</p>', 0, null, 'Call your health center to make an appointment. Appointments are not booked through this website.' );
 $page( 'contact-us', 'Contact Us', '<h2>Call us</h2><p>Appointments: [nvhc_main_phone]</p><p><a href="/locations/">Find a location</a> for the address of each health center.</p><p class="nvhc-help">Please do not send medical information through this website.</p>', 0, null, 'How to reach Nevada Health Centers.' );
 $page( 'accessibility-statement', 'Accessibility Statement', '<p>We want this website to be usable by everyone. This demonstration site is being built to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, applying WCAG 2.2 practices where feasible.</p><p>Accessibility is tested with automated tools and by hand (keyboard and screen reader). We do not rely on an accessibility overlay.</p><p>If something on this site is hard to use, please call [nvhc_main_phone] and tell us.</p><div class="nvhc-notice"><strong>Demonstration note:</strong> this statement is provisional. A formal accessibility report will be produced before launch.</div>' );
 $page( 'espanol', 'Información en español', '<div lang="es"><p class="nvhc-lead">Estamos preparando la versión en español de este sitio web.</p><p>Esta es una demostración. La traducción completa del sitio todavía no está disponible.</p><h2>Citas</h2><p>Llame al [nvhc_main_phone].</p><p><a href="/locations/">Buscar una ubicación</a> (página en inglés)</p></div><div class="nvhc-notice" lang="en"><strong>Demonstration note:</strong> the Spanish translation approach (D-T2) is not decided yet. This page is an honest entry point and needs human review before publication.</div>' );
