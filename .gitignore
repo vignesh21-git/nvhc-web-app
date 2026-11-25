@@ -33,3 +33,10 @@ desktop.ini
 !/wordpress/wp-content/plugins/
 /wordpress/wp-content/plugins/*
 !/wordpress/wp-content/plugins/nvhc-core/
+
+# Testing (Playwright/axe): track package.json + package-lock.json only
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+tests/artifacts/

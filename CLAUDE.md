@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Working folder for Fat Elephant's proposal and build for the **Nevada Health Centers (NVHC) website redesign** on WordPress. `NVHC_Website_Requirements_FatElephant.pdf` is the requirements brief, compiled from the client's RFP and vendor Q&A. Treat it as the source of truth for scope. It cites `[RFP x]` and `[Q&A]` references; keep those citations when writing proposal or design material.
 
-The demo is due **30 Nov 2026**. Development happens only in this SNA Labs environment; there is no sync with LocalWP. **No sudo** is available, so don't run `apt` or `sudo` commands.
+The **proposal** is due 30 Nov 2026, 5 pm PT. The **demo date is TBD**: it is not confirmed, so don't treat 30 Nov as the demo deadline. Development happens only in this SNA Labs environment; there is no sync with LocalWP. The approved planning documents are in `docs/`: IA, technical architecture, roadmap and open decisions. Read them before building anything. **No sudo** is available, so don't run `apt` or `sudo` commands.
 
 ## Layout
 
@@ -27,7 +27,11 @@ Put NVHC-specific work only in the child theme (`Template: astra`) and the `nvhc
 scripts/serve.sh start|stop|restart|status|log   # runs `wp server` on 0.0.0.0:8080, 4 workers, php-dev.ini
 tools/wp --path=wordpress <command>              # WP-CLI
 php -l path/to/file.php                          # lint
-cp data/nvhc.sqlite backups/nvhc-$(date +%F).sqlite   # DB backup; `wp db export/query` don't work on SQLite
+php scripts/db-backup.php <label>                # WAL-safe DB backup (SQLite online backup API) + integrity check; never `cp` the live DB
+npm run test:a11y                                # Playwright + axe browser suite (project-local; browsers in tools/ms-playwright)
+tools/wp --path=wordpress eval-file tests/relationships.php   # relationship/sanitising/permission tests
+tools/wp --path=wordpress nvhc import|export|demo ...         # CSV data tools (see plugin README / implementation-plan §6)
+tools/wp --path=wordpress eval-file scripts/seed-pages.php    # (re)seed demo pages, menus, main phone setting
 ```
 
 To preview, VS Code forwards port 8080 (configured in `.vscode/settings.json`), so the site opens at `http://localhost:8080` in the Windows browser. **URLs follow the request's Host header:** `wp-config.php` sets `WP_HOME` dynamically and rejects malformed hosts with a 400. When testing with curl, send `-H 'Host: localhost:8080'`.
@@ -38,6 +42,8 @@ To preview, VS Code forwards port 8080 (configured in `.vscode/settings.json`), 
 - WP-CLI runs without `php-dev.ini`, so it reports a 2M upload limit. The web server runs with 64M.
 - SQLite reports *matched* rows as affected (for example in `wp elementor replace-urls`), so don't read row counts as changes.
 - Elementor editor load and save, front-end rendering, CSS generation and revisions were verified on SQLite on 25 Nov 2026.
+- SQLite runs in **WAL mode**: copying `data/nvhc.sqlite` alone can miss recent writes. Use `scripts/db-backup.php`.
+- `wp db export` / `wp db query` don't work on SQLite.
 
 ## Astra architecture (for child-theme work)
 
