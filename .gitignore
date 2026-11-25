@@ -1,0 +1,35 @@
+# Pristine vendor copies (protected by originals.sha256, not tracked)
+/astra/
+/wp-content/
+
+# Local tooling, secrets, runtime (data/ holds the SQLite DB)
+/data/
+/tools/
+/backups/
+/logs/
+/.admin-credentials
+
+# Defence in depth: never commit these anywhere in the tree
+*.sqlite
+*.sqlite-*
+*.sql
+*.log
+.env
+.env.*
+wp-config.php
+.ht.sqlite
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# WordPress install: track only NVHC custom code
+/wordpress/*
+!/wordpress/wp-content/
+/wordpress/wp-content/*
+!/wordpress/wp-content/themes/
+/wordpress/wp-content/themes/*
+!/wordpress/wp-content/themes/nvhc/
+!/wordpress/wp-content/plugins/
+/wordpress/wp-content/plugins/*
+!/wordpress/wp-content/plugins/nvhc-core/
