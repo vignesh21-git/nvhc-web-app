@@ -73,3 +73,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* In-page skip link ("Skip to results"): hidden until focused, then a visible button-like link. */
 .nvhc-skip { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .nvhc-skip:focus, .nvhc-skip:focus-visible { position: static; left: auto; width: auto; height: auto; overflow: visible; display: inline-block; margin-bottom: 1rem; padding: .75rem 1rem; background: var(--nvhc-white); color: var(--nvhc-brown-900); border: 2px solid var(--nvhc-brown-800); border-radius: var(--nvhc-radius-md); outline: 3px solid var(--nvhc-brown-800) !important; outline-offset: 2px !important; }
+/* Focus indicator must appear instantly: inherited transitions (e.g. Elementor link styles) were
+   animating the outline from currentColor, leaving a near-invisible ring for ~200ms (found by S-1 test). */
+:focus-visible { transition: none !important; }

@@ -15,7 +15,7 @@ const PAGES = [
 	'/request-an-appointment/', '/insurance-payment/', '/insurance-payment/sliding-fee-discount/',
 	'/about/', '/donate/', '/contact-us/', '/accessibility-statement/', '/espanol/', '/?s=dentist', '/?s=qqqzzz', '/no-such-page/',
 ];
-const results = { axe: [], console: [], reflow: [], keyboard: [], nojs: [], links: [], focus: [], spanish: [] };
+const results = { axe: [], console: [], reflow: [], keyboard: [], nojs: [], links: [], focus: [], spanish: [], states: [], perf: [] };
 let failures = 0;
 const fail = (area, msg) => { failures++; results[area].push({ ok: false, msg }); console.log(`FAIL [${area}] ${msg}`); };
 const pass = (area, msg) => { results[area].push({ ok: true, msg }); console.log(`ok   [${area}] ${msg}`); };
@@ -186,6 +186,69 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 		const clipped = await page.evaluate(() => [...document.querySelectorAll('.nvhc-btn, .nvhc-tile, .nvhc-nav a, .nvhc-nav__toggle')].filter((e) => e.scrollWidth > e.clientWidth + 1).length);
 		over > 1 || clipped ? fail('spanish', `${w}px: overflow ${over}px, ${clipped} clipped controls with longer text`) : pass('spanish', `${w}px: longer Spanish-length text wraps without overflow or clipping`);
 		await page.screenshot({ path: `${OUT}/home-es-${w}.png` });
+		await ctx.close();
+	}
+}
+
+// 8. S-1: contrast in RENDERED component states (default / hover / focus), measured on real elements.
+//    Text vs effective background >= 4.5 (>= 3 for large text); focus outline vs page background >= 3.
+{
+	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const page = await ctx.newPage();
+	const targets = [
+		['/', ['.nvhc-btn--primary', '.nvhc-btn--donate', '.nvhc-nav__toggle', '.nvhc-nav__list > li > a', '.nvhc-tile', '.nvhc-tile--primary', '.nvhc-hero-links a', '.nvhc-footer a', '.nvhc-lang a', '.nvhc-utility a', '.nvhc-alert__dismiss', '.nvhc-btn--donate-solid', '.nvhc-card h3 a']],
+		['/providers/?language%5B%5D=spanish', ['.nvhc-btn--secondary', '.nvhc-chip a', '.nvhc-badge--yes', '.nvhc-badge--neutral', '.nvhc-demo-label', '.nvhc-breadcrumbs a', '.nvhc-filters .nvhc-check', '.nvhc-input']],
+		['/locations/', ['.nvhc-badge--type', '.nvhc-card--location h3 a', '.nvhc-pagination a, .nvhc-card__actions a']],
+		['/locations/elko-family-medical-dental-center/', ['.nvhc-panel a', '.nvhc-source a']],
+	];
+	const measure = (sel) => page.evaluate((s) => {
+		const el = document.querySelector(s); if (!el) return null;
+		const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const [r, g, b, a = 1] = m[1].split(',').map(Number); return { r, g, b, a }; };
+		const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+		const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+		const bgOf = (n) => { for (let e = n; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0.5) return c; } return { r: 255, g: 255, b: 255, a: 1 }; };
+		const cs = getComputedStyle(el); const fg = parse(cs.color); const bg = bgOf(el);
+		const large = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
+		const out = { text: ratio(fg, bg), need: large ? 3 : 4.5 };
+		if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) out.outline = ratio(parse(cs.outlineColor), bgOf(el.parentElement));
+		return out;
+	}, sel);
+	let bad = 0, n = 0;
+	for (const [url, sels] of targets) {
+		await page.goto(BASE + url, { waitUntil: 'networkidle' });
+		for (const s of sels) {
+			if (!(await page.$(s))) { fail('states', `${url}: selector ${s} not found`); bad++; continue; }
+			await page.mouse.move(0, 0);
+			const d = await measure(s); n++;
+			await page.hover(s).catch(() => {}); await page.waitForTimeout(250); const h = await measure(s); n++; // let hover transitions settle
+			await page.evaluate((x) => document.querySelector(x).focus({ focusVisible: true }), s).catch(() => {}); const f = await measure(s); n++; // keyboard-style focus (:focus-visible)
+			for (const [state, m] of [['default', d], ['hover', h], ['focus', f]]) {
+				if (m.text < m.need) { bad++; fail('states', `${url} ${s} [${state}] text contrast ${m.text.toFixed(2)} < ${m.need}`); }
+				if (state === 'focus' && m.outline !== undefined && m.outline < 3) { bad++; fail('states', `${url} ${s} [focus] outline contrast ${m.outline.toFixed(2)} < 3`); }
+			}
+		}
+	}
+	if (!bad) pass('states', `${n} rendered states measured (default/hover/focus on ${targets.reduce((a, t) => a + t[1].length, 0)} components): all text >= AA, focus outlines >= 3:1`);
+	await ctx.close();
+}
+
+// 9. Performance budgets (indicative: local PHP dev server, no CDN/caching). Mobile viewport.
+{
+	const budgets = { lcp: 2500, cls: 0.1, kb: 1500, requests: 60 };
+	for (const p of ['/', '/providers/', '/locations/', '/locations/elko-family-medical-dental-center/']) {
+		const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+		const page = await ctx.newPage();
+		await page.addInitScript(() => {
+			window.__lcp = 0; window.__cls = 0;
+			new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
+			new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+		});
+		await page.goto(BASE + p, { waitUntil: 'networkidle' });
+		await page.waitForTimeout(300);
+		const m = await page.evaluate(() => { const res = performance.getEntriesByType('resource'); const nav = performance.getEntriesByType('navigation')[0]; const bytes = res.reduce((a, r) => a + (r.transferSize || r.encodedBodySize || 0), 0) + (nav ? nav.transferSize || nav.encodedBodySize : 0); const js = res.filter((r) => r.initiatorType === 'script').reduce((a, r) => a + (r.encodedBodySize || 0), 0); const fonts = res.filter((r) => /\.(woff2?|ttf|otf)(\?|$)/.test(r.name)).length; const thirdParty = res.filter((r) => !r.name.startsWith(location.origin)).map((r) => new URL(r.name).host); return { lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(3), kb: Math.round(bytes / 1024), requests: res.length + 1, jsKb: Math.round(js / 1024), fonts, thirdParty: [...new Set(thirdParty)] }; });
+		const over = Object.keys(budgets).filter((k) => m[k] > budgets[k]);
+		const msg = `${p}: LCP ${m.lcp}ms, CLS ${m.cls}, ${m.kb} KB, ${m.requests} requests, JS ${m.jsKb} KB, web fonts ${m.fonts}, third-party hosts [${m.thirdParty.join(', ')}]`;
+		over.length || m.thirdParty.length ? fail('perf', `${msg} — over budget: ${over.join(', ') || 'third-party requests'}`) : pass('perf', msg);
 		await ctx.close();
 	}
 }

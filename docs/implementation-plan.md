@@ -552,8 +552,10 @@ This records where the build differs from §1–§9, so the plan stays consisten
 | Demo data | — | Pages, providers, locations, services and the demo alert are all flagged `_nvhc_demo_data`; on MySQL/MariaDB `demo remove` requires `--skip-db-backup` (operator confirms a dump); `wp nvhc demo remove --yes` backs up (CSV + WAL-safe SQLite copy), removes, verifies 0 flagged / 0 orphans | Tested end to end, then restored |
 
 **Tests in the repo:**
-- `tests/a11y.mjs` (Playwright + axe): **108 checks passing** on 25 Nov.
-- `tests/relationships.php`: **29 checks passing on SQLite**.
+- `tests/a11y.mjs` (Playwright + axe): **113 checks passing** on 25 Nov, including rendered states and performance.
+- `tests/relationships.php`: **29 checks passing** on SQLite **and MariaDB 11.4.5**.
+- `tests/security.sh`: **23 checks passing**.
+- `tests/mariadb-compat.sh`: MariaDB run.
 
 **Visual QA (manual screenshot review), 25 Nov:** found and fixed four issues the automated suite missed:
 - mobile-only header controls showing on desktop (CSS specificity)
@@ -567,8 +569,23 @@ This records where the build differs from §1–§9, so the plan stays consisten
 - the language switcher and `/espanol/` page are built
 - Elementor page copy and seeded content are English-only content that the chosen tool (D-T2) or human translation must cover
 
+**M8 QA and hardening (25 Nov, evening):**
+- **Hardening** (`nvhc-core/includes/hardening.php`):
+  - REST user endpoints hidden from visitors
+  - `?author=` and author archives return 404
+  - XML-RPC refused (403)
+  - no generator or version meta, no X-Pingback
+  - verified that admin `/users/me` and the Elementor editor still work
+- **`tests/security.sh`:** 23 HTTP checks (data exposure, enumeration, reflected XSS, malformed parameters), all passing.
+- **S-1 rendered-state contrast** added to `tests/a11y.mjs`: 78 states on 26 components, all passing. This found a real issue: focus outlines were *animating* in from `currentColor` (near-invisible for about 200 ms on the green tile). Fixed with `:focus-visible { transition: none }`.
+- **Performance budgets** (local dev server, mobile, indicative):
+  - LCP 160–210 ms; CLS ≤ 0.055
+  - Home 622 KB / 23 requests (Elementor assets); finders about 380 KB / 9 requests
+  - 0 web fonts, 0 third-party hosts
+- **Production web-server rules still needed:** deny `readme.html`, `license.txt` and `xmlrpc.php`; security headers (CSP, HSTS); real backups and monitoring [R 21].
+
 **Not yet done:**
 - ~~MariaDB run (B-1)~~ **done 25 Nov:** `tests/mariadb-compat.sh` on MariaDB 11.4.5, 29/29 plus finder parity (limitations in `open-decisions.md` B-1)
 - manual screen-reader pass
 - Safari/iOS testing
-- Lighthouse performance run
+- Lighthouse score itself (not installed; equivalent LCP/CLS/weight budgets measured with Playwright instead)
