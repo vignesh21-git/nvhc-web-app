@@ -80,6 +80,31 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 	}
 }
 
+// 2c. Header 1024–1440px: logo, language, Donate and Request an Appointment on ONE row; compact search
+//     (1024–1199) opens as a panel, focuses its field, closes with Escape; nothing shifts or overflows.
+{
+	const issues = [];
+	for (const w of [1024, 1100, 1199, 1200, 1280, 1440]) {
+		const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+		const page = await ctx.newPage();
+		await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+		await page.evaluate(() => document.fonts.ready);
+		const h = await page.evaluate(() => Math.round(document.querySelector('.nvhc-masthead').getBoundingClientRect().height));
+		const ctas = await page.evaluate(() => ['.nvhc-header__actions .nvhc-btn--donate', '.nvhc-header__actions .nvhc-btn--primary', '.nvhc-lang--desktop'].every((s) => { const e = document.querySelector(s); return e && e.offsetParent !== null; }));
+		if (h > 90 || !ctas) issues.push(`${w}px masthead ${h}px, CTAs+language visible=${ctas}`);
+		if (w < 1200) {
+			const t = page.locator('.nvhc-search-toggle');
+			await t.focus(); await page.keyboard.press('Enter');
+			const open = await page.evaluate(() => ({ exp: document.querySelector('.nvhc-search-toggle').getAttribute('aria-expanded'), focus: document.activeElement.id, h: Math.round(document.querySelector('.nvhc-masthead').getBoundingClientRect().height), over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+			await page.keyboard.press('Escape');
+			const closed = await page.evaluate(() => ({ exp: document.querySelector('.nvhc-search-toggle').getAttribute('aria-expanded'), back: document.activeElement.classList.contains('nvhc-search-toggle') }));
+			if (open.exp !== 'true' || open.focus !== 'nvhc-search-header' || open.h > 90 || open.over > 1 || closed.exp !== 'false' || !closed.back) issues.push(`${w}px compact search: ${JSON.stringify({ open, closed })}`);
+		}
+		await ctx.close();
+	}
+	issues.length ? fail('reflow', `header: ${issues.join('; ')}`) : pass('reflow', 'header single row 1024–1440px with language, Donate and Request an Appointment visible; compact search (1024–1199) opens, focuses, closes with Esc, no shift');
+}
+
 // 3. Keyboard: desktop disclosure menus + mobile menu, Escape closes, focus returns
 {
 	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });

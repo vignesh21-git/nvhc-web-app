@@ -464,3 +464,18 @@ h3, .nvhc-h3 { font-weight: 700; letter-spacing: -.005em; }
 	.nvhc-footer__bottom { grid-template-columns: minmax(0, 1fr); }
 	.nvhc-footer__bottom > .nvhc-lang { justify-self: start; }
 }
+
+/* Header, 1024–1199px: keep logo, language, Donate and Request an Appointment on ONE row by collapsing
+   the inline search into the existing Search toggle (same behaviour as mobile; opens a full-width row).
+   Without JS the inline search stays (narrower) so search is always available. */
+@media (min-width: 64em) and (max-width: 74.99em) {
+	.js .nvhc-header .nvhc-search-toggle { display: inline-flex; }
+	.nvhc-masthead { position: relative; }
+	.js .nvhc-header__search { display: none; }
+	/* Open search = dropdown panel under the Search button; nothing else in the header moves. */
+	.js .nvhc-header__search.is-open { display: block; position: absolute; top: calc(100% - .25rem); right: 0; width: min(560px, 100%); z-index: 70; padding: .75rem; background: var(--nvhc-white); border: 1px solid var(--nvhc-border-subtle); border-radius: var(--nvhc-radius-lg); box-shadow: var(--nvhc-shadow-lg); }
+	.js .nvhc-header__search .nvhc-search-form input[type="search"] { width: 100%; flex: 1; }
+	.no-js .nvhc-search-form input[type="search"] { width: 10rem; }
+	.nvhc-header__actions { gap: .6rem; }
+	.nvhc-masthead { column-gap: .75rem; }
+}

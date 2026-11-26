@@ -1,7 +1,7 @@
 // Final demo review: every public URL at desktop + mobile. Checks HTTP status, console/page errors,
 // failed sub-requests, broken images, horizontal overflow, H1 count, empty/dead links, duplicate IDs,
 // missing in-page anchor targets, and all internal links. Full-page screenshots for visual review.
-// Run: PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs [urls-file]
+// Run: scripts/list-demo-urls.sh && PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs [urls-file]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 
@@ -9,7 +9,7 @@ const BASE = process.env.BASE || 'http://localhost:8080';
 const OUT = 'tests/artifacts/review';
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-const urls = fs.readFileSync(process.argv[2], 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
+const urls = fs.readFileSync(process.argv[2] || 'tests/demo-urls.txt', 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
 const problems = [];
 const links = new Set();
 const browser = await chromium.launch();

@@ -29,6 +29,9 @@ tools/wp --path=wordpress <command>              # WP-CLI
 php -l path/to/file.php                          # lint
 php scripts/db-backup.php <label>                # WAL-safe DB backup (SQLite online backup API) + integrity check; never `cp` the live DB
 npm run test:a11y                                # Playwright + axe browser suite (project-local; browsers in tools/ms-playwright)
+PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/finder-workflows.mjs   # end-to-end patient workflows (JS on)
+scripts/list-demo-urls.sh && PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs   # every public URL x 2 viewports
+tests/security.sh                                # HTTP-level security checks
 tools/wp --path=wordpress eval-file tests/relationships.php   # relationship/sanitising/permission tests
 tools/wp --path=wordpress nvhc import|export|demo ...         # CSV data tools (see plugin README / implementation-plan §6)
 tools/wp --path=wordpress eval-file scripts/seed-pages.php    # (re)seed demo pages, menus, main phone setting

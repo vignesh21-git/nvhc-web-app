@@ -1,6 +1,6 @@
 # NVHC Website Demo: Handover (25 Nov 2026)
 
-**Branch:** `feature/phase3-build`, 15 commits ahead of `main`. **Not merged**; `main` stays at `522dcab` until review.
+**Branch:** `feature/phase3-build`, 16 commits ahead of `main`. **Not merged**; `main` stays at `522dcab` until review.
 **Demo URL:** http://localhost:8080 (through VS Code port forwarding from the SNA Labs host). Admin: `/wp-admin/`; credentials are in `.admin-credentials` (mode 600, not in git).
 **Status:** working demo with **Design System V2 "High Desert"** (`design-system.md`; V1 kept in `design-system-v1.md`). Design, copy and demo data are **provisional, pending NVHC approval**.
 
@@ -65,11 +65,12 @@
   - `/?s=dentist` (synonyms)
   - `/no-such-page/` (404)
 
-## 3. Test results (25 Nov 2026, all passing)
+## 3. Test results (26 Nov 2026, all passing)
 | Suite | Result |
 |---|---|
-| `tests/demo-review.mjs`: 36 URLs × desktop/mobile | **No problems** (status, JS errors, failed requests, images, overflow, H1, IDs, anchors, unnamed controls, 39 internal links) |
-| `npm run test:a11y` (Playwright + axe) | **118/118**: responsive checks at 1440/1024/768/390; axe WCAG 2.x A/AA (21 pages × 2 sizes); 78 rendered default/hover/focus states; 320 px reflow; keyboard and Esc; no-JS finders; focus visibility; Spanish-length text; brand-colour regression; performance budgets |
+| `tests/demo-review.mjs` (URL list from `scripts/list-demo-urls.sh` → `tests/demo-urls.txt`): 36 URLs × desktop/mobile | **No problems** (status, JS errors, failed requests, images, overflow, H1, IDs, anchors, unnamed controls, 39 internal links) |
+| `npm run test:a11y` (Playwright + axe) | **119/119**: header single row 1024–1440 px + compact search behaviour; responsive checks at 1440/1024/768/390; axe WCAG 2.x A/AA (21 pages × 2 sizes); 78 rendered default/hover/focus states; 320 px reflow; keyboard and Esc; no-JS finders; focus visibility; Spanish-length text; brand-colour regression; performance budgets |
+| `tests/finder-workflows.mjs` (JS on, desktop + phone) | **26/26**: home tile → location finder → city/type filters → chip removal → ZIP → location → provider (demo label) → appointment (phone path, no form); provider filters + empty-state recovery; services hub → filtered locations; search synonym → top task |
 | `tests/security.sh` | **23/23** |
 | `tests/relationships.php` | **29/29 on SQLite and on MariaDB 11.4.5** (`tests/mariadb-compat.sh`); finder results identical on both |
 | Performance (local dev server, mobile; indicative) | LCP about 0.1–0.35 s; CLS ≤ 0.029; Home about 730 KB / 26 requests; finders about 490 KB / 12 requests (incl. about 95 KB self-hosted fonts); 0 third-party hosts |
@@ -99,6 +100,19 @@ Everything seeded is flagged `_nvhc_demo_data` and can be removed with `tools/wp
 | MyChart, Careers, online-donation URLs | **Empty by design.** Patient Portal and Careers links/cards are hidden (no placeholder wording) until NVHC confirms official URLs; Donate page shows a demo note for the Raiser's Edge link |
 | Colours, wordmark, layout | Provisional design system; not NVHC brand standards (DS-1 to DS-8) |
 
+## 4b. Responsive header and final screenshots
+- **Header:**
+  - **≥ 1200 px:** wordmark, language switcher, inline search, Donate and Request an Appointment on one row.
+  - **1024–1199 px:** the same row, with search collapsed into a **Search** button that opens a right-aligned panel. The panel focuses its field, closes with Esc, and moves nothing else; without JS the inline search stays.
+  - **< 1024 px:** compact mobile header (Español, Search, Menu) with a full-width Request an Appointment button.
+- **Final screenshots** (`tests/artifacts/`, git-ignored, regenerate with the commands in §5):
+  - `final/home-{1440,1200,1024,768,390}.png` (full homepage)
+  - `final/header-{1440,1200,1024,768,390}.png` and `final/header-1024-search-open.png`
+  - `final/{provider-finder,location-elko,services-hub,request-appointment}-1280.png`
+  - `demo/`: 26 desktop/mobile page screenshots + walkthrough video
+  - `demo-v1/`: the earlier V1 look, for comparison
+  - `review/`: full-page screenshot of every URL at both sizes
+
 ## 5. Restart steps (if the SSH session disconnects)
 The server runs detached (its own session), so **an SSH disconnect does not stop it**. You only need these steps after a host or container restart, or if the site doesn't load:
 
@@ -119,7 +133,9 @@ The server runs detached (its own session), so **an SSH disconnect does not stop
    ```bash
    scripts/serve.sh log                    # server log
    tail logs/wp-debug.log                  # PHP log
-   npm run test:a11y                       # browser checks
+   npm run test:a11y                       # browser + accessibility + responsive checks
+   PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/finder-workflows.mjs
+   scripts/list-demo-urls.sh && PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs
    tests/security.sh
    ```
 6. If something broke, restore the last database backup with the server stopped:

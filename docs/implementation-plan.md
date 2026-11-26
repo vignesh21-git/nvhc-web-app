@@ -601,6 +601,12 @@ This records where the build differs from §1–§9, so the plan stays consisten
   - Empty shortcode sections are now hidden.
 - All suites pass (a11y 114, review 36×2, security 23, relationships 29).
 
+**Final refinements (26 Nov):**
+- Header single row from 1024 px (compact search panel for 1024–1199 px).
+- `tests/finder-workflows.mjs`: 26 end-to-end checks with JavaScript on.
+- `scripts/list-demo-urls.sh`: makes the review independent of temporary files.
+- All suites pass.
+
 **Not yet done:**
 - ~~MariaDB run (B-1)~~ **done 25 Nov:** `tests/mariadb-compat.sh` on MariaDB 11.4.5, 29/29 plus finder parity (limitations in `open-decisions.md` B-1)
 - manual screen-reader pass

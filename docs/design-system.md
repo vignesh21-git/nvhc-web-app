@@ -119,6 +119,8 @@ Implementation touched presentation only: `tokens.css`, `components.css` (V2 lay
 - **Patient Portal:** no placeholder wording. The portal card, tile and utility link appear **only** when an official MyChart URL is configured (D-N8). Until then the appointment section shows a single "Call" card.
 - **Footer bottom row:** a grid, with legal links and language switcher on one row and the copyright on its own wrapping row; everything stacks below 768 px. Verified at 1440, 1024, 768, 390 and 320 px with no horizontal scroll or clipping (automated in `tests/a11y.mjs`).
 
+- **Header, 1024–1199 px:** the inline search collapses into the existing Search button, which opens a right-aligned dropdown panel (white, 20 px radius, large shadow), so the logo, language switcher, Donate and Request an Appointment stay on one row. ≥ 1200 px keeps the inline search. Automated in `tests/a11y.mjs`.
+
 ## 4. Section treatments
 | Section | Background |
 |---|---|
@@ -131,7 +133,7 @@ Implementation touched presentation only: `tokens.css`, `components.css` (V2 lay
 The homepage keeps the approved section order. An Elementor section whose only content is an empty shortcode (News with no posts) is hidden, so there's no blank gap.
 
 ## 5. Verification (25 Nov 2026)
-- `tests/a11y.mjs`: **118/118** (incl. responsive checks at 1440/1024/768/390), including axe WCAG A/AA on 21 pages × 2 sizes and **78 rendered default/hover/focus states** (S-1).
+- `tests/a11y.mjs`: **119/119** (incl. responsive checks at 1440/1024/768/390 and the single-row header from 1024 px), including axe WCAG A/AA on 21 pages × 2 sizes and **78 rendered default/hover/focus states** (S-1).
 - `tests/demo-review.mjs`: 36 URLs × 2 sizes, **no problems**.
 - `tests/security.sh`: 23/23.
 - `tests/relationships.php`: 29/29.
