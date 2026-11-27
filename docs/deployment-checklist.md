@@ -1,0 +1,214 @@
+# Deployment Checklist: `nvhc.zeal.ninja` (NVHC demo)
+
+**For:** the Fat Elephant team deploying the NVHC demo on 27 Nov 2026.
+**Scope:** demo/evaluation site only. This is **not** NVHC production (production is a separate project: InMotion preferred [R 22], MySQL, dev/staging/prod).
+**Prepared:** 26 Nov 2026, from read-only checks. **Nothing in hosting, DNS, SSL, reverse proxy or deployment configuration was changed.**
+
+---
+
+## 0. Verified current state (26 Nov 2026, ~03:20 UTC)
+
+| Item | Finding |
+|---|---|
+| DNS | `nvhc.zeal.ninja` → `106.51.76.75` (the shared edge, same as `ksaqua.zeal.ninja`) |
+| HTTPS | Edge terminates TLS with a Let's Encrypt certificate (subject `zeal.ninja`, wildcard SANs). `http://` → 301 → `https://`. curl verifies the certificate without errors. |
+| Routing | **Already live:** `https://nvhc.zeal.ninja/` returns **200** with our demo. The edge forwards to this container's **PHP dev server on port 8080** (`X-Powered-By: PHP/8.3.6`, no Apache header). Edge source addresses in `logs/server.log`: `10.20.144.3`, `10.20.144.5`. |
+| Indexing | `<meta name="robots" content="noindex, nofollow">` (WordPress "discourage search engines" is on) |
+| Hardening (public) | `/wp-json/wp/v2/users` 404 · `/xmlrpc.php` 403 · database path 404 |
+| **Blocker 1: mixed content** | Pages served over HTTPS contain **`http://nvhc.zeal.ninja/...` URLs** (61 on the homepage, including stylesheets and scripts). Browsers block insecure assets on HTTPS pages, so public visitors probably see an **unstyled site**. Cause: TLS ends at the edge, PHP sees plain HTTP, and `wp-config.php` builds `WP_HOME` from `$_SERVER['HTTPS']`. |
+| **Blocker 2: admin login loop** | `https://nvhc.zeal.ninja/wp-login.php` → **302 to itself** (same root cause: WordPress doesn't know the request was HTTPS). Admin can't log in through the domain. Login via VS Code port-forward (`http://localhost:8080`) still works. |
+| Restart | Tested: `scripts/serve.sh stop/start` keeps all data and settings identical; pages, fonts and Elementor CSS return 200; DB `integrity_check` = ok. **No auto-start**: after a container restart someone must run `scripts/serve.sh start` (cron is available but unused). |
+| Logs | `logs/server.log` is about 11 MB and grows continuously (mostly PHP dev-server "Failed to poll event" noise). No rotation. |
+| Disk | 6.7 GB free · backups 16 MB (49 entries) · test artefacts 36 MB |
+
+---
+
+## 1. Decisions needed before starting (team)
+
+| # | Decision | Recommendation |
+|---|---|---|
+| DEP-1 | **Serving option.** **A:** keep the edge → PHP dev server (`:8080`) and fix HTTPS detection. **B:** move to an Apache vhost on this box (needs a sysadmin: root-owned `/etc/apache2`, edge must target port 80, file permissions for `www-data`). | **A for the demo** (already routed, least change). B only if the demo must run for weeks or under load. |
+| DEP-2 | **Public access.** Leave the demo fully public (noindex), or restrict `/wp-admin` / `/wp-login.php` (or the whole site) at the edge, for example with Basic Auth or an IP allow-list | At least restrict wp-admin and login at the edge if the edge supports it; otherwise rotate the admin password and keep the demo banner. **Needs the edge owner.** |
+| DEP-3 | **Auto-start after container restart.** Add a cron `@reboot` entry for `scripts/serve.sh start`? | Yes, with approval (cron is running). |
+| DEP-4 | **Log rotation** for `logs/server.log` and `logs/wp-debug.log` | Yes: a daily cron job to truncate or rotate, keeping 7 days |
+| DEP-5 | Keep **indexing off**, the **demo banner** and **all demo data** on the public demo | Yes (fictional providers and provisional locations are labelled; nothing NVHC-confirmed is implied) |
+| DEP-6 | **Who can see the demo** (D-T1): share the public URL with evaluators? | Decide before announcing the URL |
+
+---
+
+## 2. Pre-deployment (do first)
+
+- [ ] `cd ~/nvhc-website && git status`: clean on `feature/phase3-build` (only the untracked PDF, D-T9). **Don't merge to `main`** unless approved.
+- [ ] Record the commit to deploy: `git rev-parse --short HEAD` (currently `1def6dc` plus the uncommitted docs from 26 Nov, which need commit approval).
+- [ ] Database backup, verified:
+  ```bash
+  php scripts/db-backup.php pre-deploy
+  ```
+  Expect `integrity_check: ok` and matching row counts.
+- [ ] Original backups: `sha256sum --quiet -c originals.sha256` (4,465 files).
+- [ ] Core and plugin integrity:
+  ```bash
+  tools/wp --path=wordpress core verify-checksums
+  tools/wp --path=wordpress plugin verify-checksums elementor sqlite-database-integration
+  ```
+- [ ] Baseline test run, local (must all pass):
+  ```bash
+  npm run test:a11y
+  PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/finder-workflows.mjs
+  scripts/list-demo-urls.sh && PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs
+  tests/security.sh
+  tools/wp --path=wordpress eval-file tests/relationships.php
+  ```
+
+---
+
+## 3. Deployment steps: Option A (edge → PHP dev server :8080)
+
+### 3.1 Confirm what the edge sends (before changing code)
+- [ ] Confirm with the edge owner, or by a short **temporary** check, that the edge sends `X-Forwarded-Proto: https` (and `X-Forwarded-For`) and which source IPs it uses. Seen so far: `10.20.144.3`, `10.20.144.5`.
+- [ ] If a temporary diagnostic is used, keep it **local-only or admin-only** and **delete it immediately**. Never leave a header dump publicly reachable.
+
+### 3.2 HTTPS awareness in `wp-config.php` (code change, needs approval; not applied)
+Proposed: insert **before** the existing `WP_HOME` block. Only trust the header from the edge addresses.
+```php
+// Behind the zeal.ninja edge proxy: TLS ends at the edge. Trust X-Forwarded-Proto ONLY from the edge.
+$nvhc_edge = array( '10.20.144.3', '10.20.144.5' ); // confirm on deployment day (3.1)
+if ( in_array( $_SERVER['REMOTE_ADDR'] ?? '', $nvhc_edge, true )
+	&& 'https' === strtolower( $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '' ) ) {
+	$_SERVER['HTTPS'] = 'on';
+}
+```
+- [ ] If the edge does **not** send `X-Forwarded-Proto`, fallback: treat requests with `Host: nvhc.zeal.ninja` from the edge addresses as HTTPS. The edge already forces HTTPS for this name.
+- [ ] Keep the dynamic `WP_HOME` logic, so `http://localhost:8080` (VS Code) keeps working. Optional: also `define( 'FORCE_SSL_ADMIN', true )` **only for** `nvhc.zeal.ninja`.
+- [ ] `php -l wordpress/wp-config.php`. Note that `wp-config.php` is **git-ignored**: record the change in `docs/handover.md` instead.
+
+### 3.3 WordPress URLs
+- [ ] The stored `home`/`siteurl` (`http://localhost:8080`) are only CLI fallbacks; browser URLs follow the Host header. **Don't search-replace** the database for the demo.
+- [ ] Menus and Elementor links are relative (`/donate/` etc.), so nothing to rewrite.
+- [ ] After the change:
+  ```bash
+  tools/wp --path=wordpress elementor flush-css
+  ```
+  Then load `/`, `/about/`, `/donate/` and `/insurance-payment/` over the domain to regenerate CSS.
+
+### 3.4 Restart and verify (see §6 for the full test list)
+- [ ] `scripts/serve.sh restart`, then `curl -sI https://nvhc.zeal.ninja/` → 200.
+- [ ] **Mixed content gone:**
+  ```bash
+  curl -s https://nvhc.zeal.ninja/ | grep -c 'http://nvhc.zeal.ninja'
+  ```
+  Expect `0`.
+- [ ] **Login works:** `https://nvhc.zeal.ninja/wp-login.php` returns 200 (not a 302 loop). Log in, open Providers, and open the Elementor editor for Home.
+
+### 3.5 Operations (if DEP-3/DEP-4 approved)
+- [ ] `crontab -e`, then add:
+  ```
+  @reboot cd /home/ks.ganesh97/nvhc-website && scripts/serve.sh start
+  ```
+- [ ] Log rotation, for example a daily cron that keeps the last 5,000 lines of `logs/server.log` and copies the previous day to `logs/archive/`. Make sure `logs/` stays git-ignored.
+
+---
+
+## 4. Option B (Apache vhost) differences, only if DEP-1 = B
+- [ ] **Sysadmin:** vhost `nvhc.zeal.ninja` → `DocumentRoot /home/ks.ganesh97/nvhc-website/wordpress`, `AllowOverride All`, `mod_rewrite` (enabled), and a WordPress `.htaccess`. The edge must forward to Apache (port 80) instead of 8080.
+- [ ] Apache's PHP 8.3 has `pdo_sqlite`/`sqlite3` (verified) but **no GD** (same as now).
+- [ ] Set PHP limits for Apache to match `php-dev.ini` (64M upload/post, 512M memory, 5000 input vars).
+- [ ] **Permissions** (your account is in the `www-data` group):
+  - `chgrp -R www-data data wordpress/wp-content/uploads`, then `chmod 2770 data` and `chmod -R g+rwX data wordpress/wp-content/uploads`.
+  - The SQLite directory must be group-writable because of the WAL and SHM files.
+  - Everything else should be readable by the group but not writable. `wp-config.php` should be 640 with group `www-data`.
+- [ ] Add `RemoteIPHeader`/`X-Forwarded-Proto` handling (3.2 still applies). Deny `readme.html`, `license.txt` and `xmlrpc.php` in the vhost.
+- [ ] Stop the dev server once Apache is verified.
+
+---
+
+## 5. Database persistence and backups
+- [ ] The live database is `data/nvhc.sqlite` (WAL mode), **outside the web root**. Restarts don't affect it (tested 26 Nov). **Never `cp` the live file**; use `php scripts/db-backup.php <label>`.
+- [ ] Backup points:
+  - before deployment (`pre-deploy`)
+  - after a successful deployment (`post-deploy`)
+  - daily, if the demo runs more than a day (cron, with approval)
+- [ ] Retention: keep the last 14 plus all `pre-*` milestone backups. Prune older ones manually (backups are git-ignored; 16 MB today).
+- [ ] Off-box copy: copy the `post-deploy` backup to team storage (not into git).
+- [ ] **Restore** (server stopped):
+  ```bash
+  scripts/serve.sh stop
+  php -r '$s=new SQLite3($argv[1],SQLITE3_OPEN_READONLY); $d=new SQLite3("data/nvhc.sqlite"); var_dump($s->backup($d), $d->querySingle("PRAGMA integrity_check"));' backups/<file>.sqlite
+  scripts/serve.sh start
+  tools/wp --path=wordpress elementor flush-css
+  ```
+
+---
+
+## 6. Security checklist (demo)
+- [ ] Rotate the admin password before announcing the URL:
+  ```bash
+  tools/wp --path=wordpress user update nvhcadmin --user_pass=<new>
+  ```
+  Update `.admin-credentials` (mode 600, git-ignored). Never paste it into chat, docs or git.
+- [ ] Keep: `DISALLOW_FILE_EDIT` on, `WP_DEBUG_DISPLAY` off, automatic updates off (frozen demo), noindex, demo banner.
+- [ ] Re-run the security suite against the domain:
+  ```bash
+  BASE=https://nvhc.zeal.ninja HOST=nvhc.zeal.ninja tests/security.sh
+  ```
+  The malformed-Host check may be answered by the edge rather than WordPress; record the result either way.
+- [ ] Confirm over the domain:
+  - `/wp-json/wp/v2/users` → 404
+  - `/xmlrpc.php` → 403
+  - `/?author=1` → 404
+  - no `<meta name="generator">`
+  - `/../data/nvhc.sqlite` → 404
+- [ ] Known exposure on the dev server: `readme.html` and `license.txt` are reachable (version disclosure). Accept for the demo, or block at the edge (DEP-2).
+- [ ] **No PHI:** no forms exist. MyChart, Careers and the donation link stay hidden until NVHC confirms the URLs (D-N8, D-N16, D-N14). **Don't add placeholder URLs.**
+- [ ] HSTS and security headers (CSP, X-Frame-Options, Referrer-Policy) belong at the edge. Ask the edge owner; don't change them from here.
+
+---
+
+## 7. Post-deployment testing (against `https://nvhc.zeal.ninja`)
+- [ ] **Browser suite against the domain:**
+  ```bash
+  BASE=https://nvhc.zeal.ninja npm run test:a11y
+  ```
+  The `npm` script sets the browser path. Expect 119/119. If timing differs over the network, re-run once before investigating.
+- [ ] **Journeys:**
+  ```bash
+  BASE=https://nvhc.zeal.ninja PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/finder-workflows.mjs
+  ```
+  Expect 26/26.
+- [ ] **Every page:**
+  ```bash
+  BASE=https://nvhc.zeal.ninja PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs
+  ```
+  Expect no problems. This also catches failed (blocked) sub-requests, so it proves the mixed-content fix.
+- [ ] **Manual browser check** (Windows Chrome/Edge, plus a phone over mobile data):
+  - Home: hero, tiles, fonts loaded, no console warnings about mixed content
+  - Find a Location: Henderson, then type filter, then a chip
+  - Elko → provider (demo label) → Request an Appointment (phone only)
+  - Español page
+  - Keyboard: Tab to the skip link, open a menu with Enter, close with Esc
+- [ ] **Admin:** log in over HTTPS; edit and save a provider; open the Elementor editor for Home, **don't save**, close.
+- [ ] **Restart drill:** `scripts/serve.sh restart`; site back within 5 s; data unchanged (`tools/wp --path=wordpress nvhc demo status`: 10 / 7 / 4 / 1 / 9).
+- [ ] `php scripts/db-backup.php post-deploy`
+
+## 8. Rollback
+1. Revert the `wp-config.php` HTTPS block (keep a copy as `wordpress/wp-config.php.pre-deploy`, which is git-ignored).
+2. `scripts/serve.sh restart`.
+3. If data changed unexpectedly, restore `backups/nvhc-pre-deploy-*.sqlite` (§5).
+4. `tools/wp --path=wordpress elementor flush-css` and reload the Elementor pages.
+5. Re-run `tests/security.sh` and `tests/demo-review.mjs` locally.
+
+## 9. Not part of this deployment (still pending, see `open-decisions.md`)
+- **NVHC:**
+  - brand and fonts approval (DS-3)
+  - logo (DS-1), photography (DS-4)
+  - MyChart, Careers and donation URLs (D-N8, D-N16, D-N14)
+  - appointment and privacy rules (D-N2)
+  - service list (D-N3), legal notices (D-N12)
+  - the 18 Nov Q&A (D-N15)
+- **Team:**
+  - D-T1: demo date and audience
+  - D-T2: translation tool
+  - D-T7: location sign-off
+  - D-T9: the requirements PDF, currently untracked and **not git-ignored**
+  - DEP-1 to DEP-6 above
+- **Testing:** manual screen reader, Safari/iOS, MySQL 8 staging.

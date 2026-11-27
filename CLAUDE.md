@@ -38,6 +38,8 @@ tools/wp --path=wordpress eval-file scripts/seed-pages.php    # (re)seed demo pa
 tests/mariadb-compat.sh [stop]                   # MariaDB 11.4 compat run (user-space, 127.0.0.1:3307, throwaway WP in tools/mariadb/)
 ```
 
+**Public routing (found 26 Nov 2026):** the shared edge proxy already serves `https://nvhc.zeal.ninja` from this dev server (:8080), terminating TLS at the edge. Until the `wp-config.php` HTTPS fix in `docs/deployment-checklist.md` §3.2 is approved and applied, HTTPS pages contain `http://` asset URLs and `/wp-login.php` loops. Don't change hosting, DNS, SSL or proxy settings without approval. After a **container** restart the server must be started manually (`scripts/serve.sh start`).
+
 To preview, VS Code forwards port 8080 (configured in `.vscode/settings.json`), so the site opens at `http://localhost:8080` in the Windows browser. **URLs follow the request's Host header:** `wp-config.php` sets `WP_HOME` dynamically and rejects malformed hosts with a 400. When testing with curl, send `-H 'Host: localhost:8080'`.
 
 ## Environment constraints

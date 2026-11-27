@@ -1,7 +1,7 @@
 # NVHC Website Demo: Handover (25 Nov 2026)
 
 **Branch:** `feature/phase3-build`, 16 commits ahead of `main`. **Not merged**; `main` stays at `522dcab` until review.
-**Demo URL:** http://localhost:8080 (through VS Code port forwarding from the SNA Labs host). Admin: `/wp-admin/`; credentials are in `.admin-credentials` (mode 600, not in git).
+**Demo URL:** http://localhost:8080 (through VS Code port forwarding from the SNA Labs host). **Also already publicly routed** at `https://nvhc.zeal.ninja` (the edge proxy forwards to the dev server on :8080), but over HTTPS it currently has **mixed content and an admin login loop** (B-6, B-7). See `docs/deployment-checklist.md` and `docs/handover-status.md`. Admin: `/wp-admin/`; credentials are in `.admin-credentials` (mode 600, not in git).
 **Status:** working demo with **Design System V2 "High Desert"** (`design-system.md`; V1 kept in `design-system-v1.md`). Design, copy and demo data are **provisional, pending NVHC approval**.
 
 ## 1. Completed features
@@ -114,7 +114,7 @@ Everything seeded is flagged `_nvhc_demo_data` and can be removed with `tools/wp
   - `review/`: full-page screenshot of every URL at both sizes
 
 ## 5. Restart steps (if the SSH session disconnects)
-The server runs detached (its own session), so **an SSH disconnect does not stop it**. You only need these steps after a host or container restart, or if the site doesn't load:
+The server runs detached (its own session), so **an SSH disconnect does not stop it**. A **container restart does stop it**: there's no auto-start yet (DEP-3), and that happened on 25 Nov at about 20:03 UTC. You only need these steps after a host or container restart, or if the site doesn't load:
 
 1. Reconnect VS Code (Remote-SSH) to the SNA Labs host and open the `~/nvhc-website` folder.
 2. In a terminal:

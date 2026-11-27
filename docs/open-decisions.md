@@ -42,7 +42,7 @@
 | D-T6 | Should **Contact Us** have a form in the demo? | **No:** show contact details only, consistent with the no-form decision | Phase 7 |
 | D-T7 | **Which real locations** for the demo (5 health centers, 1 mobile program, 1 WIC office), and who checks their public sources? | Use NVHC's own public website as the source; record URL and date; leave anything unverifiable blank | Phase 5. **Still open.** A *provisional* seed was used for build/testing on 25 Nov 2026 (`data-seed/locations.csv`): 7 locations whose name, address and listed services appear on nevadahealthcenters.org Northern/Southern Nevada, WIC and Ronald McDonald Care Mobile pages (source URL + date on each record); phones and hours left blank (not on those pages). Selection and **human verification** still need team sign-off. |
 | D-T8 | If brand assets (D-N9) don't arrive in time, can we use a **neutral placeholder palette** labelled as provisional? | Yes, an accessible neutral palette marked "provisional" | Phase 2 |
-| D-T9 | Should the requirements PDF be **committed to git** or ignored? | Keep it out of git (client internal document) and add it to `.gitignore` | Repo hygiene |
+| ~~D-T9~~ | Should the requirements PDF be **committed to git** or ignored? | Keep it out of git (client internal document) and add it to `.gitignore` | **Resolved (R-17):** git-ignored 27 Nov 2026, never committed |
 | D-T10 | **Production database migration** from SQLite (dev) to MySQL: what route? | Rebuild on MySQL and load content through the `nvhc-core` CSV import and WordPress export; don't convert the database file | Production |
 | D-T11 | Is the **Elementor (free) dependency** acceptable in production, given disclosure and portability? | Yes, limited to editorial layouts; no Pro | Production proposal |
 | D-T12 | **Accessibility and performance targets** in §7 of `technical-architecture.md`: adopt as the proposal's measurable targets? | Yes | Proposal |
@@ -69,7 +69,23 @@ These come from `design-system-v1.md` §10 (V1, now history); V2 open items are 
 | B-1 | **MariaDB compatibility test (R-15 safeguard 1).** Ran `tests/mariadb-compat.sh` on 25 Nov 2026 against **MariaDB 11.4.5** (user-space, 127.0.0.1:3307, `utf8mb4_unicode_ci`): `tests/relationships.php` **29/29 pass** (create, update, trash, delete, lookups, sanitising, permissions); seed CSV import OK; **13 finder cases return identical counts and order** to SQLite; export round trip lossless; `demo remove` verified. **Limitations vs production:** MariaDB is not MySQL 8 (production engine at InMotion still unknown, D-T10); MySQL 8 defaults to `utf8mb4_0900_ai_ci` and stricter `sql_mode`, so re-run the harness on the real staging DB; the throwaway site had no Astra/Elementor (Elementor pages not tested on MariaDB); demo-volume data only, no performance test. | **Resolved for MariaDB** (re-run on staging MySQL before launch). |
 | B-2 | Main appointments phone **800.787.2568** used in the demo (setting `main_phone`) | Verified from the header of https://www.nevadahealthcenters.org/ on 25 Nov 2026 |
 | B-4 | `wp nvhc demo remove` on MySQL/MariaDB | Now **refuses** unless `--skip-db-backup` confirms a database dump exists (it can only dump SQLite itself). Tested both branches on 25 Nov. |
+| B-5 | `nvhc.zeal.ninja` already publicly routed to the dev server (:8080) by the edge proxy (found 26 Nov) | Open: see DEP-2, DEP-6 |
+| B-6 | Mixed content over HTTPS (`http://` asset URLs) because TLS ends at the edge | **Open: deployment blocker**, fix in `deployment-checklist.md` §3.2 (needs approval) |
+| B-7 | Admin login redirect loop over HTTPS (same cause as B-6) | **Open: deployment blocker** |
+| B-8 | No auto-start after a container restart | Open: DEP-3 |
+| B-9 | `logs/server.log` grows without rotation (about 11 MB on 26 Nov) | Open: DEP-4 |
 | B-3 | MyChart, Careers and online-donation URLs | Left empty (links hidden / pending note) until verified URLs are supplied (D-N8, D-N16, D-N14) |
+
+## 4b. Deployment decisions for `nvhc.zeal.ninja` (team, open)
+
+| ID | Decision | Recommendation (see `deployment-checklist.md` §1) |
+|---|---|---|
+| DEP-1 | Serving option: A = edge → PHP dev server :8080 (current); B = Apache vhost (needs sysadmin) | A for the demo |
+| DEP-2 | Restrict `/wp-admin` and login (or the whole site) at the edge? | Restrict admin if the edge supports it; rotate the admin password regardless |
+| DEP-3 | Auto-start via cron `@reboot` | Yes, with approval |
+| DEP-4 | Log rotation for `logs/` | Yes, with approval |
+| DEP-5 | Keep noindex, the demo banner and labelled demo data on the public demo | Yes |
+| DEP-6 | Who receives the public URL (links to D-T1) | Decide before sharing |
 
 ## 5. Resolved
 
@@ -91,3 +107,5 @@ These come from `design-system-v1.md` §10 (V1, now history); V2 open items are 
 | R-14 | IP-2: site-settings storage (raised in `implementation-plan.md` §0) | **Approved:** use the **WordPress Settings API** for the configurable main phone number and the MyChart, Careers and Donate URLs, with validation, sanitising and output escaping. Empty values hide the related link; no invented URLs. | 25 Nov 2026 |
 | R-15 | Implementation plan | `implementation-plan.md` **approved** subject to R-11 to R-14 and these safeguards: (1) **during M2, test relationship storage on both SQLite and MySQL** (create, update, delete, lookup); (2) **no unverified real location information**; (3) **D-T7, D-T2 and D-T1 stay unresolved**; (4) the 6.5–7.5 working-day estimate is **never a reason to reduce accessibility or QA scope**. Work proceeds one milestone at a time with an approval gate after each. | 25 Nov 2026 |
 | R-16 | Design System V2 "High Desert" | Team decision (25 Nov 2026): adopt V2 as the **provisional** design baseline, **pending NVHC approval**. Original palette (pine/ink, Nevada gold, desert terracotta; white, linen and mist sections), welcoming dark-pine hero, pill buttons, soft shadows. **Plus Jakarta Sans** (headings/UI) + **Public Sans** (body), self-hosted after licence and source verification (S-3; both SIL OFL 1.1; see `themes/nvhc/assets/fonts/README.md`). Apollo Hospitals used as an aesthetic reference only; nothing copied. **V1 (R-10) kept as history** in `design-system-v1.md`. Functionality, content model, finders and accessibility unchanged; all suites re-run and passing. |
+| R-17 | D-T9: requirements PDF | Added to `.gitignore` (27 Nov 2026); **not committed**, no git history. |
+| R-18 | Deployment decisions (27 Nov 2026) | DEP-1: keep the PHP dev server for this temporary demo · DEP-2: site public, **admin/login restricted at the proxy** once the access method is confirmed · DEP-3: safe auto-start · DEP-4: log rotation · DEP-5: keep demo banner, demo data, noindex · DEP-6: URL for the team and approved evaluators only · HTTPS fix approved, trusting **only verified** proxy addresses. Results in `deployment-checklist.md` §10. |

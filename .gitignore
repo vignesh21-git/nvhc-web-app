@@ -40,3 +40,6 @@ playwright-report/
 blob-report/
 playwright/.cache/
 tests/artifacts/
+
+# D-T9 (27 Nov 2026): client-internal requirements brief — never commit
+/NVHC_Website_Requirements_FatElephant.pdf
