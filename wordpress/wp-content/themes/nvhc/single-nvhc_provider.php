@@ -28,15 +28,21 @@ while ( have_posts() ) :
 		</div></div>
 		<div class="nvhc-container nvhc-main nvhc-detail">
 			<div>
+				<div class="nvhc-block">
 				<h2><?php esc_html_e( 'About', 'nvhc' ); ?></h2>
 				<div class="nvhc-prose"><?php the_content(); ?></div>
+				</div>
 				<?php if ( $services ) : ?>
+					<div class="nvhc-block">
 					<h2><?php esc_html_e( 'Services', 'nvhc' ); ?></h2>
-					<ul><?php foreach ( $services as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $s->post_title ) . '</a></li>'; } ?></ul>
+					<ul class="nvhc-linklist"><?php foreach ( $services as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $s->post_title ) . '</a></li>'; } ?></ul>
+					</div>
 				<?php endif; ?>
 				<?php if ( $locations ) : ?>
+					<div class="nvhc-block">
 					<h2><?php esc_html_e( 'Where to see this provider', 'nvhc' ); ?></h2>
 					<ul class="nvhc-grid nvhc-grid--2"><?php foreach ( $locations as $l ) { echo '<li>'; get_template_part( 'template-parts/cards/card-location', null, array( 'post' => $l ) ); echo '</li>'; } ?></ul>
+					</div>
 				<?php endif; ?>
 			</div>
 			<aside class="nvhc-panel" aria-labelledby="nvhc-at-a-glance">

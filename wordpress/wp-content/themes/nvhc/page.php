@@ -14,7 +14,7 @@ while ( have_posts() ) :
 	<main id="main" class="nvhc-page<?php echo $is_elementor ? ' nvhc-page--elementor' : ''; ?>">
 		<?php if ( $is_elementor ) : ?>
 			<?php if ( ! is_front_page() ) : ?>
-				<div class="nvhc-container" style="padding-top:var(--nvhc-space-5)"><?php nvhc_breadcrumbs(); ?></div>
+				<div class="nvhc-page-crumbs"><div class="nvhc-container"><?php nvhc_breadcrumbs(); ?></div></div>
 			<?php endif; ?>
 			<?php the_content(); ?>
 		<?php else : ?>

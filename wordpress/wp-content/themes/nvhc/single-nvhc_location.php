@@ -27,15 +27,19 @@ while ( have_posts() ) :
 				<?php endif; ?>
 				<div class="nvhc-prose"><?php the_content(); ?></div>
 				<?php if ( $svcs ) : ?>
+					<div class="nvhc-block">
 					<h2><?php esc_html_e( 'Services at this location', 'nvhc' ); ?></h2>
-					<ul><?php foreach ( $svcs as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $s->post_title ) . '</a></li>'; } ?></ul>
+					<ul class="nvhc-linklist"><?php foreach ( $svcs as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $s->post_title ) . '</a></li>'; } ?></ul>
+					</div>
 				<?php endif; ?>
 				<?php foreach ( array( '_nvhc_appointment_info' => __( 'Appointments', 'nvhc' ), '_nvhc_pharmacy_info' => __( 'Pharmacy', 'nvhc' ), '_nvhc_access_info' => __( 'Accessibility and transportation', 'nvhc' ) ) as $k => $h ) : $txt = nvhc_core_get( $id, $k ); if ( $txt ) : ?>
-					<h2><?php echo esc_html( $h ); ?></h2><p><?php echo esc_html( $txt ); ?></p>
+					<div class="nvhc-block"><h2><?php echo esc_html( $h ); ?></h2><p><?php echo esc_html( $txt ); ?></p></div>
 				<?php endif; endforeach; ?>
 				<?php if ( $provs ) : ?>
+					<div class="nvhc-block">
 					<h2><?php esc_html_e( 'Providers at this location', 'nvhc' ); ?></h2>
 					<ul class="nvhc-grid nvhc-grid--2"><?php foreach ( $provs as $p ) { echo '<li>'; get_template_part( 'template-parts/cards/card-provider', null, array( 'post' => $p ) ); echo '</li>'; } ?></ul>
+					</div>
 				<?php endif; ?>
 				<p class="nvhc-source"><?php
 				$src = nvhc_core_get( $id, '_nvhc_source_url' );
