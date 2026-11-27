@@ -141,11 +141,13 @@ if ( in_array( $_SERVER['REMOTE_ADDR'] ?? '', $nvhc_edge, true )
 ---
 
 ## 6. Security checklist (demo)
-- [ ] Rotate the admin password before announcing the URL:
+- [ ] Rotate the admin password before announcing the URL. **Prepared; not yet run** (it needs your go-ahead):
   ```bash
-  tools/wp --path=wordpress user update nvhcadmin --user_pass=<new>
+  scripts/rotate-admin-password.sh            # dry run: shows what it will do
+  scripts/rotate-admin-password.sh --apply    # backs up the DB, sets a random 24-char password, ends all sessions
   ```
-  Update `.admin-credentials` (mode 600, git-ignored). Never paste it into chat, docs or git.
+  - The password never appears on screen, in logs or on a command line (it is passed by environment variable). The script writes it only to `.admin-credentials` (mode 600, git-ignored). Read it there, and never paste it into chat, docs or git.
+  - The apply path was tested on 27 Nov against a throwaway user and a scratch credentials file: the new password verified, and the real admin account and `.admin-credentials` were untouched.
 - [ ] Keep: `DISALLOW_FILE_EDIT` on, `WP_DEBUG_DISPLAY` off, automatic updates off (frozen demo), noindex, demo banner.
 - [ ] Re-run the security suite against the domain:
   ```bash
@@ -253,6 +255,11 @@ Verified over HTTPS:
 | Forged `X-Forwarded-Proto` from 127.0.0.1 | ignored |
 | `http://localhost:8080` | unchanged |
 
+**Further hardening, proposed and not applied:**
+- `wordpress/wp-config.php` is mode `0664`. Its pre-fix original was `0600`; the edit tool recreated the file with the default umask.
+- Proposed: `chmod 600 wordpress/wp-config.php`. The dev server and WP-CLI both run as the file's owner, so nothing breaks. **This needs approval.**
+- No other change to the HTTPS logic is proposed. It is already minimal: one verified proxy IP, plus the `X-Forwarded-Proto` check.
+
 ### 10.4 Edge rate limiting (outside our control)
 - The edge returns **HTTP 429** to bursts. The Elementor editor makes about 509 requests on load, and about 105 of them got 429 when it was loaded through the public domain.
 - Under sustained automated test traffic, the 429s also hit theme CSS, JS and fonts, so pages render unstyled.
@@ -293,3 +300,35 @@ Pristine Astra and Elementor copies were re-verified with `sha256sum -c original
 ### 10.7 Still open before "deployment complete"
 - **DEP-2:** restricting `/wp-admin` and `/wp-login.php` at the proxy needs the edge owner and an agreed access method (IP allow-list, VPN or basic auth). Nothing was applied at app level without approval.
 - **Optional:** ask the edge owner to review the 429 threshold.
+
+### 10.8 Investigation: who changed `wp-config.php` on 25 Nov (B-11)
+These are the facts that can be established from inside the container (27 Nov 2026):
+
+| Time (UTC, 25 Nov) | Event | Evidence |
+|---|---|---|
+| 19:53 | Last action of this Claude Code session before the gap. It was idle until about 20:08. | Session transcript |
+| 20:01:41–44 | **Container re-provisioned:** `~/.ssh/authorized_keys`, `~/.config/code-server/essentials.yaml` and `~/init.sh` were rewritten | File mtimes |
+| 20:01:44 | `~/init.sh`, the platform deploy hook that runs as root, now ends with a new NVHC block: "Start the NVHC WordPress demo after each deploy as its owning user", followed by `runuser -u ks.ganesh97 -- …/scripts/serve.sh start` | Content and mtime |
+| 20:01:45 | Dev server started by that hook | `server.log` |
+| 20:02–20:16 | Requests arrive from a second edge address, `10.20.144.5`, which has not been seen since | §10.2 header log |
+| **20:03:04** | **`wp-config.php` edited**: the any-client `X-Forwarded-Proto` / forced-`https` block | mtime, kept in `backups/config-pre-deploy-*/` |
+| 20:03:13 | Dev server restarted (new `wp server` router file in `/tmp`) | File mtime |
+
+**Ruled out:**
+- this Claude Code session. Its transcript reads that block for the first time on 27 Nov and never writes it.
+- other Claude sessions: none ran on 25 Nov.
+- GitHub Copilot CLI: its process logs show start-up messages only.
+- VS Code editor saves: there is no local history entry for `wp-config.php`.
+- the shell: there is no history entry.
+
+**Conclusion:**
+- The edit came from outside our tooling, in the same 80-second window as a platform-side re-provisioning that set up `nvhc.zeal.ninja` (deploy hook, edge route, second edge node).
+- The most likely source is the SNA Labs platform operator, or an automated deploy agent that has write access to the home directory. **This is inferred, not proven.**
+- The identity cannot be established from inside the container.
+
+**Recommendations:**
+1. Ask the SNA Labs platform owner for the deploy or audit log for 25 Nov 2026, 20:00–20:05 UTC, and who has write access to this home directory.
+2. Ask them to tell us before changing project files in future.
+3. Leave the `init.sh` hook in place. It is consistent with our cron watchdog: `serve.sh start` is a no-op when the server is already running, and `autostart.sh` checks status first.
+
+No platform file was changed.

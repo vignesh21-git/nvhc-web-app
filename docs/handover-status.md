@@ -25,13 +25,14 @@
 | B-6 / B-7 | Mixed content and the login loop over HTTPS | **Fixed** (§10.3) |
 | B-8 / B-9 | No auto-start; growing `server.log` | **Fixed** (§10.5) |
 | B-10 | Requirements PDF not git-ignored | **Fixed** (D-T9; git-ignored) |
-| B-11 | An unknown party edited `wp-config.php` on 25 Nov at 20:03, trusting forwarded headers from anyone. This caused the login loop. | Replaced by the verified-proxy fix; the original is kept in the backup. **Worth asking who has write access to the container.** |
+| B-11 | An unknown party edited `wp-config.php` on 25 Nov at 20:03, trusting forwarded headers from anyone. This caused the login loop. | Replaced by the verified-proxy fix; the original is kept in the backup. **Investigated (§10.8):** not made by this session, any Claude session, Copilot, the editor or the shell. The edit was made 80 s after a platform re-provisioning that set up the public route, so the SNA Labs platform side is the likely source (not proven). **Ask the platform owner for the 25 Nov 20:00–20:05 UTC deploy log.** |
 | B-12 | The edge proxy rate-limits bursts (HTTP 429): it affects the Elementor editor and automated test runs over the public URL | Not changeable by us. Edit through localhost; the public test failures were caused by 429s only (§10.4). |
 
 ## 3. Pending: approvals and decisions (nothing invented)
 - **Your approval:**
   - **DEP-2:** the admin/login restriction at the proxy. It needs the edge owner and an access method (IP allow-list, VPN or basic auth).
-  - rotate the admin password before sharing the URL (checklist step, not yet done)
+  - rotate the admin password before sharing the URL. This is **prepared and tested**: run `scripts/rotate-admin-password.sh --apply` (checklist §6).
+  - `chmod 600 wordpress/wp-config.php` (proposed hardening, §10.3)
   - merging into `main` (not requested)
 - **Photography (DS-4), a genuine blocker for the V3 photo slots.** Unsplash's undocumented search endpoint was refused by the permission system and was not worked around. Choose one of:
   - (a) NVHC's own photos
