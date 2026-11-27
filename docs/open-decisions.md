@@ -49,7 +49,7 @@
 
 ## 3. Design system questions (unresolved)
 
-These come from `design-system-v1.md` §10 (V1, now history); V2 open items are in `design-system.md` §6. All brand choices stay **provisional** until NVHC approves them.
+These come from `design-system-v1.md` §10 (V1, now history); V2 is history in `design-system-v2.md`; current (V3) open items are in `design-system.md` §6. All brand choices stay **provisional** until NVHC approves them.
 
 | ID | Question | Owner | Related | Blocks |
 |---|---|---|---|---|

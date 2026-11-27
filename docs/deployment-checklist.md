@@ -209,6 +209,83 @@ if ( in_array( $_SERVER['REMOTE_ADDR'] ?? '', $nvhc_edge, true )
   - D-T1: demo date and audience
   - D-T2: translation tool
   - D-T7: location sign-off
-  - D-T9: the requirements PDF, currently untracked and **not git-ignored**
+  - D-T9: resolved 27 Nov (the PDF is git-ignored and never committed)
   - DEP-1 to DEP-6 above
 - **Testing:** manual screen reader, Safari/iOS, MySQL 8 staging.
+
+---
+
+## 10. Results: 27 Nov 2026 (actions taken under R-18)
+
+**Summary:**
+- HTTPS works end to end.
+- Auto-start and log rotation are installed and tested.
+- **Deployment is not complete:** DEP-2 (an admin/login restriction at the proxy) is still pending, because we have no access to the edge configuration.
+
+### 10.1 Backups (taken first)
+- **Database:** `backups/nvhc-pre-deploy-20261127-064845.sqlite`, made with the SQLite online backup API through `scripts/db-backup.php`. `integrity_check` = ok and row counts match the live database.
+- **Configuration:** `backups/config-pre-deploy-20261127-064845/`, which holds `wp-config.php`, the `db.php` drop-in, `php-dev.ini`, `serve.sh`, `.vscode/settings.json`, the crontab state, the git HEAD and status, and `SHA256SUMS`. All checksums were re-verified OK.
+- **Later, before the V3 work:** `nvhc-pre-v3-20261127-065934.sqlite` and `nvhc-pre-v3-reseed-20261127-070559.sqlite`.
+
+### 10.2 Proxy verification (before any code change)
+- A temporary token-gated mu-plugin logged an allow-list of headers for about 10 minutes. It was **deleted immediately** after use, along with the `mu-plugins` folder.
+- **Verified edge source:** `10.20.144.3`. It sends `X-Forwarded-Proto: https`, `X-Forwarded-Host: nvhc.zeal.ninja`, `X-Forwarded-Port: 443` and `X-Real-IP`.
+- `10.20.144.5` was seen only between 20:02 and 20:16 on 25 Nov and has not been seen since. It is **not trusted**: it is unverified, possibly a failover node. If it ever serves traffic, pages fall back to `http://` asset URLs (cosmetic) rather than trusting an unverified host.
+- **Unexpected finding:**
+  - On 25 Nov at 20:03 someone outside this workstream added a block to `wp-config.php`.
+  - It trusted `X-Forwarded-Proto` from **any** client and forced `https` for the public host.
+  - This caused the `/wp-login.php` redirect loop.
+  - The block was replaced (see §10.3), and the original is kept in the configuration backup.
+
+### 10.3 HTTPS fix (approved; `wp-config.php`, which git ignores)
+- `HTTPS=on` and port 443 are set **only** when `REMOTE_ADDR` is in `$nvhc_trusted_proxies = array( '10.20.144.3' )` **and** `X-Forwarded-Proto` is `https`.
+- `WP_HOME` and `WP_SITEURL` follow the request's Host and scheme. The malformed-Host 400 check is kept.
+
+Verified over HTTPS:
+
+| Check | Result |
+|---|---|
+| Homepage self-links | 0 `http://`, 64 `https://` |
+| Stylesheets and scripts | 18 of 18 return 200 |
+| `/wp-login.php` | 200 |
+| Login | 302 to `/wp-admin/` with `Secure` cookies; **no loop** |
+| Dashboard, provider edit, Settings, Elementor editor and preview | 200 and load in the browser, with 0 insecure (mixed-content) requests |
+| Forged `X-Forwarded-Proto` from 127.0.0.1 | ignored |
+| `http://localhost:8080` | unchanged |
+
+### 10.4 Edge rate limiting (outside our control)
+- The edge returns **HTTP 429** to bursts. The Elementor editor makes about 509 requests on load, and about 105 of them got 429 when it was loaded through the public domain.
+- Under sustained automated test traffic, the 429s also hit theme CSS, JS and fonts, so pages render unstyled.
+- This was reproduced on 27 Nov with response logging: 429 on `navigation.js` and webfonts.
+- Normal browsing is unaffected: 0 errors across 177 responses over 10 sequential page loads.
+- **Guidance:**
+  - Do admin and Elementor editing through `http://localhost:8080` (VS Code port forward).
+  - Ask the edge owner to raise the limit only if evaluators report problems.
+- No proxy change was made.
+
+### 10.5 Auto-start and log rotation (DEP-3, DEP-4)
+- **`scripts/autostart.sh`:**
+  - uses `flock`
+  - is a no-op while the server is running
+  - honours `logs/.maintenance` (when the flag exists the server stays stopped)
+  - logs to `logs/cron.log`
+- **`scripts/rotate-logs.sh`:** rotates `server.log`, `wp-debug.log` and `cron.log` when one exceeds 5 MB, using copytruncate into `logs/archive/*.gz`, and keeps 7 archives. The first run rotated an 11 MB `server.log`.
+- **crontab** (user-level, no sudo): `@reboot sleep 15 && autostart.sh`, `*/5 * * * * autostart.sh`, `17 * * * * rotate-logs.sh`.
+- **End-to-end test:** the server was stopped, cron restarted it after 95 s, and the public URL returned 200.
+- Both scripts are **not yet committed** and await approval to commit.
+
+### 10.6 Test results
+| Suite | Local (`http://localhost:8080`) | Public (`https://nvhc.zeal.ninja`) |
+|---|---|---|
+| `npm run test:a11y` (119) | **119/119 passed** | 99 passed. The failures were caused by edge 429s on assets (§10.4), not by the site. |
+| `finder-workflows.mjs` (26) | **26/26** | **26/26** (one earlier run was interrupted by a 429) |
+| `demo-review.mjs` (36 URLs × 2) | **no problems** | not run (too heavy for the edge rate limit) |
+| `tests/security.sh` | **all passed** | **all passed** |
+| `tests/relationships.php` | **all passed** | n/a (CLI) |
+
+Pristine Astra and Elementor copies were re-verified with `sha256sum -c originals.sha256`: intact.
+
+### 10.7 Still open before "deployment complete"
+- **DEP-2:** restricting `/wp-admin` and `/wp-login.php` at the proxy needs the edge owner and an agreed access method (IP allow-list, VPN or basic auth). Nothing was applied at app level without approval.
+- **Approval to commit** `scripts/autostart.sh` and `scripts/rotate-logs.sh`.
+- **Optional:** ask the edge owner to review the 429 threshold.

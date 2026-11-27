@@ -2,7 +2,7 @@
 
 **Branch:** `feature/phase3-build`, 16 commits ahead of `main`. **Not merged**; `main` stays at `522dcab` until review.
 **Demo URL:** http://localhost:8080 (through VS Code port forwarding from the SNA Labs host). **Also already publicly routed** at `https://nvhc.zeal.ninja` (the edge proxy forwards to the dev server on :8080), but over HTTPS it currently has **mixed content and an admin login loop** (B-6, B-7). See `docs/deployment-checklist.md` and `docs/handover-status.md`. Admin: `/wp-admin/`; credentials are in `.admin-credentials` (mode 600, not in git).
-**Status:** working demo with **Design System V2 "High Desert"** (`design-system.md`; V1 kept in `design-system-v1.md`). Design, copy and demo data are **provisional, pending NVHC approval**.
+**Status:** working demo with **Design System V3 "Sierra Editorial"** (`design-system.md`, 27 Nov 2026; V2 in `design-system-v2.md`, V1 in `design-system-v1.md`). Design, copy and demo data are **provisional, pending NVHC approval**. Current status and pending items: `handover-status.md`; deployment results: `deployment-checklist.md` §10.
 
 ## 1. Completed features
 | Area | What works (tested) |
