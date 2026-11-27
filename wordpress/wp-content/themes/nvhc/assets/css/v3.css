@@ -102,11 +102,11 @@ button.nvhc-icon-btn[aria-expanded="true"] { background: var(--nvhc-ink); color:
 .nvhc-page--elementor .nvhc-bg-green .elementor-widget-text-editor a:not(.nvhc-btn), .nvhc-page--elementor .nvhc-bg-green .elementor-widget-shortcode a:not(.nvhc-btn), .nvhc-bg-green a { color: #F7F3EA; text-decoration-color: var(--nvhc-gold-400); }
 .nvhc-bg-green .nvhc-eyebrow { color: var(--nvhc-gold-400) !important; }
 .nvhc-bg-green .nvhc-eyebrow::before { background: var(--nvhc-gold-400); }
-/* Split layout: heading column (5) + content column (7). Last widget is the content. */
+/* Split layout: heading column (5) + content column (7). First widget (the heading) left, all other widgets right. */
 @media (min-width: 64em) {
-	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: start; }
-	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > * { grid-column: 1; min-width: 0; }
-	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > .elementor-element:last-child { grid-column: 2; grid-row: 1 / span 6; }
+	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(3rem, 6vw, 6rem); row-gap: 0; align-items: start; }
+	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > * { grid-column: 2; min-width: 0; }
+	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > .elementor-element:first-child { grid-column: 1; grid-row: 1 / span 6; }
 }
 /* First section of an Elementor page acts as the page hero. */
 .nvhc-page--elementor > .elementor > .e-con:first-child:not(.nvhc-hero) { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem); border-bottom: 1px solid var(--nvhc-border-subtle); }
@@ -182,7 +182,7 @@ button.nvhc-icon-btn[aria-expanded="true"] { background: var(--nvhc-ink); color:
 .nvhc-card--service > p:not(.nvhc-card__actions) { grid-area: text; margin: .35rem 0 0; color: var(--nvhc-text-secondary); font-size: .9375rem; }
 .nvhc-card--service .nvhc-card__actions { grid-area: link; margin: .5rem 0 0; padding: 0; font-size: .875rem; font-weight: 600; }
 @media (min-width: 64em) {
-	.nvhc-card.nvhc-card--service { grid-template-columns: 3rem 3.25rem minmax(0, 1.1fr) minmax(0, 1.2fr) auto; grid-template-areas: "num icon title text link"; }
+	.nvhc-card.nvhc-card--service { grid-template-columns: 3rem 3.25rem minmax(0, 1fr) minmax(0, 1.1fr) 19rem; grid-template-areas: "num icon title text link"; column-gap: 1.5rem; }
 	.nvhc-card--service > p:not(.nvhc-card__actions) { margin: 0; }
 	.nvhc-card--service .nvhc-card__actions { margin: 0; text-align: right; }
 }
@@ -362,3 +362,20 @@ body .nvhc-phone-big a { text-decoration-line: underline; text-decoration-thickn
 body .nvhc-prose .nvhc-phone-big a:not(.nvhc-btn), body .entry-content .nvhc-phone-big a:not(.nvhc-btn), body .nvhc-page--elementor .elementor-widget-text-editor .nvhc-phone-big a:not(.nvhc-btn) { color: var(--nvhc-ink); text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--nvhc-gold-500); text-underline-offset: .18em; }
 body .nvhc-page--elementor .nvhc-bg-green .elementor-widget-text-editor .nvhc-phone-big a:not(.nvhc-btn) { color: #F7F3EA; text-decoration-color: var(--nvhc-gold-400); }
 body .nvhc-page--elementor .nvhc-bg-green .elementor-widget-shortcode .nvhc-phone-big a:not(.nvhc-btn), body .nvhc-page--elementor .elementor-widget-shortcode .nvhc-phone-big a:not(.nvhc-btn) { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+
+/* ---------- V3 editorial refinements (27 Nov, round 2) ---------- */
+/* Split sections: the heading column carries a short champagne rule, the content aligns to the heading's cap height. */
+@media (min-width: 64em) {
+	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > .elementor-widget-heading .elementor-heading-title { max-width: 14ch; }
+	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > .elementor-widget-heading::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 1.5rem; background: var(--nvhc-gold-500); }
+	.nvhc-page--elementor .e-con.nvhc-bg-green.nvhc-split > .e-con-inner > .elementor-widget-heading::before { background: var(--nvhc-gold-400); }
+	.nvhc-page--elementor .e-con.nvhc-split > .e-con-inner > .elementor-element:not(:first-child) { padding-top: .5rem; }
+	/* Facts read as a 2 x 2 ledger inside the narrower content column. */
+	.nvhc-split .nvhc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; }
+	.nvhc-split .nvhc-fact { border-bottom: 1px solid var(--nvhc-border-subtle); padding-bottom: 1.5rem; }
+	/* Options stack as ruled entries in the content column. */
+	.nvhc-split .elementor-widget-text-editor .nvhc-options { grid-template-columns: 1fr 1fr; }
+}
+/* Hero eyebrow: keep the date with its label (no orphaned "1977"). */
+@media (min-width: 30em) { .nvhc-hero .nvhc-eyebrow { white-space: nowrap; } }
+.nvhc-hero .nvhc-eyebrow { text-wrap-style: balance; } /* longhand: the text-wrap shorthand would reset nowrap */

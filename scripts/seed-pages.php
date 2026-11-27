@@ -70,10 +70,10 @@ $home = $page(
 		$sec( 'nvhc-hero', array( $t( '<p class="nvhc-eyebrow nvhc-eyebrow--on-dark">Community health care since 1977</p>' ), $h( 'Health care for you and your family, <em>close to home.</em>', 'h1' ), $t( '<p class="nvhc-lead">Nevada Health Centers offers family medicine, dental care, behavioral health and pharmacy services across Nevada.</p>' ), $scc( '[nvhc_hero_art]', 'nvhc-hero-art' ), $scc( '[nvhc_task_tiles]', 'nvhc-hero-actions' ) ) ),
 		$sec( '', array( $h( 'Find care near you' ), $sc( '[nvhc_quick_find]' ) ) ),
 		$sec( 'nvhc-bg-stone', array( $h( 'Our services' ), $sc( '[nvhc_services]' ) ) ),
-		$sec( 'nvhc-bg-green', array( $h( 'Ready to make an appointment?' ), $sc( '[nvhc_appointment_options]' ) ) ),
-		$sec( '', array( $h( 'Insurance and paying for care' ), $t( '<div class="nvhc-options" style="list-style:none"><div class="nvhc-option"><h3>We accept</h3><p>Medicaid, Medicare, Nevada Check Up and most private insurance.</p><p><a href="/insurance-payment/">Insurance &amp; Payment</a></p></div><div class="nvhc-option"><h3>Uninsured or underinsured?</h3><p>Nevada Health Centers offers a sliding-fee discount program.</p><p><a href="/insurance-payment/sliding-fee-discount/">Learn about the Sliding-Fee Discount</a></p></div></div>' ) ) ),
-		$sec( 'nvhc-bg-sand', array( $h( 'Caring for Nevada since 1977' ), $t( '<p>Nevada Health Centers is a nonprofit Federally Qualified Health Center with health centers, mobile programs and WIC offices across the state.</p>' . $facts . '<p><a href="/locations/?type%5B%5D=mobile-program">See our mobile programs</a></p>' ) ) ),
-		$sec( 'nvhc-bg-brown', array( $h( 'Support care for every Nevadan' ), $t( '<p>Nevada Health Centers is a nonprofit community health center. Your gift supports our work.</p>' ), $t( '<p><a class="nvhc-btn nvhc-btn--donate-solid" href="/donate/">Donate</a></p>' ) ) ),
+		$sec( 'nvhc-bg-green nvhc-split', array( $h( 'Ready to make an appointment?' ), $sc( '[nvhc_appointment_options]' ) ) ),
+		$sec( 'nvhc-split', array( $h( 'Insurance and paying for care' ), $t( '<div class="nvhc-options" style="list-style:none"><div class="nvhc-option"><h3>We accept</h3><p>Medicaid, Medicare, Nevada Check Up and most private insurance.</p><p><a href="/insurance-payment/">Insurance &amp; Payment</a></p></div><div class="nvhc-option"><h3>Uninsured or underinsured?</h3><p>Nevada Health Centers offers a sliding-fee discount program.</p><p><a href="/insurance-payment/sliding-fee-discount/">Learn about the Sliding-Fee Discount</a></p></div></div>' ) ) ),
+		$sec( 'nvhc-bg-sand nvhc-split', array( $h( 'Caring for Nevada since 1977' ), $t( '<p>Nevada Health Centers is a nonprofit Federally Qualified Health Center with health centers, mobile programs and WIC offices across the state.</p>' . $facts . '<p><a href="/locations/?type%5B%5D=mobile-program">See our mobile programs</a></p>' ) ) ),
+		$sec( 'nvhc-bg-brown nvhc-split', array( $h( 'Support care for every Nevadan' ), $t( '<p>Nevada Health Centers is a nonprofit community health center. Your gift supports our work.</p>' ), $t( '<p><a class="nvhc-btn nvhc-btn--donate-solid" href="/donate/">Donate</a></p>' ) ) ),
 		$sec( '', array( $sc( '[nvhc_latest_news count="3"]' ) ) ),
 	)
 );
@@ -86,8 +86,8 @@ $ins = $page(
 	0,
 	array(
 		$sec( 'nvhc-bg-sand', array( $h( 'Insurance & Payment', 'h1' ), $t( '<p class="nvhc-lead">Information about insurance and paying for your care at Nevada Health Centers.</p>' ) ) ),
-		$sec( '', array( $h( 'Insurance we accept' ), $t( '<p>Nevada Health Centers accepts Medicaid, Medicare, Nevada Check Up and most private insurance.</p><p>Not sure if your plan is accepted? Call us at [nvhc_main_phone] before your visit.</p>' ) ) ),
-		$sec( 'nvhc-bg-green', array( $h( 'Sliding-fee discount program' ), $t( '<p>If you are uninsured or underinsured, you may be able to pay less through the sliding-fee discount program.</p><p><a href="/insurance-payment/sliding-fee-discount/">Learn about the Sliding-Fee Discount</a></p>' ) ) ),
+		$sec( 'nvhc-split', array( $h( 'Insurance we accept' ), $t( '<p>Nevada Health Centers accepts Medicaid, Medicare, Nevada Check Up and most private insurance.</p><p>Not sure if your plan is accepted? Call us at [nvhc_main_phone] before your visit.</p>' ) ) ),
+		$sec( 'nvhc-bg-green nvhc-split', array( $h( 'Sliding-fee discount program' ), $t( '<p>If you are uninsured or underinsured, you may be able to pay less through the sliding-fee discount program.</p><p><a href="/insurance-payment/sliding-fee-discount/">Learn about the Sliding-Fee Discount</a></p>' ) ) ),
 		$sec( '', array( $t( '<div class="nvhc-notice"><strong>Demonstration note:</strong> detailed payment, billing and eligibility information will be added from NVHC-approved content.</div>' ) ) ),
 	)
 );
@@ -101,8 +101,8 @@ $page(
 	0,
 	array(
 		$sec( 'nvhc-bg-sand', array( $h( 'About Nevada Health Centers', 'h1' ), $t( '<p class="nvhc-lead">A nonprofit Federally Qualified Health Center serving Nevada since 1977.</p>' ) ) ),
-		$sec( '', array( $h( 'Who we are' ), $t( '<p>Nevada Health Centers operates 20 health centers, 5 mobile programs and 7 WIC offices. Services include family medicine, dentistry, behavioral health and pharmacy.</p><p>We accept Medicaid, Medicare, Nevada Check Up and most private insurance, and offer a sliding-fee discount program.</p>' . $facts ) ) ),
-		$sec( 'nvhc-bg-stone', array( $h( 'Mobile programs' ), $t( '<p>Our mobile programs are the Ronald McDonald Care Mobile, the Mammovan, the Nevada Children’s Health Project, the Mobile Medical Unit and the Mobile Dental Unit.</p>' ) ) ),
+		$sec( 'nvhc-split', array( $h( 'Who we are' ), $t( '<p>Nevada Health Centers operates 20 health centers, 5 mobile programs and 7 WIC offices. Services include family medicine, dentistry, behavioral health and pharmacy.</p><p>We accept Medicaid, Medicare, Nevada Check Up and most private insurance, and offer a sliding-fee discount program.</p>' . $facts ) ) ),
+		$sec( 'nvhc-bg-stone nvhc-split', array( $h( 'Mobile programs' ), $t( '<p>Our mobile programs are the Ronald McDonald Care Mobile, the Mammovan, the Nevada Children’s Health Project, the Mobile Medical Unit and the Mobile Dental Unit.</p>' ) ) ),
 	)
 );
 
@@ -114,7 +114,7 @@ $page(
 	0,
 	array(
 		$sec( 'nvhc-bg-brown', array( $h( 'Support Nevada Health Centers', 'h1' ), $t( '<p class="nvhc-lead">Nevada Health Centers is a nonprofit community health center. Your gift supports care for patients and families across Nevada.</p>' ) ) ),
-		$sec( '', array( $h( 'Ways to give' ), $sc( '[nvhc_donate_link]' ), $t( '<p>Questions about giving? Call [nvhc_main_phone].</p>' ) ) ),
+		$sec( 'nvhc-split', array( $h( 'Ways to give' ), $sc( '[nvhc_donate_link]' ), $t( '<p>Questions about giving? Call [nvhc_main_phone].</p>' ) ) ),
 	)
 );
 

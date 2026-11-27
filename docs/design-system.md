@@ -135,8 +135,13 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
   - on the right, a contour-line art panel: an art-directed slot for licensed photography (DS-4)
   - beneath, an ivory **concierge bar** of four numbered patient tasks, with the appointment task filled in forest
 - **Find care:** the location and provider quick searches sit in two panels split by a hairline.
-- **Services:** a numbered list (i.–iv.) on the home page and the hub, with the icon in a mint circle and a "Find locations offering …" link.
-- **Facts:** large light serif numerals between hairlines. Only RFP-sourced figures are used (20 / 5 / 7 / 1977).
+- **Services:** a numbered list (i.–iv.) on the home page and the hub, with a fixed-width link column so the rows align, with the icon in a mint circle and a "Find locations offering …" link.
+- **Editorial split sections** (`nvhc-split` container class, ≥ 1024 px):
+  - the heading sits in a 5-column left rail under a 28 px champagne rule
+  - every other widget sits in the 7-column content column
+  - used for the home appointment band, insurance, facts and donate sections, the About sections, Insurance & Payment and Ways to give
+  - below 1024 px it stacks in source order, so reading order and keyboard order are unchanged
+- **Facts:** large light serif numerals between hairlines, as a 2 × 2 ledger inside split sections. Only RFP-sourced figures are used (20 / 5 / 7 / 1977).
 - **Appointment band:** forest 600, with a large serif phone number underlined by a hairline and the no-PHI reminder.
 - **Finder results:** list-first rows with:
   - type label, serif name and address
