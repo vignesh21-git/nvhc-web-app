@@ -255,9 +255,20 @@ Verified over HTTPS:
 | Forged `X-Forwarded-Proto` from 127.0.0.1 | ignored |
 | `http://localhost:8080` | unchanged |
 
-**Further hardening, proposed and not applied:**
-- `wordpress/wp-config.php` is mode `0664`. Its pre-fix original was `0600`; the edit tool recreated the file with the default umask.
-- Proposed: `chmod 600 wordpress/wp-config.php`. The dev server and WP-CLI both run as the file's owner, so nothing breaks. **This needs approval.**
+**Further hardening: `wp-config.php` permissions (approved; applied and verified 27 Nov 2026):**
+- **Before:** mode `0664`, readable by every local account, including Apache's `www-data`, which serves the container's other sites. The file's pre-fix original was `0600`; the edit tool had recreated it with the default umask (`0002`).
+- **Read-only check first:**
+  - NVHC is served by the PHP dev server, WP-CLI and cron, all running as the owner `ks.ganesh97`. Apache (`www-data`) does not serve NVHC.
+  - The file holds the auth keys and salts.
+  - `/wp-config.php` over HTTP returns 200 with an empty body (PHP runs it rather than showing it). There are no `.bak`, `~` or `.swp` copies in the web root.
+- **Applied:** `chmod 600 wordpress/wp-config.php` only. No ownership change, no content change (sha256 identical before and after), no restart.
+- **Verified after the change:**
+  - mode `0600` (`-rw-------`), owner `ks.ganesh97:ks.ganesh97`
+  - `localhost:8080` `/`, `/locations/`, `/providers/` and `/wp-login.php` return 200 from the same server process
+  - `https://nvhc.zeal.ninja/` and `/wp-login.php` return 200, with 0 `http://` self-links
+  - WP-CLI reads the options, `config get` works, and the salts load
+  - no new errors in `wp-debug.log`
+- **Note:** if the platform side recreates this file (see §10.8), re-check that the mode is still `0600`.
 - No other change to the HTTPS logic is proposed. It is already minimal: one verified proxy IP, plus the `X-Forwarded-Proto` check.
 
 ### 10.4 Edge rate limiting (outside our control)
