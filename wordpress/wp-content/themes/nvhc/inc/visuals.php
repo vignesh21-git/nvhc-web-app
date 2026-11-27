@@ -16,34 +16,24 @@ defined( 'ABSPATH' ) || exit;
 
 /** Hero illustration markup. */
 function nvhc_hero_art() {
+	// V3: full-bleed tonal panel with original topographic contour lines (Nevada ranges, abstracted).
+	// Art-directed slot for licensed photography once a source is approved (DS-4). Decorative only.
+	$lines = '';
+	for ( $i = 0; $i < 14; $i++ ) {
+		$y     = 120 + $i * 46;
+		$amp   = 26 + ( $i % 4 ) * 9;
+		$lines .= sprintf( '<path d="M0 %1$d C120 %2$d 220 %3$d 360 %4$d S560 %5$d 700 %6$d" />', $y, $y - $amp, $y + $amp * .6, $y - $amp * .4, $y + $amp, $y - $amp * .2 );
+	}
 	return '<div class="nvhc-hero-art__frame">'
-		. '<svg class="nvhc-hero-art__svg" viewBox="0 0 520 440" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-		. '<defs>'
-		. '<radialGradient id="nvhcSun" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FBE6B0"/><stop offset=".55" stop-color="#F0C25E"/><stop offset="1" stop-color="#E7AE3A"/></radialGradient>'
-		. '<radialGradient id="nvhcGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6D488" stop-opacity=".45"/><stop offset="1" stop-color="#F6D488" stop-opacity="0"/></radialGradient>'
-		. '<linearGradient id="nvhcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".10"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".02"/></linearGradient>'
-		. '<linearGradient id="nvhcRidgeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD8C2" stop-opacity=".38"/><stop offset="1" stop-color="#9FD8C2" stop-opacity=".08"/></linearGradient>'
-		. '<linearGradient id="nvhcRidgeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FAE8E" stop-opacity=".70"/><stop offset="1" stop-color="#1C8A6E" stop-opacity=".35"/></linearGradient>'
-		. '<linearGradient id="nvhcRidgeC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B6B57"/><stop offset="1" stop-color="#08513F"/></linearGradient>'
-		. '<clipPath id="nvhcFrame"><rect x="8" y="8" width="504" height="424" rx="40"/></clipPath>'
-		. '</defs>'
-		. '<rect x="8" y="8" width="504" height="424" rx="40" fill="url(#nvhcSky)" stroke="#FFFFFF" stroke-opacity=".18"/>'
-		. '<g clip-path="url(#nvhcFrame)">'
-		// Care rings around the sun.
-		. '<g fill="none" stroke="#FFFFFF" stroke-opacity=".10"><circle cx="352" cy="168" r="84"/><circle cx="352" cy="168" r="122"/><circle cx="352" cy="168" r="162"/><circle cx="352" cy="168" r="204"/></g>'
-		. '<circle cx="352" cy="168" r="150" fill="url(#nvhcGlow)"/>'
-		. '<circle cx="352" cy="168" r="58" fill="url(#nvhcSun)"/>'
-		// Constellation: connected communities.
-		. '<g stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1.5" fill="none"><path d="M70 132 L132 92 L196 128 L168 186 L98 196 Z M196 128 L246 86"/></g>'
-		. '<g fill="#FFFFFF" fill-opacity=".75"><circle cx="70" cy="132" r="3.5"/><circle cx="132" cy="92" r="3.5"/><circle cx="168" cy="186" r="3.5"/><circle cx="98" cy="196" r="3.5"/><circle cx="246" cy="86" r="3"/></g>'
-		. '<circle cx="196" cy="128" r="5" fill="#F6D488"/>'
-		// Layered high-desert ridges.
-		. '<path d="M0 292 C70 248 128 262 188 236 C248 210 300 194 360 222 C420 250 470 236 520 214 V440 H0 Z" fill="url(#nvhcRidgeA)"/>'
-		. '<path d="M0 336 C64 300 140 318 214 290 C288 262 356 258 428 296 C470 318 498 312 520 302 V440 H0 Z" fill="url(#nvhcRidgeB)"/>'
-		. '<path d="M0 380 C96 350 178 372 262 350 C346 328 430 334 520 366 V440 H0 Z" fill="url(#nvhcRidgeC)"/>'
-		// A winding path up the foreground ridge.
-		. '<path d="M300 440 C292 418 318 404 306 388 C296 374 322 366 336 352" fill="none" stroke="#F6D488" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/>'
-		. '</g></svg></div>';
+		. '<svg class="nvhc-hero-art__svg" viewBox="0 0 700 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+		. '<defs><linearGradient id="nvhcV3Bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4F40"/><stop offset=".55" stop-color="#173E33"/><stop offset="1" stop-color="#0E1F1A"/></linearGradient>'
+		. '<radialGradient id="nvhcV3Glow" cx="68%" cy="30%" r="45%"><stop offset="0" stop-color="#E3CFA0" stop-opacity=".30"/><stop offset="1" stop-color="#E3CFA0" stop-opacity="0"/></radialGradient></defs>'
+		. '<rect width="700" height="760" fill="url(#nvhcV3Bg)"/><rect width="700" height="760" fill="url(#nvhcV3Glow)"/>'
+		. '<circle cx="470" cy="230" r="64" fill="#E3CFA0" fill-opacity=".16"/><circle cx="470" cy="230" r="64" fill="none" stroke="#E3CFA0" stroke-opacity=".45"/>'
+		. '<g fill="none" stroke="#E3CFA0" stroke-opacity=".20" stroke-width="1">' . $lines . '</g>'
+		. '<path d="M0 640 L140 520 L230 590 L360 440 L470 560 L560 500 L700 610 V760 H0 Z" fill="#0E1F1A" fill-opacity=".55"/>'
+		. '<path d="M0 640 L140 520 L230 590 L360 440 L470 560 L560 500 L700 610" fill="none" stroke="#E3CFA0" stroke-opacity=".55" stroke-width="1.2"/>'
+		. '</svg></div>';
 }
 add_shortcode( 'nvhc_hero_art', 'nvhc_hero_art' );
 

@@ -1,14 +1,20 @@
-/* NVHC Design System V2 "High Desert" — docs/design-system.md.
+/* NVHC Design System V3 "Sierra Editorial" (supersedes V2 "High Desert") — docs/design-system.md.
  * PROVISIONAL, pending NVHC approval. Not official brand standards. (V1: docs/design-system-v1.md)
  * Fonts: self-hosted, SIL OFL 1.1, licence + source verified (safeguard S-3) — see assets/fonts/README.md. */
 
 @font-face {
-	font-family: "Plus Jakarta Sans";
-	src: url("../fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2");
-	font-weight: 600 800;
+	font-family: "Newsreader";
+	src: url("../fonts/newsreader-latin-wght-opsz.woff2") format("woff2");
+	font-weight: 300 700;
 	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+	font-display: optional;
+}
+@font-face {
+	font-family: "Newsreader";
+	src: url("../fonts/newsreader-latin-italic-wght-opsz.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: italic;
+	font-display: optional;
 }
 @font-face {
 	font-family: "Public Sans";
@@ -27,36 +33,36 @@
 
 :root {
 	/* Pine (primary + dark surfaces) */
-	--nvhc-pine-950: #081F1B;
-	--nvhc-pine-800: #08513F;
-	--nvhc-pine-700: #0B6B57;
-	--nvhc-pine-600: #0F735E;
-	--nvhc-mint: #DDEFE6;
-	--nvhc-mist-100: #E3F1EA;
+	--nvhc-pine-950: #0E1F1A;
+	--nvhc-pine-800: #173E33;
+	--nvhc-pine-700: #1F4F40;
+	--nvhc-pine-600: #14302A;
+	--nvhc-mint: #E5ECE6;
+	--nvhc-mist-100: #C7D3CA;
 	/* Ink + neutrals */
-	--nvhc-ink: #0E2A25;
-	--nvhc-text: #22332F;
-	--nvhc-text-secondary: #4A5D57;
-	--nvhc-text-placeholder: #62736D;
-	--nvhc-border-strong: #7E918A;
-	--nvhc-border-subtle: #DCE6E1;
+	--nvhc-ink: #0E1F1A;
+	--nvhc-text: #22282A;
+	--nvhc-text-secondary: #5F584D;
+	--nvhc-text-placeholder: #7A7265;
+	--nvhc-border-strong: #958B7B;
+	--nvhc-border-subtle: #DED6C7;
 	/* Backgrounds */
 	--nvhc-white: #FFFFFF;
-	--nvhc-linen: #F8F5EF;
-	--nvhc-mist: #F1F7F3;
-	--nvhc-fog: #EEF1F0;
+	--nvhc-linen: #F1ECE2;
+	--nvhc-mist: #FAF7F0;
+	--nvhc-fog: #ECE7DD;
 	/* Accents */
-	--nvhc-gold-500: #E7AE3A; /* fills with ink text; decorative on light. Never text on white. */
-	--nvhc-gold-400: #F0C25E; /* accent text + focus on dark */
-	--nvhc-gold-300: #F6D488; /* decorative on hero */
-	--nvhc-gold-800: #855A0B; /* eyebrow text on light */
-	--nvhc-gold-100: #FCEFD2;
-	--nvhc-terra-700: #A9472F;
-	--nvhc-terra-800: #8B3824;
-	--nvhc-blush: #FBEEE8;
+	--nvhc-gold-500: #B89B5E; /* fills with ink text; decorative on light. Never text on white. */
+	--nvhc-gold-400: #E3CFA0; /* accent text + focus on dark */
+	--nvhc-gold-300: #E3CFA0; /* decorative on hero */
+	--nvhc-gold-800: #6E5A2C; /* eyebrow text on light */
+	--nvhc-gold-100: #F3EBD8;
+	--nvhc-terra-700: #8E3B2A;
+	--nvhc-terra-800: #722E20;
+	--nvhc-blush: #F4ECE5;
 	/* On-dark text */
-	--nvhc-on-dark: #D9E7E1;
-	--nvhc-muted-on-dark: #A9C2B8;
+	--nvhc-on-dark: #C7D3CA;
+	--nvhc-muted-on-dark: #A7B6AB;
 	/* Status */
 	--nvhc-critical-900: #7F1D1D;
 	--nvhc-critical-800: #A61B1B;
@@ -77,7 +83,7 @@
 	--nvhc-donate-hover: var(--nvhc-terra-800);
 
 	/* Typography */
-	--nvhc-font-head: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--nvhc-font-head: "Newsreader", Georgia, "Times New Roman", serif; --nvhc-font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 	--nvhc-font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 	--nvhc-fs-body: 1.125rem;
 	--nvhc-fs-small: 1rem;
@@ -99,11 +105,11 @@
 	--nvhc-gutter: 1rem;
 
 	/* Shape + elevation (soft, pine-tinted) */
-	--nvhc-radius-sm: 12px; --nvhc-radius-md: 14px; --nvhc-radius-lg: 20px; --nvhc-radius-xl: 28px; --nvhc-radius-pill: 999px;
+	--nvhc-radius-sm: 2px; --nvhc-radius-md: 2px; --nvhc-radius-lg: 4px; --nvhc-radius-xl: 4px; --nvhc-radius-pill: 999px;
 	--nvhc-shadow-sm: 0 1px 2px rgba(14,42,37,.05), 0 6px 18px rgba(14,42,37,.06);
 	--nvhc-shadow-md: 0 2px 4px rgba(14,42,37,.06), 0 14px 32px rgba(14,42,37,.10);
 	--nvhc-shadow-lg: 0 18px 44px rgba(14,42,37,.16);
-	--nvhc-shadow-btn: 0 6px 16px rgba(11,107,87,.24);
+	--nvhc-shadow-btn: none;
 	--nvhc-focus: 3px solid var(--nvhc-ink);
 	--nvhc-motion: 160ms ease-out;
 }
@@ -113,13 +119,13 @@
 
 /* Astra global palette mapped to V2 (Astra defaults such as button:hover/focus use these). */
 :root {
-	--ast-global-color-0: #0B6B57; /* primary */
-	--ast-global-color-1: #08513F; /* hover */
-	--ast-global-color-2: #0E2A25; /* headings */
-	--ast-global-color-3: #22332F; /* body text */
-	--ast-global-color-4: #FFFFFF; /* site background */
+	--ast-global-color-0: #1F4F40; /* primary */
+	--ast-global-color-1: #173E33; /* hover */
+	--ast-global-color-2: #0E1F1A; /* headings */
+	--ast-global-color-3: #22282A; /* body text */
+	--ast-global-color-4: #FAF7F0; /* site background */
 	--ast-global-color-5: #FFFFFF;
-	--ast-global-color-6: #F8F5EF; /* linen */
-	--ast-global-color-7: #081F1B; /* pine 950 */
-	--ast-global-color-8: #4A5D57; /* secondary text */
+	--ast-global-color-6: #F1ECE2; /* linen */
+	--ast-global-color-7: #0E1F1A; /* pine 950 */
+	--ast-global-color-8: #5F584D; /* secondary text */
 }

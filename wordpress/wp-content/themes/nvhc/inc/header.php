@@ -14,8 +14,8 @@ function nvhc_wordmark() {
 		'<a class="nvhc-wordmark" href="%1$s"><span class="screen-reader-text">%2$s</span><span class="nvhc-wordmark__top" aria-hidden="true">%3$s</span><span class="nvhc-wordmark__bottom" aria-hidden="true">%4$s</span></a>',
 		esc_url( home_url( '/' ) ),
 		esc_html__( 'Nevada Health Centers — home', 'nvhc' ),
-		esc_html__( 'Nevada', 'nvhc' ),
-		esc_html__( 'Health Centers', 'nvhc' )
+		esc_html__( 'Nevada Health Centers', 'nvhc' ),
+		esc_html__( 'Community health · since 1977', 'nvhc' )
 	);
 }
 
