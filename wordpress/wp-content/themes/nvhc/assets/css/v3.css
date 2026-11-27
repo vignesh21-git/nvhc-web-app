@@ -328,3 +328,37 @@ body .nvhc-page--elementor .nvhc-bg-green .elementor-widget-heading .elementor-h
 /* Reserve the dismiss button's space from first paint (JS reveals it after load; without this the alert
    text rewraps and the whole page shifts — CLS). visibility:hidden keeps it unfocusable and out of the a11y tree. */
 .js .nvhc-alert[data-dismissible] .nvhc-alert__dismiss[hidden] { display: inline-flex; visibility: hidden; }
+
+/* Elementor text-editor content: serif headings; options list flush; quiet phone link. */
+body .nvhc-page--elementor .elementor-widget-text-editor :is(h2, h3) { font-family: var(--nvhc-font-head); font-weight: 400; color: var(--nvhc-ink); letter-spacing: -.012em; }
+body .nvhc-page--elementor .elementor-widget-text-editor h2 { font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem); margin: 3rem 0 1rem; }
+body .nvhc-page--elementor .elementor-widget-text-editor ul.nvhc-options { padding: 0; margin-left: 0; }
+body .nvhc-page--elementor .elementor-widget-text-editor ul.nvhc-options > li { margin: 0; }
+body .nvhc-page--elementor .nvhc-phone-big a, body .nvhc-phone-big a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--nvhc-gold-500); text-underline-offset: .18em; }
+body .nvhc-page--elementor .nvhc-phone-big { margin: .25rem 0 1rem; }
+body .nvhc-page--elementor .nvhc-bg-green .nvhc-phone-big a { text-decoration-color: var(--nvhc-gold-400); }
+
+/* Standard (non-Elementor) page content: Astra's .entry-content heading typography is overridden. */
+body .nvhc-prose :is(h2, h3, h4), body .entry-content.nvhc-prose :is(h2, h3, h4) { font-family: var(--nvhc-font-head); font-weight: 400; color: var(--nvhc-ink); letter-spacing: -.012em; }
+body .nvhc-prose h2 { font-size: clamp(1.75rem, 1.45rem + 1vw, 2.25rem); margin: 3rem 0 1rem; line-height: 1.15; }
+body .nvhc-prose h3 { font-size: 1.375rem; }
+body .nvhc-prose ul.nvhc-options { padding: 0; margin-left: 0; }
+body .nvhc-prose ul.nvhc-options > li { margin: 0; }
+body .nvhc-phone-big a { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--nvhc-gold-500); text-underline-offset: .18em; }
+.nvhc-phone-big { margin: .25rem 0 1rem; }
+
+/* Task tiles outside the hero (404, search): the same hairline concierge list, two columns. */
+.nvhc-main .nvhc-tiles { counter-reset: nvhc-task; gap: 0; border-top: 1px solid var(--nvhc-border-subtle); }
+.nvhc-main .nvhc-tiles > li { counter-increment: nvhc-task; border-bottom: 1px solid var(--nvhc-border-subtle); }
+@media (min-width: 40em) { .nvhc-main .nvhc-tiles > li:nth-child(odd) { border-right: 1px solid var(--nvhc-border-subtle); } }
+.nvhc-main .nvhc-tile, .nvhc-main .nvhc-tile:visited { position: relative; display: flex; flex-direction: column; gap: .3rem; height: 100%; padding: 1.5rem 3rem 1.6rem 1.5rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--nvhc-ink); text-decoration: none; transition: background-color var(--nvhc-motion); }
+.nvhc-main .nvhc-tile::before { content: counter(nvhc-task, decimal-leading-zero); font-family: var(--nvhc-font-head); font-style: italic; font-size: .9375rem; color: var(--nvhc-gold-800); }
+.nvhc-main .nvhc-tile::after { content: "\2192"; position: absolute; right: 1.5rem; top: 50%; color: var(--nvhc-pine-700); transition: transform var(--nvhc-motion); }
+.nvhc-main .nvhc-tile:hover { background: var(--nvhc-linen); transform: none; box-shadow: none; }
+.nvhc-main .nvhc-tile:hover::after { transform: translateX(4px); }
+.nvhc-main .nvhc-tile .nvhc-tile__label { font-family: var(--nvhc-font-head); font-weight: 400; font-size: 1.375rem; color: var(--nvhc-ink); text-decoration: none; }
+.nvhc-main .nvhc-tile .nvhc-tile__hint { color: var(--nvhc-text-secondary); font-size: .875rem; }
+.nvhc-main .nvhc-tile--primary .nvhc-tile__label { color: var(--nvhc-pine-700); }
+body .nvhc-prose .nvhc-phone-big a:not(.nvhc-btn), body .entry-content .nvhc-phone-big a:not(.nvhc-btn), body .nvhc-page--elementor .elementor-widget-text-editor .nvhc-phone-big a:not(.nvhc-btn) { color: var(--nvhc-ink); text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--nvhc-gold-500); text-underline-offset: .18em; }
+body .nvhc-page--elementor .nvhc-bg-green .elementor-widget-text-editor .nvhc-phone-big a:not(.nvhc-btn) { color: #F7F3EA; text-decoration-color: var(--nvhc-gold-400); }
+body .nvhc-page--elementor .nvhc-bg-green .elementor-widget-shortcode .nvhc-phone-big a:not(.nvhc-btn), body .nvhc-page--elementor .elementor-widget-shortcode .nvhc-phone-big a:not(.nvhc-btn) { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
