@@ -524,3 +524,54 @@ body .nvhc-page--elementor > .nvhc-page-crumbs + .elementor > .e-con:first-child
 section.nvhc-panel[aria-labelledby="nvhc-top-tasks"] ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nvhc-border-subtle); }
 section.nvhc-panel[aria-labelledby="nvhc-top-tasks"] li { margin: 0; padding: .9rem 0; border-bottom: 1px solid var(--nvhc-border-subtle); }
 section.nvhc-panel[aria-labelledby="nvhc-top-tasks"] li > a:first-child { font-family: var(--nvhc-font-head); font-size: 1.25rem; font-weight: 400; }
+
+/* =====================================================================
+   V3 final polish (27 Nov 2026)
+   ===================================================================== */
+/* ---------- Mobile header: Search and Menu as quiet text controls (labels, 48px targets, state kept) ---------- */
+.nvhc-header button.nvhc-search-toggle, .nvhc-header button.nvhc-menu-toggle,
+.nvhc-header button.nvhc-search-toggle:hover, .nvhc-header button.nvhc-menu-toggle:hover,
+.nvhc-header button.nvhc-search-toggle:focus, .nvhc-header button.nvhc-menu-toggle:focus {
+	border: 0; border-radius: 0; background: transparent; color: var(--nvhc-ink); padding: .5rem .5rem; gap: .55rem;
+	font-size: .9375rem; font-weight: 600; letter-spacing: .01em; box-shadow: inset 0 -2px 0 transparent; transition: box-shadow var(--nvhc-motion);
+}
+.nvhc-header button.nvhc-search-toggle:hover, .nvhc-header button.nvhc-menu-toggle:hover { box-shadow: inset 0 -1px 0 var(--nvhc-gold-500); }
+.nvhc-header button.nvhc-search-toggle[aria-expanded="true"], .nvhc-header button.nvhc-menu-toggle[aria-expanded="true"] { background: transparent; color: var(--nvhc-ink); border: 0; box-shadow: inset 0 -2px 0 var(--nvhc-ink); }
+/* Drawn icons (decorative, no text content) */
+.nvhc-header .nvhc-search-toggle { position: relative; }
+.nvhc-header .nvhc-search-toggle::before { content: ""; flex: none; width: 13px; height: 13px; margin: -3px 3px 0 0; border: 1.75px solid currentColor; border-radius: 50%; }
+.nvhc-header .nvhc-search-toggle::after { content: ""; position: absolute; left: calc(.5rem + 11px); top: calc(50% + 3px); width: 6px; height: 1.75px; background: currentColor; transform: rotate(45deg); transform-origin: left center; }
+.nvhc-header .nvhc-menu-toggle > span[aria-hidden="true"] { display: none; }
+.nvhc-header .nvhc-menu-toggle::before { content: ""; flex: none; width: 18px; height: 1.75px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+@media (max-width: 63.99em) {
+	.nvhc-header__actions { gap: .25rem; }
+}
+
+/* ---------- Footer brand: never wraps to three lines ---------- */
+.nvhc-footer .nvhc-wordmark__top { font-size: clamp(1.5rem, 1.3rem + .6vw, 1.875rem); }
+@media (min-width: 64em) and (max-width: 79.99em) {
+	.nvhc-footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.nvhc-footer__brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 3rem; align-items: end; padding-bottom: 2rem; border-bottom: 1px solid rgba(199, 211, 202, .18); }
+	.nvhc-footer__brand > :first-child { grid-row: span 2; align-self: center; }
+	.nvhc-footer__brand > :not(:first-child) { grid-column: 2; margin: 0; }
+}
+@media (min-width: 80em) {
+	.nvhc-footer__cols { grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); }
+	.nvhc-footer .nvhc-wordmark__top { white-space: nowrap; }
+}
+@media (max-width: 63.99em) {
+	.nvhc-header__actions { flex-wrap: wrap; }
+	.js .nvhc-header .nvhc-header__search { order: 10; flex-basis: 100%; }
+	.nvhc-header .nvhc-header__search .nvhc-search-form input[type="search"] { min-width: 0; flex: 1; }
+}
+@media (max-width: 63.99em) { .nvhc-header .nvhc-header__search .nvhc-search-form { width: 100%; } }
+
+/* ---------- Detail panels: one label style, values flush ---------- */
+.nvhc-panel h3, .nvhc-panel h3[style] { font-family: var(--nvhc-font-ui) !important; font-size: 1rem !important; font-weight: 700; letter-spacing: 0; color: var(--nvhc-ink); margin: 0 0 .25rem; }
+.nvhc-panel dl { margin: 0 0 1.5rem; }
+.nvhc-panel dt { margin-top: 1rem; }
+.nvhc-panel dt:first-child { margin-top: 0; }
+.nvhc-panel dd { margin: .15rem 0 0; }
+/* Source note: a single hairline above it, not two */
+.nvhc-detail .nvhc-block + .nvhc-source { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
+@media (max-width: 63.99em) { .nvhc-card--location > .nvhc-card__actions { align-items: center; } .nvhc-card--location > .nvhc-card__actions > a:not(.nvhc-btn) { align-self: center; } }

@@ -130,6 +130,7 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
   - Donate is a clay underlined text link; Request an Appointment is the primary button.
   - Nav underlines in champagne on hover and in ink for the current page.
   - The single-row 1024–1199 px compact search is retained.
+  - **Below 1024 px:** Search and Menu are borderless text controls with drawn icons. They keep their visible labels, 48 px targets and `aria-expanded`; the open state is an ink underline, and the search panel opens full width below the controls.
 - **Interior masthead** (round 3, every page except home):
   - forest 950 ground, with an original contour-line motif as a decorative CSS background that fades in from the left
   - breadcrumbs in ivory with champagne separators, a champagne eyebrow (e.g. location type), an ivory serif H1 and an on-dark lead
@@ -165,7 +166,7 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
 - **Location and provider detail:**
   - large serif page header; providers get a champagne-ringed monogram and the demo label above
   - a sticky white "At a glance" panel with an ink top rule
-- **Footer:** forest 950, serif wordmark, champagne column labels.
+- **Footer:** forest 950, serif wordmark, champagne column labels. The wordmark never wraps: between 1024 and 1279 px the brand takes its own row above the four link columns.
 - **404 and search:** the numbered hairline task list, the no-results guidance (unchanged copy) and the search form.
 
 ## 5. Accessibility and quality gates (unchanged from V1/V2, re-verified 27 Nov 2026)
