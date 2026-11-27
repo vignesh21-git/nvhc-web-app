@@ -130,6 +130,16 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
   - Donate is a clay underlined text link; Request an Appointment is the primary button.
   - Nav underlines in champagne on hover and in ink for the current page.
   - The single-row 1024–1199 px compact search is retained.
+- **Interior masthead** (round 3, every page except home):
+  - forest 950 ground, with an original contour-line motif as a decorative CSS background that fades in from the left
+  - breadcrumbs in ivory with champagne separators, a champagne eyebrow (e.g. location type), an ivory serif H1 and an on-dark lead
+  - Elementor pages join their breadcrumbs bar and first section into the same masthead
+  - the provider monogram gets a champagne ring offset from the forest ground
+  - focus: champagne 400
+- **Indexed sections** (round 3, location, provider and service pages):
+  - each section opens with a hairline, a small champagne-800 index ("01", "02"…, hidden from assistive technology) and a serif H2; the first hairline is in ink
+  - on service pages, "Who it is for" and "What to expect" use the 5/7 heading rail
+- **Ruled link lists:** services at a location or for a provider appear as serif rows with an arrow, a hairline between each, and a tint plus nudge on hover. They replace bullet lists.
 - **Hero (home):**
   - forest 950 ground; eyebrow, headline with an italic champagne `<em>`, and lead on the left
   - on the right, a contour-line art panel: an art-directed slot for licensed photography (DS-4)
@@ -143,10 +153,14 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
   - below 1024 px it stacks in source order, so reading order and keyboard order are unchanged
 - **Facts:** large light serif numerals between hairlines, as a 2 × 2 ledger inside split sections. Only RFP-sourced figures are used (20 / 5 / 7 / 1977).
 - **Appointment band:** forest 600, with a large serif phone number underlined by a hairline and the no-PHI reminder.
-- **Finder results:** list-first rows with:
-  - type label, serif name and address
-  - phone, today's hours and services
-  - Get directions / Details actions
+- **Finder results:** list-first rows (round 3 layout):
+  - from 1280 px: three columns — name with address, ruled details column, then stacked actions
+  - from 1024 to 1279 px: content stacked on the left, actions on the right
+  - the finder container uses the wide measure
+  - each row has:
+    - type label, serif name and address
+    - phone, today's hours and services
+    - Get directions / Details actions
   - filters in a ruled sidebar; serif results count; chips; pagination
 - **Location and provider detail:**
   - large serif page header; providers get a champagne-ringed monogram and the demo label above
