@@ -575,3 +575,155 @@ section.nvhc-panel[aria-labelledby="nvhc-top-tasks"] li > a:first-child { font-f
 /* Source note: a single hairline above it, not two */
 .nvhc-detail .nvhc-block + .nvhc-source { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 @media (max-width: 63.99em) { .nvhc-card--location > .nvhc-card__actions { align-items: center; } .nvhc-card--location > .nvhc-card__actions > a:not(.nvhc-btn) { align-self: center; } }
+
+/* =====================================================================
+   V3 alignment pass (27 Nov 2026): one spacing scale, one header bar,
+   one form-control system, native selects restyled (keyboard and screen
+   reader behaviour stay native), finder columns on a shared top rule.
+   ===================================================================== */
+:root {
+	--nvhc-field-h: 48px;
+	--nvhc-section-y: clamp(3.5rem, 2rem + 4vw, 6rem);
+	--nvhc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230E1F1A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Astra gives every button a faint drop shadow; it showed as hairlines around nav toggles and the header Search button. */
+:where(.nvhc-header, .nvhc-nav, .nvhc-main, .nvhc-footer, .nvhc-alert, .nvhc-donate-band) button { box-shadow: none; }
+
+/* ---------- Spacing scale: sections, mastheads, main ---------- */
+.nvhc-page--elementor .e-con.nvhc-el-section { padding-block: var(--nvhc-section-y); }
+.nvhc-main { padding-block: clamp(2.5rem, 1.75rem + 2.5vw, 4rem) clamp(3rem, 2rem + 3vw, 5rem); }
+.nvhc-page-header { padding-block: clamp(2rem, 1.25rem + 2.5vw, 3.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+.nvhc-page-header .nvhc-breadcrumbs ol { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+body .nvhc-page--elementor > .nvhc-page-crumbs + .elementor > .e-con:first-child { padding-block: clamp(1.25rem, 1rem + 1.5vw, 2.25rem) clamp(2.5rem, 1.5rem + 3vw, 4rem) !important; }
+.nvhc-donate-band { padding-block: clamp(2.5rem, 2rem + 2vw, 3.75rem); }
+
+/* ---------- Header: one masthead row + one navigation bar ---------- */
+.nvhc-utility ul { padding-block: .2rem; }
+.nvhc-utility a, .nvhc-utility span { min-height: 0; padding-block: .25rem; line-height: 1.4; }
+@media (min-width: 64em) {
+	.nvhc-masthead { padding-block: .9rem; gap: 1.5rem; }
+	.nvhc-header__actions { gap: 1.25rem; align-items: center; }
+	.nvhc-header__actions > * { margin: 0; }
+	.nvhc-lang--desktop { align-items: center; }
+	.nvhc-header .nvhc-btn--primary { min-height: 46px; }
+	.nvhc-header .nvhc-btn--donate { min-height: 46px; display: inline-flex; align-items: center; }
+	/* Navigation bar: items start on the wordmark's left edge, even spacing, compact height */
+	.nvhc-nav > .nvhc-container { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+	.nvhc-nav__list { gap: clamp(1.5rem, 2.4vw, 2.25rem); }
+	.nvhc-nav__list > li > a, .nvhc-nav__list > li > .nvhc-nav__toggle { padding: .75rem 0; min-height: 48px; }
+	.nvhc-nav__list > li > .nvhc-nav__toggle::after { margin-left: .4rem; }
+}
+/* From 1280px the utility links join the right end of the navigation bar (no separate band) */
+@media (min-width: 80em) {
+	.nvhc-header .nvhc-utility { display: none; }
+	.nvhc-nav__mobile-extra { display: block; margin: 0; }
+	.nvhc-nav__mobile-extra ul { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-size: .8125rem; letter-spacing: .02em; color: var(--nvhc-text-secondary); white-space: nowrap; }
+	.nvhc-nav__mobile-extra li { margin: 0; }
+	.nvhc-nav .nvhc-nav__mobile-extra a { display: inline; min-height: 0; padding: 0; font-size: inherit; font-weight: 500; color: var(--nvhc-text-secondary); }
+	.nvhc-nav .nvhc-nav__mobile-extra span > a { color: var(--nvhc-ink); }
+	.nvhc-nav .nvhc-nav__mobile-extra a:hover { color: var(--nvhc-ink); }
+}
+
+/* Header search: one underline under field and button, same height */
+.nvhc-header .nvhc-search-form { display: flex; align-items: stretch; gap: 0; border-bottom: 1px solid var(--nvhc-border-strong); }
+.nvhc-header .nvhc-search-form:focus-within { border-bottom-color: var(--nvhc-ink); }
+.nvhc-header .nvhc-search-form input[type="search"], .nvhc-header .nvhc-search-form input[type="search"]:focus {
+	height: 44px; min-height: 44px; padding: 0 .5rem 0 .25rem; border: 0; border-radius: 0; background: transparent; font-size: .9375rem; line-height: 1.4; box-shadow: none;
+}
+.nvhc-header .nvhc-search-form button, .nvhc-header .nvhc-search-form button:hover, .nvhc-header .nvhc-search-form button:focus {
+	height: 44px; min-height: 44px; padding: 0 .25rem 0 .75rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: .9375rem; font-weight: 600; color: var(--nvhc-pine-700);
+}
+.nvhc-header .nvhc-search-form button:hover { color: var(--nvhc-ink); }
+
+/* ---------- Form-control system (finders, quick find, search, 404, appointments) ---------- */
+.nvhc-field { margin: 0 0 1.25rem; }
+.nvhc-field > label, .nvhc-fieldset legend { display: block; margin: 0 0 .5rem; padding: 0; line-height: 1.3; }
+.nvhc-fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+.nvhc-fieldset legend { float: none; width: auto; }
+.nvhc-help, .nvhc-field .nvhc-help { display: block; margin: .45rem 0 0; font-size: .875rem; line-height: 1.45; color: var(--nvhc-text-secondary); }
+.nvhc-input, .nvhc-select {
+	box-sizing: border-box; width: 100%; height: var(--nvhc-field-h); min-height: var(--nvhc-field-h); margin: 0;
+	padding: 0 1rem; border: 1px solid var(--nvhc-border-strong); border-radius: 2px; background-color: #FFFFFF; box-shadow: none;
+	font: 400 1rem/1.4 var(--nvhc-font-ui); color: var(--nvhc-text); transition: border-color var(--nvhc-motion);
+}
+.nvhc-input::placeholder { color: var(--nvhc-text-placeholder); opacity: 1; }
+.nvhc-input:hover, .nvhc-select:hover { border-color: var(--nvhc-ink); }
+.nvhc-input:focus, .nvhc-select:focus, .nvhc-input:focus-visible, .nvhc-select:focus-visible { border: 1px solid var(--nvhc-ink); outline: 2px solid var(--nvhc-ink) !important; outline-offset: 0 !important; box-shadow: none; }
+/* Closed select: native control (keyboard, typeahead, screen readers unchanged), V3 chevron with balanced padding */
+.nvhc-select {
+	-webkit-appearance: none; -moz-appearance: none; appearance: none; cursor: pointer;
+	padding-right: 3rem; background-image: var(--nvhc-chevron); background-repeat: no-repeat; background-position: right 1.1rem center; background-size: 12px 8px;
+	text-overflow: ellipsis; white-space: nowrap;
+}
+.nvhc-select::-ms-expand { display: none; }
+@media (forced-colors: active) { .nvhc-select { -webkit-appearance: auto; appearance: auto; background-image: none; padding-right: .5rem; } }
+/* Checkboxes: box centred on the first line of the label */
+.nvhc-check { display: flex; align-items: center; gap: .75rem; min-height: 40px; margin: 0; font-size: 1rem; line-height: 1.35; color: var(--nvhc-text); }
+.nvhc-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--nvhc-pine-700); }
+.nvhc-filters__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+.nvhc-filters__actions .nvhc-btn { margin: 0; }
+/* Quick find on the home page: same field system */
+.nvhc-quickfind .nvhc-field:last-of-type { margin-bottom: 1.5rem; }
+
+/* ---------- Finder: filters and results share one top rule and baseline ---------- */
+@media (min-width: 64em) {
+	.nvhc-finder { grid-template-columns: 18rem minmax(0, 1fr); column-gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+	.nvhc-finder > #results { border-top: 2px solid var(--nvhc-ink); padding-top: 1.1rem; }
+	.nvhc-filters { padding-top: 1.1rem; }
+	.nvhc-filters summary { min-height: 0; margin: 0 0 1.5rem; line-height: 1.3; }
+	.nvhc-results-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 1.25rem; }
+	.nvhc-results-header h2 { margin: 0; line-height: 1.1; }
+	.nvhc-finder > #results .nvhc-grid { margin-top: 0; }
+}
+/* Below 1024px the filters are a disclosure: make it look and act like a control */
+@media (max-width: 63.99em) {
+	.nvhc-filters { padding: 0; border-top: 2px solid var(--nvhc-ink); border-bottom: 1px solid var(--nvhc-border-subtle); }
+	.nvhc-filters summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 .25rem; list-style: none; cursor: pointer; }
+	.nvhc-filters summary::-webkit-details-marker { display: none; }
+	.nvhc-filters summary::after { content: ""; width: 12px; height: 8px; background: var(--nvhc-chevron) no-repeat center / 12px 8px; transition: transform var(--nvhc-motion); }
+	.nvhc-filters[open] summary::after { transform: rotate(180deg); }
+	.nvhc-filters[open] > form { padding: .5rem 0 1.5rem; }
+	.nvhc-finder > #results { margin-top: .5rem; }
+}
+@media (max-width: 63.99em) {
+	.nvhc-masthead { padding-block: .75rem .5rem; row-gap: .35rem; }
+	.nvhc-header__appointment-mobile { padding-bottom: .9rem; }
+}
+/* Quick find: symmetric panels flush to the container edges; one vertical rhythm in the forms */
+@media (min-width: 48em) {
+	.nvhc-quickfind > .nvhc-card { padding: 2rem clamp(1.5rem, 3vw, 2.5rem) 1rem 0; }
+	.nvhc-quickfind > .nvhc-card + .nvhc-card { padding: 2rem 0 1rem clamp(1.5rem, 3vw, 2.5rem); }
+}
+.nvhc-quickfind form { gap: 1.25rem; }
+.nvhc-quickfind form .nvhc-field { margin: 0; }
+.nvhc-quickfind form .nvhc-field:last-of-type { margin-bottom: .25rem; }
+/* Provider rows: details and status chips share one continuous rule */
+@media (min-width: 80em) {
+	.nvhc-finder .nvhc-card.nvhc-card--provider { row-gap: 0; }
+	.nvhc-finder .nvhc-card--provider > .nvhc-demo-label { margin-bottom: 1rem; }
+	.nvhc-finder .nvhc-card--provider > .nvhc-badges { padding-top: .75rem; }
+}
+/* Hero below 1024px: wider measure, less dead space */
+@media (max-width: 63.99em) {
+	body .nvhc-hero .elementor-widget-heading h1.elementor-heading-title { max-width: 17ch; }
+	.nvhc-hero > .e-con-inner > .elementor-element:first-child { padding-top: clamp(2.5rem, 1.5rem + 4vw, 4rem); }
+	.nvhc-hero > .e-con-inner > .elementor-element:nth-last-child(3) { padding-bottom: clamp(2rem, 1.5rem + 3vw, 3rem); }
+}
+/* Detail pages: sidebar wide enough for its actions; buttons stay on one line */
+@media (min-width: 64em) { .nvhc-detail { grid-template-columns: minmax(0, 1fr) 21rem; column-gap: clamp(2.5rem, 4vw, 4.5rem); } }
+.nvhc-panel { padding: 1.5rem; }
+.nvhc-panel .nvhc-btn { white-space: nowrap; padding-inline: 1rem; justify-content: center; }
+.nvhc-page-header > .nvhc-container > .nvhc-demo-label { width: fit-content; max-width: 100%; }
+/* Longer labels (e.g. Spanish): never squeeze menu items; utility links wrap to their own line when needed */
+@media (min-width: 64em) {
+	.nvhc-nav > .nvhc-container { flex-wrap: wrap; row-gap: 0; }
+	.nvhc-nav__list { flex-wrap: wrap; }
+	.nvhc-nav__list > li { flex: none; }
+}
+@media (min-width: 80em) {
+	.nvhc-nav__mobile-extra { flex: 0 1 auto; margin-left: auto; }
+	.nvhc-nav__mobile-extra ul { flex-wrap: wrap; justify-content: flex-end; white-space: normal; }
+}
+@media (min-width: 64em) { .nvhc-nav__list > li > .nvhc-nav__toggle { padding-right: .3rem; } }
+.nvhc-header .nvhc-search-form button { white-space: nowrap; }

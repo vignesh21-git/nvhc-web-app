@@ -99,8 +99,8 @@
 	--nvhc-space-9: 6rem; --nvhc-space-10: 8rem;
 
 	/* Layout */
-	--nvhc-container: 1200px;
-	--nvhc-container-wide: 1360px;
+	--nvhc-container: 1280px;       /* one layout boundary for header, mastheads, content, Elementor sections and footer (V3 alignment pass) */
+	--nvhc-container-wide: 1280px;  /* kept as an alias so every band shares the same edges */
 	--nvhc-container-narrow: 760px;
 	--nvhc-gutter: 1rem;
 
