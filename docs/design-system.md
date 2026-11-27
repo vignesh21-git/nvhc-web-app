@@ -116,7 +116,10 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
 - **Corners:** 2 px (buttons, inputs, panels); 4 px maximum; pills only for badges and chips.
 - **Depth:** none on buttons and rows. A single soft shadow is used only on floating layers (dropdowns, compact search).
 - **Separation:** 1 px `border-subtle` hairlines. Filters and detail panels get a 2 px `ink` top rule.
-- **Sections:** 64–120 px vertical rhythm. Content max 1200 px. Split sections use a 5 : 7 heading/content grid at ≥ 1024 px.
+- **One layout boundary (alignment pass, 27 Nov):**
+  - header, navigation, page headers, content, Elementor sections, finders, donate band and footer all share one container: 1280 px plus a 16–32 px gutter (`--nvhc-container`; `--nvhc-container-wide` is an alias)
+  - at 1440 px every band starts at x = 80 and ends at x = 1360
+- **Sections:** the vertical rhythm is `--nvhc-section-y` = 56–96 px. Split sections use a 5 : 7 heading/content grid at ≥ 1024 px.
 - **Motion** (all disabled under `prefers-reduced-motion`):
   - the arrow nudges 4 px on button and row hover
   - row background tints over 160 ms
@@ -124,7 +127,24 @@ Status colours (critical/warning) and the off-brand purple demo-data label are u
 
 ## 4. Components (V3 treatment)
 
-- **Header:** an ivory utility row and masthead.
+- **Form controls (alignment pass):**
+  - every text input and select is 48 px tall (`--nvhc-field-h`), with 16 px side padding, Public Sans 16 px, a 1 px `border-strong` border and 2 px corners
+  - placeholder text is vertically centred
+  - hover: ink border; focus: one solid ink ring (1 px border plus a 2 px outline at offset 0), not a double outline
+  - labels sit 8 px above fields and helper text 7 px below; fields are 20 px apart
+  - checkboxes are 20 px, centred on their label, in 40 px rows
+  - the large serif search field on the search and 404 pages is a deliberate 56 px variant
+- **Select:**
+  - the native `<select>` with `appearance: none`, so keyboard use, typeahead, the native option list and screen-reader behaviour stay exactly as the browser provides
+  - a 12 × 8 px ink chevron sits 18 px from the right edge, with 48 px of right padding
+  - in Windows high-contrast mode the native arrow comes back (`forced-colors`)
+  - no custom listbox was built
+- **Finder layout:** filters (288 px) and results share one 2 px ink top rule, so "FILTERS" and the results count start on the same line. Below 1024 px the filters become a full-width disclosure with a chevron.
+
+- **Header:** an ivory masthead and one navigation bar.
+  - From 1280 px the utility links (Pharmacy, appointment phone) sit at the right end of the navigation bar, so there is no separate band. At 1024–1279 px a slim utility row remains, because the links don't fit beside the menu.
+  - Nav text starts on the wordmark's left edge.
+  - The header search is one underline shared by the field and the Search button, at the same 44 px height.
   - The serif text wordmark reads "Nevada Health Centers", with the descriptor "Community health · since 1977" (a fact from the RFP).
   - Language switcher; search.
   - Donate is a clay underlined text link; Request an Appointment is the primary button.
