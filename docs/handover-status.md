@@ -1,6 +1,6 @@
 # NVHC Demo: Handover Status
 
-**As of:** 27 Nov 2026 · **Branch:** `feature/phase3-build`, 25 commits ahead of `main` (`main` = `522dcab`, untouched) · **Not merged · No production deployment.**
+**As of:** 27 Nov 2026 · **Branch:** `feature/phase3-build`, 31 commits ahead of `main` (`main` = `522dcab`, untouched) · **Not merged · No production deployment.**
 
 **Related documents:**
 - Full details: `docs/handover.md`
@@ -11,7 +11,7 @@
 ## 1. Ready
 | Area | Status |
 |---|---|
-| Build | M1–M9 are complete. **Design System V3 "Sierra Editorial"** (provisional) is applied site-wide: header, home, finders, detail pages, services, content pages, search, 404, footer and mobile. Commits `6835c72`, `509efa3`, `c1617f1`; editorial split sections in round 2 (27 Nov). |
+| Build | M1–M9 are complete. **Design System V3 "Sierra Editorial"** (provisional) is applied site-wide: header, home, finders, detail pages, services, content pages, search, 404, footer and mobile. Commits `6835c72`, `509efa3`, `c1617f1`; editorial split sections in round 2; round 3 (forest masthead, indexed sections, link lists, finder rows, search/404) in `17c0747`, `1c40a6f`, `7f5a1f9`. |
 | Functionality | Unchanged by V3: `nvhc-core`, relationships, finders (URL filters, `?pg` pagination, no-JS), search synonyms, CSV import/export, demo cleanup, admin, SEO/noindex, accessibility behaviour |
 | Tests (27 Nov, local) | `a11y` **119/119** · `finder-workflows` **26/26** · `demo-review` 36 URLs × 2 **no problems** · `security.sh` **all passed** · `relationships.php` **all passed** · originals intact |
 | Public HTTPS (`https://nvhc.zeal.ninja`) | Fixed and verified: 0 `http://` self-links, assets 200, login works with no loop, Dashboard and Elementor open. Only the verified edge `10.20.144.3` is trusted (§10.3). |
