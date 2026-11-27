@@ -15,7 +15,7 @@
 | Functionality | Unchanged by V3: `nvhc-core`, relationships, finders (URL filters, `?pg` pagination, no-JS), search synonyms, CSV import/export, demo cleanup, admin, SEO/noindex, accessibility behaviour |
 | Tests (27 Nov, local) | `a11y` **119/119** · `finder-workflows` **26/26** · `demo-review` 36 URLs × 2 **no problems** · `security.sh` **all passed** · `relationships.php` **all passed** · originals intact |
 | Public HTTPS (`https://nvhc.zeal.ninja`) | Fixed and verified: 0 `http://` self-links, assets 200, login works with no loop, Dashboard and Elementor open. Only the verified edge `10.20.144.3` is trusted (§10.3). |
-| Operations | Auto-start (`@reboot` plus a 5-minute watchdog) and hourly log rotation are installed in the user crontab and were tested end to end (§10.5) |
+| Operations | Auto-start (`@reboot` plus a 5-minute watchdog) and hourly log rotation are installed in the user crontab, tested end to end and committed (`scripts/autostart.sh`, `scripts/rotate-logs.sh`; §10.5) |
 | Backups | `backups/nvhc-pre-deploy-20261127-064845.sqlite`, `config-pre-deploy-20261127-064845/` (checksums OK), `nvhc-pre-v3-*.sqlite`. All are WAL-safe and integrity-checked. |
 | Docs | `design-system.md` (V3; V2 moved to `design-system-v2.md`), `deployment-checklist.md` §10, `assets/fonts/README.md` (Newsreader provenance) |
 
@@ -30,7 +30,6 @@
 
 ## 3. Pending: approvals and decisions (nothing invented)
 - **Your approval:**
-  - commit `scripts/autostart.sh` and `scripts/rotate-logs.sh` (they run from cron now but are untracked)
   - **DEP-2:** the admin/login restriction at the proxy. It needs the edge owner and an access method (IP allow-list, VPN or basic auth).
   - rotate the admin password before sharing the URL (checklist step, not yet done)
   - merging into `main` (not requested)

@@ -272,7 +272,12 @@ Verified over HTTPS:
 - **`scripts/rotate-logs.sh`:** rotates `server.log`, `wp-debug.log` and `cron.log` when one exceeds 5 MB, using copytruncate into `logs/archive/*.gz`, and keeps 7 archives. The first run rotated an 11 MB `server.log`.
 - **crontab** (user-level, no sudo): `@reboot sleep 15 && autostart.sh`, `*/5 * * * * autostart.sh`, `17 * * * * rotate-logs.sh`.
 - **End-to-end test:** the server was stopped, cron restarted it after 95 s, and the public URL returned 200.
-- Both scripts are **not yet committed** and await approval to commit.
+- **Committed** on `feature/phase3-build` (approved 27 Nov 2026) after a review:
+  - no credentials or secrets
+  - no hardcoded paths: each script resolves the project root from its own location. Only the crontab, which is not in git, holds the absolute path.
+  - nothing touches the database, uploads, backups or code. The only deletion is archived `logs/archive/<log>-*.gz` files beyond the newest 7. A live log is emptied in place only after its gzip copy has succeeded (`set -e`).
+  - known limitation: lines written between the gzip copy and the truncate (milliseconds) can be lost. This is acceptable for dev logs.
+- **Pause or restore:** `touch logs/.maintenance` keeps the server stopped. To remove the jobs, run `crontab -e` and delete the three NVHC lines.
 
 ### 10.6 Test results
 | Suite | Local (`http://localhost:8080`) | Public (`https://nvhc.zeal.ninja`) |
@@ -287,5 +292,4 @@ Pristine Astra and Elementor copies were re-verified with `sha256sum -c original
 
 ### 10.7 Still open before "deployment complete"
 - **DEP-2:** restricting `/wp-admin` and `/wp-login.php` at the proxy needs the edge owner and an agreed access method (IP allow-list, VPN or basic auth). Nothing was applied at app level without approval.
-- **Approval to commit** `scripts/autostart.sh` and `scripts/rotate-logs.sh`.
 - **Optional:** ask the edge owner to review the 429 threshold.
