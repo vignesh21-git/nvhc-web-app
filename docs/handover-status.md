@@ -1,8 +1,8 @@
 # NVHC Demo: Handover Status
 
-**Tech team handover (27 Nov 2026):** setup guide in `docs/tech-handover.md`; repository `git@git.selfmade.ninja:ks.ganesh97/nvhc-website.git` (branch `feature/phase3-build`); database snapshot shared privately, not in git.
+**Tech team handover (27 Nov 2026):** setup guide in `docs/tech-handover.md`; repository `git@git.selfmade.ninja:ks.ganesh97/nvhc-website.git` (single branch `main`); database snapshot shared privately, not in git.
 
-**As of:** 27 Nov 2026 · **Branch:** `feature/phase3-build`, 36 commits ahead of `main` (`main` = `522dcab`, untouched) · **Not merged · No production deployment.**
+**As of:** 27 Nov 2026 · **Branch:** `main` (single branch; `feature/phase3-build` was fast-forwarded into it on 29 Nov 2026 at the user's request and removed) · **No production deployment.**
 
 **Related documents:**
 - Full details: `docs/handover.md`

@@ -3,7 +3,7 @@
 This guide is for engineers taking over the NVHC WordPress demo. It covers getting a working copy running, where things live, how to test, and what is still open.
 
 - **Repository:** `git@git.selfmade.ninja:ks.ganesh97/nvhc-website.git`
-- **Working branch:** `feature/phase3-build`. It holds all the work. **Not merged.** `main` is only the environment baseline (`522dcab`). Review through a merge request.
+- **Branch:** `main`. It holds all the work: the former `feature/phase3-build` branch was fast-forwarded into `main` on 29 Nov 2026 and removed, so there is one branch. For new work, branch from `main` and review through a merge request.
 - **Read first:**
   - `CLAUDE.md`: repo rules and environment notes
   - `docs/handover-status.md`: current status and pending items
@@ -47,7 +47,6 @@ Requirements:
 # 1. Code
 git clone git@git.selfmade.ninja:ks.ganesh97/nvhc-website.git
 cd nvhc-website
-git switch feature/phase3-build
 mkdir -p tools data logs backups
 
 # 2. WP-CLI
@@ -181,4 +180,4 @@ Back up the database with `php scripts/db-backup.php <label>` (WAL-safe; output 
 - No PHI anywhere: no forms collecting PHI, no PHI in analytics.
 - Fictional providers stay labelled as demonstration data. Don't invent real NVHC information.
 - Keep the demo banner and `noindex` until launch.
-- Don't merge `feature/phase3-build` into `main` without review.
+- Make changes on a feature branch from `main` and merge only after review.
