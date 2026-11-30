@@ -14,7 +14,7 @@ function nvhc_core_page_url( $path ) {
 	return $p ? get_permalink( $p ) : '';
 }
 
-/** [nvhc_task_tiles] Hero task tiles. Patient Portal tile only when a verified MyChart URL is configured. */
+/** [nvhc_task_tiles] Hero task tiles. Patient Portal tile when MyChart (or its demo placeholder page) is available. */
 add_shortcode(
 	'nvhc_task_tiles',
 	function () {
@@ -23,9 +23,9 @@ add_shortcode(
 			array( __( 'Find a Provider', 'nvhc-core' ), __( 'Filter by specialty and language', 'nvhc-core' ), get_post_type_archive_link( 'nvhc_provider' ), '' ),
 			array( __( 'Request an Appointment', 'nvhc-core' ), __( 'Call your health center', 'nvhc-core' ), nvhc_core_page_url( 'request-an-appointment' ), 'primary' ),
 		);
-		$mychart = nvhc_core_setting( 'mychart_url' );
-		if ( $mychart ) {
-			$tiles[] = array( __( 'Patient Portal', 'nvhc-core' ), __( 'MyChart for existing patients', 'nvhc-core' ), $mychart, 'external' );
+		$portal = nvhc_core_link( 'mychart_url' );
+		if ( $portal ) {
+			$tiles[] = array( __( 'Patient Portal', 'nvhc-core' ), __( 'MyChart for existing patients', 'nvhc-core' ), $portal['url'], $portal['external'] ? 'external' : '' );
 		} else {
 			$tiles[] = array( __( 'Our Services', 'nvhc-core' ), __( 'Family medicine, dental, behavioral health, pharmacy', 'nvhc-core' ), get_post_type_archive_link( 'nvhc_service' ), '' );
 		}
@@ -44,6 +44,7 @@ add_shortcode(
 			);
 		}
 		$links = array(
+			array( __( 'Our Services', 'nvhc-core' ), $portal ? get_post_type_archive_link( 'nvhc_service' ) : '' ),
 			array( __( 'Insurance & Payment', 'nvhc-core' ), nvhc_core_page_url( 'insurance-payment' ) ),
 			array( __( 'Sliding-Fee Discount', 'nvhc-core' ), nvhc_core_page_url( 'insurance-payment/sliding-fee-discount' ) ),
 			array( __( 'Pharmacy', 'nvhc-core' ), ( $p = get_page_by_path( 'pharmacy', OBJECT, 'nvhc_service' ) ) ? get_permalink( $p ) : '' ),
@@ -107,25 +108,49 @@ add_shortcode(
 	}
 );
 
-/** [nvhc_appointment_options] Phone + MyChart only (no form; R-5). */
+/**
+ * [nvhc_appointment_options layout="steps|compact"] Ways to get care (no booking form; R-5).
+ * steps: call, Patient Portal, find a health center. compact (home band): phone + text links.
+ */
 add_shortcode(
 	'nvhc_appointment_options',
-	function () {
-		$phone   = nvhc_core_setting( 'main_phone' );
-		$mychart = nvhc_core_setting( 'mychart_url' );
-		// The Patient Portal option is rendered ONLY when an official MyChart URL is configured (D-N8);
-		// no placeholder wording is shown while it is unconfirmed.
-		$out     = '<ul class="nvhc-options' . ( $mychart ? '' : ' nvhc-options--single' ) . '">';
-		$out    .= '<li class="nvhc-option"><h3>' . esc_html__( 'Call to make an appointment', 'nvhc-core' ) . '</h3>';
+	function ( $atts ) {
+		$atts   = shortcode_atts( array( 'layout' => 'steps' ), $atts );
+		$phone  = nvhc_core_setting( 'main_phone' );
+		$portal = nvhc_core_link( 'mychart_url' );
+
+		if ( 'compact' === $atts['layout'] ) {
+			$out = '<ul class="nvhc-options nvhc-options--single"><li class="nvhc-option"><h3>' . esc_html__( 'Call to make an appointment', 'nvhc-core' ) . '</h3>';
+			if ( $phone ) {
+				$out .= '<p class="nvhc-phone-big"><a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></p>';
+			}
+			$out .= '<p class="nvhc-option__links"><a href="' . esc_url( get_post_type_archive_link( 'nvhc_location' ) ) . '">' . esc_html__( 'Find your health center', 'nvhc-core' ) . '</a>';
+			if ( $portal ) {
+				$out .= '<a href="' . esc_url( $portal['url'] ) . '"' . ( $portal['external'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html__( 'Existing patients: Patient Portal', 'nvhc-core' ) . ( $portal['external'] ? '<span class="screen-reader-text"> ' . esc_html__( '(MyChart, opens in a new window)', 'nvhc-core' ) . '</span>' : '' ) . '</a>';
+			}
+			return $out . '</p></li></ul><p class="nvhc-help">' . esc_html__( 'Please do not send medical information through this website.', 'nvhc-core' ) . '</p>';
+		}
+
+		$out = '<ol class="nvhc-options nvhc-options--steps">';
+
+		$out .= '<li class="nvhc-option"><span class="nvhc-option__num" aria-hidden="true">01</span><h2 class="nvhc-option__title">' . esc_html__( 'Call us', 'nvhc-core' ) . '</h2>';
+		$out .= '<p>' . esc_html__( 'Call our appointments line to make an appointment.', 'nvhc-core' ) . '</p>';
 		if ( $phone ) {
 			$out .= '<p class="nvhc-phone-big"><a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></p>';
 		}
-		$out .= '<p><a href="' . esc_url( get_post_type_archive_link( 'nvhc_location' ) ) . '">' . esc_html__( 'Find your health center', 'nvhc-core' ) . '</a></p></li>';
-		if ( $mychart ) {
-			$out .= '<li class="nvhc-option"><h3>' . esc_html__( 'Existing patients', 'nvhc-core' ) . '</h3>';
-			$out .= '<p><a class="nvhc-btn nvhc-btn--secondary" href="' . esc_url( $mychart ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the Patient Portal (MyChart)', 'nvhc-core' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new window)', 'nvhc-core' ) . '</span></a></p></li>';
+		$out .= '</li>';
+
+		if ( $portal ) {
+			$out .= '<li class="nvhc-option"><span class="nvhc-option__num" aria-hidden="true">02</span><h2 class="nvhc-option__title">' . esc_html__( 'Use the Patient Portal', 'nvhc-core' ) . '</h2>';
+			$out .= '<p>' . esc_html__( 'Existing patients can sign in to MyChart.', 'nvhc-core' ) . '</p>';
+			$out .= '<p><a class="nvhc-btn nvhc-btn--secondary" href="' . esc_url( $portal['url'] ) . '"' . ( $portal['external'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html__( 'Open the Patient Portal', 'nvhc-core' ) . ( $portal['external'] ? '<span class="screen-reader-text"> ' . esc_html__( '(MyChart, opens in a new window)', 'nvhc-core' ) . '</span><span aria-hidden="true"> ↗</span>' : '' ) . '</a></p></li>';
 		}
-		$out .= '</ul><p class="nvhc-help">' . esc_html__( 'Please do not send medical information through this website.', 'nvhc-core' ) . '</p>';
+
+		$out .= '<li class="nvhc-option"><span class="nvhc-option__num" aria-hidden="true">' . ( $portal ? '03' : '02' ) . '</span><h2 class="nvhc-option__title">' . esc_html__( 'Find your health center', 'nvhc-core' ) . '</h2>';
+		$out .= '<p>' . esc_html__( 'Search by city or ZIP code for addresses, services and directions.', 'nvhc-core' ) . '</p>';
+		$out .= '<p><a class="nvhc-btn nvhc-btn--secondary" href="' . esc_url( get_post_type_archive_link( 'nvhc_location' ) ) . '">' . esc_html__( 'Find a location', 'nvhc-core' ) . '</a></p></li>';
+
+		$out .= '</ol><p class="nvhc-help nvhc-privacy-note">' . esc_html__( 'Please do not send medical information through this website. In an emergency, call 911.', 'nvhc-core' ) . '</p>';
 		return $out;
 	}
 );

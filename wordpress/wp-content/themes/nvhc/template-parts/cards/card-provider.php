@@ -15,7 +15,6 @@ $tele      = nvhc_core_get( $p->ID, '_nvhc_telehealth' );
 $heading   = $args['heading'] ?? 'h3';
 ?>
 <article class="nvhc-card nvhc-card--provider">
-	<?php echo nvhc_demo_label( $p->ID ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<div class="nvhc-card__head">
 		<span class="nvhc-avatar" aria-hidden="true"><?php echo esc_html( nvhc_initials( $p->post_title ) ); ?></span>
 		<div>
@@ -32,6 +31,7 @@ $heading   = $args['heading'] ?? 'h3';
 		<?php elseif ( 'no' === $accepting ) : ?><li class="nvhc-badge nvhc-badge--neutral"><?php esc_html_e( 'Not accepting new patients', 'nvhc' ); ?></li>
 		<?php else : ?><li class="nvhc-badge nvhc-badge--neutral"><?php esc_html_e( 'Call to confirm availability', 'nvhc' ); ?></li><?php endif; ?>
 		<?php if ( 'yes' === $tele ) : ?><li class="nvhc-badge nvhc-badge--yes"><?php esc_html_e( 'Telehealth available', 'nvhc' ); ?></li><?php endif; ?>
+		<?php echo nvhc_demo_label( $p->ID, 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</ul>
 	<div class="nvhc-card__actions">
 		<a class="nvhc-btn nvhc-btn--secondary" href="<?php echo esc_url( get_permalink( $p ) ); ?>"><?php esc_html_e( 'View profile', 'nvhc' ); ?><span class="screen-reader-text">: <?php echo esc_html( $p->post_title ); ?></span></a>

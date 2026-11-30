@@ -12,8 +12,8 @@ defined( 'ABSPATH' ) || exit;
 function nvhc_core_setting_fields() {
 	return array(
 		'main_phone'  => array( 'label' => __( 'Main appointments phone', 'nvhc-core' ), 'type' => 'phone', 'help' => __( 'Shown in the header, footer and appointment page. Use a verified public number.', 'nvhc-core' ) ),
-		'mychart_url' => array( 'label' => __( 'Patient Portal (MyChart) URL', 'nvhc-core' ), 'type' => 'url', 'help' => __( 'HTTPS only. Leave empty to hide all Patient Portal links (D-N8).', 'nvhc-core' ) ),
-		'careers_url' => array( 'label' => __( 'Careers URL', 'nvhc-core' ), 'type' => 'url', 'help' => __( 'HTTPS only. Leave empty to hide the Careers link (D-N16).', 'nvhc-core' ) ),
+		'mychart_url' => array( 'label' => __( 'Patient Portal (MyChart) URL', 'nvhc-core' ), 'type' => 'url', 'help' => __( 'HTTPS only. While empty, Patient Portal links go to the demo placeholder page /patient-portal/ (D-N8).', 'nvhc-core' ) ),
+		'careers_url' => array( 'label' => __( 'Careers URL', 'nvhc-core' ), 'type' => 'url', 'help' => __( 'HTTPS only. While empty, the Careers link goes to the demo placeholder page /careers/ (D-N16).', 'nvhc-core' ) ),
 		'donate_url'  => array( 'label' => __( 'Online donation URL (Raiser\'s Edge)', 'nvhc-core' ), 'type' => 'url', 'help' => __( 'HTTPS only. Donate buttons always go to the internal Donate page; this link is shown there when set (D-N14).', 'nvhc-core' ) ),
 	);
 }
@@ -23,6 +23,47 @@ function nvhc_core_setting( $key ) {
 	$opts = get_option( 'nvhc_core_settings', array() );
 	return isset( $opts[ $key ] ) ? (string) $opts[ $key ] : '';
 }
+
+/** Demo placeholder pages shown while an external URL is not configured (setting key => page path). */
+function nvhc_core_placeholder_pages() {
+	return array(
+		'mychart_url' => 'patient-portal',
+		'careers_url' => 'careers',
+	);
+}
+
+/**
+ * Target for an outbound link setting: the configured URL (external), else the published
+ * demo placeholder page explaining what will go there (internal), else nothing.
+ *
+ * @return array{url: string, external: bool}|null
+ */
+function nvhc_core_link( $key ) {
+	$url = nvhc_core_setting( $key );
+	if ( $url ) {
+		return array( 'url' => $url, 'external' => true );
+	}
+	$pages = nvhc_core_placeholder_pages();
+	$page  = isset( $pages[ $key ] ) ? get_page_by_path( $pages[ $key ] ) : null;
+	if ( $page && 'publish' === $page->post_status ) {
+		return array( 'url' => get_permalink( $page ), 'external' => false );
+	}
+	return null;
+}
+
+// Once the real URL is configured, a placeholder page forwards to it (menus and bookmarks keep working).
+add_action(
+	'template_redirect',
+	function () {
+		foreach ( nvhc_core_placeholder_pages() as $key => $path ) {
+			$url = nvhc_core_setting( $key );
+			if ( $url && is_page( $path ) ) {
+				wp_redirect( $url, 302, 'NVHC' ); // phpcs:ignore WordPress.Security.SafeRedirect -- admin-configured https URL.
+				exit;
+			}
+		}
+	}
+);
 
 /** Sanitize the whole settings array; reject non-HTTPS URLs with an admin error. */
 function nvhc_core_sanitize_settings( $input ) {

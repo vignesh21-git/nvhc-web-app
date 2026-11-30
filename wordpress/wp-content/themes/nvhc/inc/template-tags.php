@@ -36,7 +36,10 @@ function nvhc_button( $label, $url, $variant = 'primary', $args = array() ) {
 	return sprintf( '<a class="%s" href="%s"%s>%s%s%s</a>', esc_attr( $classes ), esc_url( $url ), $attrs, ! empty( $args['icon'] ) ? $args['icon'] : '', esc_html( $label ), $sr . ( $external ? '<span aria-hidden="true"> ↗</span>' : '' ) );
 }
 
-/** Demonstration-data label for fictional records (always visible text). */
+/**
+ * Demonstration-data label for fictional records (always visible text).
+ * 'card' context: a compact "Sample" tag for lists, which also carry one full list-level notice.
+ */
 function nvhc_demo_label( $post_id = null, $context = 'provider' ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	if ( ! function_exists( 'nvhc_core_is_demo' ) || ! nvhc_core_is_demo( $post_id ) ) {
@@ -44,6 +47,9 @@ function nvhc_demo_label( $post_id = null, $context = 'provider' ) {
 	}
 	if ( 'nvhc_provider' !== get_post_type( $post_id ) ) {
 		return '';
+	}
+	if ( 'card' === $context ) {
+		return '<li class="nvhc-badge nvhc-badge--sample">' . esc_html__( 'Sample', 'nvhc' ) . '<span class="screen-reader-text"> ' . esc_html__( '— fictional provider, demonstration data', 'nvhc' ) . '</span></li>';
 	}
 	return '<p class="nvhc-demo-label">' . esc_html__( 'Demonstration data — fictional provider', 'nvhc' ) . ' <span lang="es">(' . esc_html( 'Datos de demostración — proveedor ficticio' ) . ')</span></p>';
 }

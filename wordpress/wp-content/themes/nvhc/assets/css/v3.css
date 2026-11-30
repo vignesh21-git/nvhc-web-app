@@ -727,3 +727,62 @@ body .nvhc-page--elementor > .nvhc-page-crumbs + .elementor > .e-con:first-child
 }
 @media (min-width: 64em) { .nvhc-nav__list > li > .nvhc-nav__toggle { padding-right: .3rem; } }
 .nvhc-header .nvhc-search-form button { white-space: nowrap; }
+
+/* ---------- Demo polish (Nov 30): sample tag, appointment steps, contact form ---------- */
+/* Provider cards: compact "Sample" tag among the status chips; the full notice sits once above each list */
+@media (min-width: 64em) {
+	.nvhc-card.nvhc-card--provider { grid-template-areas: "head dl badges actions"; }
+	.nvhc-detail .nvhc-card.nvhc-card--provider { grid-template-areas: "head actions" "dl actions" "badges actions"; }
+}
+.nvhc-badge--sample { background: transparent; color: var(--nvhc-text-secondary); border: 1px dashed var(--nvhc-border-strong); }
+.nvhc-block > .nvhc-demo-label { margin-bottom: 1.25rem; }
+
+/* Request an Appointment: three numbered options */
+.nvhc-options--steps { counter-reset: none; }
+@media (min-width: 48em) { .nvhc-options--steps { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); } }
+.nvhc-options--steps .nvhc-option { display: flex; flex-direction: column; border-top: 2px solid var(--nvhc-ink); padding-top: 1.25rem; padding-bottom: 1.5rem; }
+.nvhc-options--steps .nvhc-option > p:last-child { margin-top: auto; margin-bottom: 0; padding-top: .5rem; }
+.nvhc-option__num { font-size: .75rem; font-weight: 700; letter-spacing: .14em; color: var(--nvhc-gold-800); }
+.nvhc-option__title { font-size: 1.5rem; margin: .35rem 0 .5rem; }
+.nvhc-options--steps .nvhc-phone-big, .nvhc-options--steps .nvhc-phone-big a { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); }
+.nvhc-privacy-note { margin-top: 1.5rem; }
+.nvhc-checklist { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .75rem; }
+.nvhc-checklist li { position: relative; padding-left: 2rem; }
+.nvhc-checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.1rem; height: 1.1rem; border: 1px solid var(--nvhc-pine-700); border-radius: 2px; }
+.nvhc-checklist li::after { content: ""; position: absolute; left: .38rem; top: .38em; width: .35rem; height: .6rem; border: solid var(--nvhc-pine-700); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Contact form: errors, summary, confirmation, privacy aside */
+.nvhc-contact-layout { display: grid; gap: clamp(2rem, 4vw, 4rem); }
+@media (min-width: 64em) { .nvhc-contact-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+.nvhc-contact-form { max-width: 40rem; }
+.nvhc-textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
+.nvhc-field__error { color: var(--nvhc-critical-800); font-weight: 600; margin: .25rem 0 .4rem; }
+.nvhc-input[aria-invalid="true"], .nvhc-select[aria-invalid="true"] { border: 2px solid var(--nvhc-critical-800); }
+.nvhc-check input[aria-invalid="true"] { outline: 2px solid var(--nvhc-critical-800); outline-offset: 2px; }
+.nvhc-contact-form .nvhc-check { align-items: flex-start; min-height: 0; line-height: 1.45; }
+.nvhc-contact-form .nvhc-check input { margin-top: .1rem; }
+.nvhc-field--hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.nvhc-error-summary { border: 2px solid var(--nvhc-critical-800); border-left-width: 6px; background: var(--nvhc-critical-50); padding: 1.25rem 1.5rem; margin-bottom: 2rem; max-width: 40rem; }
+.nvhc-error-summary h2 { font-size: 1.25rem; margin: 0 0 .5rem; color: var(--nvhc-critical-900); }
+.nvhc-error-summary ul { margin: 0; padding-left: 1.25rem; }
+.nvhc-error-summary a { color: var(--nvhc-critical-900); font-weight: 600; }
+.nvhc-form-confirm { border-top: 2px solid var(--nvhc-pine-700); background: var(--nvhc-mint); padding: 1.5rem; max-width: 40rem; }
+.nvhc-form-confirm h2 { margin-top: 0; }
+.nvhc-aside { border-top: 2px solid var(--nvhc-ink); padding-top: 1.25rem; }
+.nvhc-aside h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.nvhc-aside h2 + p, .nvhc-aside ul { margin-top: 0; }
+.nvhc-aside > * + h2 { margin-top: 1.75rem; }
+/* Task pages: full width; prose headings inside components use component sizes */
+.nvhc-prose--wide { max-width: none; }
+.nvhc-prose--wide > p, .nvhc-prose--wide > h2, .nvhc-prose--wide > ul:not(.nvhc-checklist) { max-width: 70ch; }
+body .nvhc-prose ol.nvhc-options { list-style: none; padding: 0; margin-left: 0; }
+body .nvhc-prose ol.nvhc-options > li { margin: 0; }
+body .nvhc-prose .nvhc-option__title { font-size: 1.5rem; margin: .35rem 0 .5rem; }
+body .nvhc-prose .nvhc-contact-layout > div > h2:first-child { margin-top: 0; }
+body .nvhc-prose .nvhc-aside h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+body .nvhc-prose .nvhc-aside > * + h2 { margin-top: 1.75rem; }
+body .nvhc-prose .nvhc-error-summary h2 { font-size: 1.25rem; margin: 0 0 .5rem; color: var(--nvhc-critical-900); }
+body .nvhc-prose .nvhc-form-confirm h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
+body .nvhc-prose .nvhc-contact-form .nvhc-help { margin-top: 0; margin-bottom: .4rem; font-size: .9375rem; }
+body .nvhc-prose .nvhc-contact-form .nvhc-check { font-weight: 400; font-size: 1rem; }
+.nvhc-option__links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }

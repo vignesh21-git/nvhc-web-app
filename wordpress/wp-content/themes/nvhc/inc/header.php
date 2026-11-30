@@ -30,20 +30,32 @@ function nvhc_search_form( $id = 'nvhc-search' ) {
 	<?php
 }
 
-/** Utility row items (external links only when a verified URL is configured). */
-function nvhc_utility_items() {
-	$items   = array();
-	$mychart = nvhc_setting( 'mychart_url' );
-	if ( $mychart ) {
-		$items[] = '<a href="' . esc_url( $mychart ) . '" target="_blank" rel="noopener">' . esc_html__( 'Patient Portal', 'nvhc' ) . '<span class="screen-reader-text"> ' . esc_html__( '(MyChart, opens in a new window)', 'nvhc' ) . '</span><span aria-hidden="true"> ↗</span></a>';
+/** Link to an outbound setting (configured URL in a new window, or the demo placeholder page), or ''. */
+function nvhc_setting_link( $key, $label, $sr_external ) {
+	$link = function_exists( 'nvhc_core_link' ) ? nvhc_core_link( $key ) : null;
+	if ( ! $link ) {
+		return '';
 	}
-	$service  = get_page_by_path( 'pharmacy', OBJECT, 'nvhc_service' );
+	if ( ! $link['external'] ) {
+		return '<a href="' . esc_url( $link['url'] ) . '">' . esc_html( $label ) . '</a>';
+	}
+	return '<a href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '<span class="screen-reader-text"> ' . esc_html( $sr_external ) . '</span><span aria-hidden="true"> ↗</span></a>';
+}
+
+/** Utility row items. External links use the configured URL, else a demo placeholder page. */
+function nvhc_utility_items() {
+	$items  = array();
+	$portal = nvhc_setting_link( 'mychart_url', __( 'Patient Portal', 'nvhc' ), __( '(MyChart, opens in a new window)', 'nvhc' ) );
+	if ( $portal ) {
+		$items[] = $portal;
+	}
+	$service = get_page_by_path( 'pharmacy', OBJECT, 'nvhc_service' );
 	if ( $service ) {
 		$items[] = '<a href="' . esc_url( get_permalink( $service ) ) . '">' . esc_html__( 'Pharmacy', 'nvhc' ) . '</a>';
 	}
-	$careers = nvhc_setting( 'careers_url' );
+	$careers = nvhc_setting_link( 'careers_url', __( 'Careers', 'nvhc' ), __( '(opens in a new window)', 'nvhc' ) );
 	if ( $careers ) {
-		$items[] = '<a href="' . esc_url( $careers ) . '" target="_blank" rel="noopener">' . esc_html__( 'Careers', 'nvhc' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new window)', 'nvhc' ) . '</span><span aria-hidden="true"> ↗</span></a>';
+		$items[] = $careers;
 	}
 	$phone = nvhc_main_phone_link();
 	if ( $phone ) {
