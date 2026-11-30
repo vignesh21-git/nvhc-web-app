@@ -6,3 +6,21 @@ loc-north-las-vegas,North Las Vegas Family Health,health-center,"2225 Civic Cent
 loc-carlin,Carlin Community Health Center,health-center,310 Memory Lane,Carlin,NV,89822,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-25,40.7138,-116.104,1
 loc-wic-cambridge,WIC Cambridge,wic-office,"3900 Cambridge St., #202",Las Vegas,NV,89119,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-25,36.0838,-115.1468,1
 loc-rmh-care-mobile,Ronald McDonald Care Mobile,mobile-program,,,,,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/ronald-mcdonald-care-mobile/,2026-11-25,,,1
+loc-austin,Austin Medical Center,health-center,121 Main Street,Austin,NV,89310,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-30,39.4927,-117.067,1
+loc-virginia-city,Virginia City Community Health Center,health-center,"175 E. Carson St., Ste. A",Virginia City,NV,89440,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-30,39.3096,-119.6496,1
+loc-willow-street,Willow Street Health Center,health-center,790 Willow Street,Reno,NV,89502,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-30,39.4934,-119.7464,1
+loc-carson-city-school,Carson City School-Based,health-center,618 W. Musser St.,Carson City,NV,89703,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-30,39.1563,-119.793,1
+loc-sierra-nevada,Sierra Nevada Health Center,health-center,3325 Research Way,Carson City,NV,89706,,,,,,,,,,svc-behavioral-health|svc-family-medicine|svc-pharmacy,,,,,,,https://www.nevadahealthcenters.org/northern-nevada/,2026-11-30,39.2135,-119.7238,1
+loc-amargosa-valley,Amargosa Valley Medical Center,health-center,1690 E. Amargosa Farm Rd,Amargosa Valley,NV,89020,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-30,36.64,-116.4,1
+loc-cp-squires,CP Squires School-based,health-center,1312 E. Tonopah Ave,N. Las Vegas,NV,89030,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-30,36.2105,-115.124,1
+loc-pahrump,Pahrump Family Health Center,health-center,"1430 E. Calvada Blvd., #200",Pahrump,NV,89048,,,,,,,,,,svc-behavioral-health|svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-30,36.2083,-115.9839,1
+loc-lv-health-wellness,Las Vegas Health and Wellness Center,health-center,1450 N Main St.,Las Vegas,NV,89101,,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/southern-nevada/,2026-11-30,36.172,-115.122,1
+loc-wic-decatur,WIC Decatur,wic-office,"5085 W. Sahara Ave., #134",Las Vegas,NV,89146,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-30,36.143,-115.226,1
+loc-wic-mlk,WIC MLK,wic-office,1700 Wheeler Peak Dr.,Las Vegas,NV,89106,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-30,36.182,-115.165,1
+loc-wic-north-las-vegas,WIC North Las Vegas,wic-office,"2225 Civic Center Dr., #150",N. Las Vegas,NV,89030,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-30,36.2105,-115.124,1
+loc-wic-gowan,WIC Gowan,wic-office,"3650 N. Rancho Dr., #101",Las Vegas,NV,89130,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-30,36.247,-115.226,1
+loc-wic-bonanza,WIC Bonanza,wic-office,"5001 E. Bonanza Rd., #104",Las Vegas,NV,89110,,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/wic/,2026-11-30,36.1735,-115.0507,1
+loc-mammovan,Mammovan,mobile-program,,,,,877.581.6266,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/mammography/,2026-11-30,,,1
+loc-nchp,Nevada Children’s Health Project,mobile-program,,,,,702.563.4612,,,,,,,,,,,,,,,,https://www.nevadahealthcenters.org/childrens-mobile-medical/,2026-11-30,,,1
+loc-northern-medical,Northern Medical Services,mobile-program,,,,,775.257.7455,,,,,,,,,svc-family-medicine,,,,,,,https://www.nevadahealthcenters.org/northern-medical-services/,2026-11-30,,,1
+loc-northern-dental,Northern Children’s Dental Services,mobile-program,,,,,775.738.5850,,,,,,,,,svc-dental,,,,,,,https://www.nevadahealthcenters.org/northern-dental-services/,2026-11-30,,,1

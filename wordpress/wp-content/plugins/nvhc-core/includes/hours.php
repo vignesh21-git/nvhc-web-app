@@ -84,14 +84,40 @@ function nvhc_core_format_ranges( $ranges ) {
 	}
 	$parts = array();
 	foreach ( $ranges as $r ) {
-		$parts[] = wp_date( 'g:i a', strtotime( '2000-01-01 ' . $r[0] ) ) . ' – ' . wp_date( 'g:i a', strtotime( '2000-01-01 ' . $r[1] ) );
+		$utc     = new DateTimeZone( 'UTC' ); // Clock times, not instants: format in UTC so the site timezone can't shift them.
+		$parts[] = wp_date( 'g:i a', strtotime( '2000-01-01 ' . $r[0] . ' UTC' ), $utc ) . ' – ' . wp_date( 'g:i a', strtotime( '2000-01-01 ' . $r[1] . ' UTC' ), $utc );
 	}
 	return implode( ', ', $parts );
+}
+
+/** Current time in the site timezone, formatted (not localised: day keys stay 'mon'…'sun' in every language). */
+function nvhc_core_now( $format ) {
+	return ( new DateTimeImmutable( 'now', wp_timezone() ) )->format( $format );
 }
 
 /** Today's hours text, or '' when unknown. Uses the site timezone. */
 function nvhc_core_today_hours( $post_id ) {
 	$hours = nvhc_core_hours( $post_id );
-	$day   = strtolower( wp_date( 'D' ) );
+	$day   = strtolower( nvhc_core_now( 'D' ) );
 	return array_key_exists( $day, $hours ) ? nvhc_core_format_ranges( $hours[ $day ] ) : '';
+}
+
+/**
+ * Open right now? true/false from today's ranges in the site timezone; null when today's hours are unknown.
+ *
+ * @param int    $post_id Location ID.
+ * @param string $now     Optional 'D H:i' override (tests), e.g. 'mon 09:30'.
+ */
+function nvhc_core_open_now( $post_id, $now = '' ) {
+	$hours = nvhc_core_hours( $post_id );
+	list( $day, $time ) = $now ? explode( ' ', strtolower( $now ) ) : array( strtolower( nvhc_core_now( 'D' ) ), nvhc_core_now( 'H:i' ) );
+	if ( ! array_key_exists( $day, $hours ) ) {
+		return null;
+	}
+	foreach ( $hours[ $day ] as $r ) {
+		if ( $time >= $r[0] && $time < $r[1] ) {
+			return true;
+		}
+	}
+	return false;
 }

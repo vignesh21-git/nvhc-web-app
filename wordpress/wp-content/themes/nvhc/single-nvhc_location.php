@@ -56,9 +56,11 @@ while ( have_posts() ) :
 				<p><strong><?php esc_html_e( 'Phone', 'nvhc' ); ?></strong><br><?php echo $phone ? '<a href="' . esc_attr( nvhc_tel_href( $phone ) ) . '">' . esc_html( $phone ) . '</a>' : esc_html__( 'Call our main line:', 'nvhc' ) . ' ' . nvhc_main_phone_link(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 				<h3 style="font-size:1.125rem"><?php esc_html_e( 'Hours', 'nvhc' ); ?></h3>
 				<?php if ( $hours ) : ?>
+					<?php $status = nvhc_open_status( $id ); echo $status ? '<p class="nvhc-open-line">' . $status . '</p>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<table class="nvhc-hours"><caption class="screen-reader-text"><?php esc_html_e( 'Opening hours', 'nvhc' ); ?></caption><tbody>
-					<?php foreach ( nvhc_core_days() as $k => $label ) { echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( array_key_exists( $k, $hours ) ? nvhc_core_format_ranges( $hours[ $k ] ) : __( 'Call for hours', 'nvhc' ) ) . '</td></tr>'; } ?>
+					<?php $today_key = strtolower( nvhc_core_now( 'D' ) ); foreach ( nvhc_core_days() as $k => $label ) { $is_today = $k === $today_key; echo '<tr' . ( $is_today ? ' class="is-today"' : '' ) . '><th scope="row">' . esc_html( $label ) . ( $is_today ? ' <span class="screen-reader-text">' . esc_html__( '(today)', 'nvhc' ) . '</span>' : '' ) . '</th><td>' . esc_html( array_key_exists( $k, $hours ) ? nvhc_core_format_ranges( $hours[ $k ] ) : __( 'Call for hours', 'nvhc' ) ) . '</td></tr>'; } ?>
 					</tbody></table>
+					<?php $note = nvhc_core_get( $id, '_nvhc_hours_note' ); if ( $note ) : ?><p class="nvhc-hours-note"><?php echo esc_html( $note ); ?></p><?php endif; ?>
 				<?php else : ?>
 					<p><?php esc_html_e( 'Call for hours.', 'nvhc' ); ?></p>
 				<?php endif; ?>

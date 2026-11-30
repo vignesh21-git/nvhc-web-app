@@ -166,6 +166,7 @@ function nvhc_core_finder( $type, array $raw ) {
 	return array(
 		'type'    => $type,
 		'posts'   => array_slice( $posts, ( $page - 1 ) * NVHC_PER_PAGE, NVHC_PER_PAGE ),
+		'all'     => $posts, // Every match in order (the location map pins all of them, across pages).
 		'total'   => $total,
 		'page'    => $page,
 		'pages'   => $pages,

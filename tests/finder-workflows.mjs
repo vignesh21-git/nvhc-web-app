@@ -15,23 +15,26 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]])
 	// 1. Location: home tile -> finder -> city search -> type filter -> chip removal -> detail -> provider -> appointment.
 	await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 	await page.click('.nvhc-tile:has-text("Find a Location")'); await page.waitForLoadState('networkidle');
-	ok(page.url().endsWith('/locations/') && /^7 locations/.test(await count()), `${vp}: home tile opens location finder with all 7 locations`);
+	ok(page.url().endsWith('/locations/') && /^25 locations/.test(await count()), `${vp}: home tile opens location finder with all 25 locations`);
 	await openFilters();
 	await page.fill('#f-where', 'Las Vegas'); await page.click('button:has-text("Show results")'); await page.waitForLoadState('networkidle');
-	ok(/^3 locations/.test(await count()), `${vp}: city "Las Vegas" -> ${await count()} (substring match includes N. Las Vegas)`);
+	ok(/^10 locations/.test(await count()), `${vp}: city "Las Vegas" -> ${await count()} (substring match includes N. Las Vegas)`);
 	await openFilters();
 	await page.check('input[name="type[]"][value="wic-office"]'); await page.click('button:has-text("Show results")'); await page.waitForLoadState('networkidle');
-	ok(/^1 location/.test(await count()) && (await page.locator('.nvhc-active-filters li').count()) === 2, `${vp}: + WIC Office -> ${await count()}, 2 chips`);
+	ok(/^6 locations/.test(await count()) && (await page.locator('.nvhc-active-filters li').count()) === 2, `${vp}: + WIC Office -> ${await count()}, 2 chips`);
 	await page.click('.nvhc-active-filters li:has-text("WIC") a'); await page.waitForLoadState('networkidle');
-	ok(/^3 locations/.test(await count()), `${vp}: removing the WIC chip restores ${await count()}`);
+	ok(/^10 locations/.test(await count()), `${vp}: removing the WIC chip restores ${await count()}`);
 	await page.goto(BASE + '/locations/', { waitUntil: 'networkidle' });
-	ok((await page.locator('.nvhc-map .nvhc-pin').count()) === 6 && /6 of 7/.test(await page.textContent('.nvhc-map figcaption')), `${vp}: map shows 6 numbered pins (mobile program disclosed, not pinned)`);
+	ok((await page.locator('.nvhc-map .nvhc-pin').count()) === 20 && /20 of 25/.test(await page.textContent('.nvhc-map figcaption')), `${vp}: map pins all 20 fixed locations across result pages (5 mobile programs disclosed, not pinned)`);
 	await page.locator('.nvhc-pin[aria-label^="3:"]').focus();
 	ok(await page.locator('.nvhc-card--location.is-highlighted .nvhc-map-num:text("3")').count() === 1, `${vp}: focusing pin 3 highlights result card 3`);
 	await page.goto(BASE + '/locations/?type%5B%5D=wic-office', { waitUntil: 'networkidle' });
-	ok((await page.locator('.nvhc-pin').count()) === 1, `${vp}: map follows filters (WIC only -> 1 pin)`);
+	ok((await page.locator('.nvhc-pin').count()) === 6, `${vp}: map follows filters (WIC only -> 6 pins)`);
+	await page.goto(BASE + '/locations/?where=89119', { waitUntil: 'networkidle' });
 	await page.click('.nvhc-pin'); await page.waitForLoadState('networkidle');
 	ok(/wic-cambridge/.test(page.url()) && (await page.locator('.nvhc-minimap').count()) === 1, `${vp}: pin opens the location page, which shows its own mini map`);
+	await page.goto(BASE + '/locations/henderson-family-health-center/', { waitUntil: 'networkidle' });
+	ok((await page.locator('.nvhc-hours .is-today').count()) === 1 && /Sample hours/.test(await page.textContent('.nvhc-hours-note')) && (await page.locator('.nvhc-open').count()) === 1, `${vp}: sample hours: table with today highlighted, open/closed status, labelled as sample`);
 	await page.goto(BASE + '/locations/?where=89801', { waitUntil: 'networkidle' });
 	await page.click('.nvhc-card--location h3 a'); await page.waitForLoadState('networkidle');
 	ok(/elko/.test(page.url()) && (await page.locator('.nvhc-card--provider').count()) === 4, `${vp}: ZIP 89801 -> Elko page lists 4 providers automatically`);
@@ -55,7 +58,7 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]])
 	ok((await page.locator('.nvhc-svc-icon').count()) === 4, `${vp}: services hub shows 4 cards with icons`);
 	await page.click('.nvhc-card--service h2 a:has-text("Pharmacy")'); await page.waitForLoadState('networkidle');
 	await page.click('a:has-text("Filter locations by this service")'); await page.waitForLoadState('networkidle');
-	ok(/service=pharmacy/.test(page.url()) && /^1 location/.test(await count()), `${vp}: Pharmacy -> locations offering it (${await count()})`);
+	ok(/service=pharmacy/.test(page.url()) && /^2 locations/.test(await count()), `${vp}: Pharmacy -> locations offering it (${await count()})`);
 
 	// 4. Search with synonyms -> top task.
 	await page.goto(BASE + '/?s=dentist', { waitUntil: 'networkidle' });

@@ -13,6 +13,7 @@ $zip     = nvhc_core_get( $p->ID, '_nvhc_zip' );
 $state   = nvhc_core_get( $p->ID, '_nvhc_state' );
 $phone   = nvhc_core_get( $p->ID, '_nvhc_phone' );
 $today   = nvhc_core_today_hours( $p->ID );
+$note    = nvhc_core_get( $p->ID, '_nvhc_hours_note' );
 $closure = nvhc_core_closure( $p->ID );
 $dir     = nvhc_core_directions_url( $p->ID );
 $svcs    = nvhc_core_related_posts( $p->ID, '_nvhc_service_id' );
@@ -35,7 +36,15 @@ $pin     = function_exists( 'nvhc_map_number' ) ? nvhc_map_number( $p->ID ) : 0;
 		<dt><?php esc_html_e( 'Phone:', 'nvhc' ); ?></dt>
 		<dd><?php echo $phone ? '<a href="' . esc_attr( nvhc_tel_href( $phone ) ) . '">' . esc_html( $phone ) . '</a>' : esc_html__( 'Call our main line', 'nvhc' ) . ' ' . nvhc_main_phone_link(); // phpcs:ignore WordPress.Security.EscapeOutput ?></dd>
 		<dt><?php esc_html_e( 'Today:', 'nvhc' ); ?></dt>
-		<dd><?php echo $today ? esc_html( $today ) : esc_html__( 'Call for hours', 'nvhc' ); ?></dd>
+		<dd><?php
+		if ( $today ) {
+			$status = nvhc_open_status( $p->ID );
+			echo ( $status ? $status . ' · ' : '' ) . esc_html( $today ); // phpcs:ignore WordPress.Security.EscapeOutput -- status is escaped.
+			echo $note ? '<br><span class="nvhc-hours-note">' . esc_html( $note ) . '</span>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput
+		} else {
+			esc_html_e( 'Call for hours', 'nvhc' );
+		}
+		?></dd>
 		<?php if ( $svcs ) : ?><dt><?php esc_html_e( 'Services:', 'nvhc' ); ?></dt> <dd><?php echo esc_html( implode( ' · ', array_map( 'get_the_title', $svcs ) ) ); ?></dd><?php endif; ?>
 	</dl>
 	<div class="nvhc-card__actions">

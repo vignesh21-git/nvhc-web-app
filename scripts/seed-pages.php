@@ -297,6 +297,48 @@ foreach ( get_posts( array( 'post_type' => 'nvhc_provider', 'post_status' => 'an
 	}
 }
 
+// ---- Site timezone: Nevada is on Pacific time ("Open now", hours, alert dates). ----
+update_option( 'timezone_string', 'America/Los_Angeles' );
+
+// ---- SAMPLE location details (demonstration only; every value is labelled on screen). ----
+// NVHC's website publishes no hours or access details, so three locations get clearly labelled
+// sample values to show the hours table, "Open now" and the accessibility section (RFP 12).
+// Real values come from NVHC (D-T7); remove with: delete _nvhc_hours/_nvhc_hours_note/_nvhc_access_info.
+$sample_note    = 'Sample hours — demonstration only';
+$sample_note_es = 'Horario de ejemplo — solo para demostración';
+$sample_access    = 'Sample text — demonstration only. Free parking next to the building, including accessible spaces. Step-free entrance, elevator and accessible restrooms. Tell us when you call if you need an interpreter or other help.';
+$sample_access_es = 'Texto de ejemplo — solo para demostración. Estacionamiento gratuito junto al edificio, con espacios accesibles. Entrada sin escalones, ascensor y baños accesibles. Si necesita un intérprete u otra ayuda, díganos cuando llame.';
+$sample_hours = array(
+	'loc-elko'            => array( 'mon' => array( array( '08:00', '17:00' ) ), 'tue' => array( array( '08:00', '17:00' ) ), 'wed' => array( array( '08:00', '17:00' ) ), 'thu' => array( array( '08:00', '17:00' ) ), 'fri' => array( array( '08:00', '17:00' ) ), 'sat' => array(), 'sun' => array() ),
+	'loc-henderson'       => array( 'mon' => array( array( '07:30', '18:00' ) ), 'tue' => array( array( '07:30', '18:00' ) ), 'wed' => array( array( '07:30', '18:00' ) ), 'thu' => array( array( '07:30', '18:00' ) ), 'fri' => array( array( '08:00', '12:00' ) ), 'sat' => array(), 'sun' => array() ),
+	'loc-north-las-vegas' => array( 'mon' => array( array( '08:00', '17:00' ) ), 'tue' => array( array( '08:00', '17:00' ) ), 'wed' => array( array( '08:00', '17:00' ) ), 'thu' => array( array( '08:00', '17:00' ) ), 'fri' => array( array( '08:00', '17:00' ) ), 'sat' => array( array( '09:00', '13:00' ) ), 'sun' => array() ),
+);
+foreach ( $sample_hours as $ext => $h ) {
+	$loc = nvhc_core_find_by_external_id( 'nvhc_location', $ext );
+	if ( ! $loc ) {
+		continue;
+	}
+	update_post_meta( $loc, '_nvhc_hours', wp_slash( wp_json_encode( $h ) ) );
+	update_post_meta( $loc, '_nvhc_hours_note', $sample_note );
+	update_post_meta( $loc, '_nvhc_hours_note_es', $sample_note_es );
+	update_post_meta( $loc, '_nvhc_access_info', $sample_access );
+	update_post_meta( $loc, '_nvhc_access_info_es', $sample_access_es );
+}
+
+// ---- SAMPLE site alert (demonstration; RFP 12 closure notices). One record, matched by title. ----
+$alert_title = 'Sample notice (demonstration): this is how closures and weather alerts appear. Staff set the message, importance and dates — no developer needed.';
+$alert       = get_posts( array( 'post_type' => 'nvhc_alert', 'post_status' => 'any', 'numberposts' => 1, 'meta_key' => '_nvhc_sample_alert', 'meta_value' => '1' ) );
+$alert_id    = wp_insert_post( array( 'ID' => $alert ? $alert[0]->ID : 0, 'post_type' => 'nvhc_alert', 'post_status' => 'publish', 'post_title' => $alert_title ), true );
+if ( ! is_wp_error( $alert_id ) ) {
+	update_post_meta( $alert_id, '_nvhc_sample_alert', '1' );
+	update_post_meta( $alert_id, '_nvhc_demo_data', '1' );
+	update_post_meta( $alert_id, '_nvhc_severity', 'info' );
+	update_post_meta( $alert_id, '_nvhc_alert_start', wp_date( 'Y-m-d' ) );
+	update_post_meta( $alert_id, '_nvhc_alert_end', '' );
+	delete_post_meta( $alert_id, '_nvhc_alert_link' ); // Links must be absolute https URLs; the sample needs none.
+	update_post_meta( $alert_id, '_nvhc_es_title', 'Aviso de ejemplo (demostración): así se muestran los cierres y las alertas por mal tiempo. El personal define el mensaje, la importancia y las fechas, sin ayuda de un desarrollador.' );
+}
+
 // Regenerate Elementor CSS. clear_cache() alone leaves stale "file exists" metadata, so pages
 // link to a missing post-N.css and Elementor containers render unstyled (found in visual QA).
 \Elementor\Plugin::$instance->files_manager->clear_cache();

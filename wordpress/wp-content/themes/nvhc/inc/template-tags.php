@@ -54,6 +54,15 @@ function nvhc_demo_label( $post_id = null, $context = 'provider' ) {
 	return '<p class="nvhc-demo-label">' . esc_html__( 'Demonstration data — fictional provider', 'nvhc' ) . ' <span lang="es">(' . esc_html( 'Datos de demostración — proveedor ficticio' ) . ')</span></p>';
 }
 
+/** "Open now" / "Closed now" status for a location with hours for today, else ''. */
+function nvhc_open_status( $post_id ) {
+	$open = function_exists( 'nvhc_core_open_now' ) ? nvhc_core_open_now( $post_id ) : null;
+	if ( null === $open ) {
+		return '';
+	}
+	return '<span class="nvhc-open nvhc-open--' . ( $open ? 'yes' : 'no' ) . '">' . esc_html( $open ? __( 'Open now', 'nvhc' ) : __( 'Closed now', 'nvhc' ) ) . '</span>';
+}
+
 /** Initials for avatar (no photos in the demo). */
 function nvhc_initials( $name ) {
 	$parts = preg_split( '/\s+/', trim( wp_strip_all_tags( $name ) ) );

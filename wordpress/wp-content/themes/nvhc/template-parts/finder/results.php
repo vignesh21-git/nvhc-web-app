@@ -31,7 +31,7 @@ $base   = nvhc_core_finder_url( $type, array() );
 	<?php endif; ?>
 
 	<?php if ( $r['posts'] ) : ?>
-		<?php if ( 'location' === $type ) { echo nvhc_location_map( $r['posts'] ); } // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
+		<?php if ( 'location' === $type ) { echo nvhc_location_map( $r['all'] ?? $r['posts'] ); } // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
 		<ul class="nvhc-grid nvhc-grid--2">
 			<?php foreach ( $r['posts'] as $p ) : ?>
 				<li><?php get_template_part( 'template-parts/cards/card-' . $type, null, array( 'post' => $p ) ); ?></li>

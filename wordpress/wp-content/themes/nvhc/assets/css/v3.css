@@ -819,3 +819,15 @@ body .nvhc-prose .nvhc-contact-form .nvhc-check { font-weight: 400; font-size: 1
 .nvhc-minimap { max-width: 9rem; margin: .5rem 0 1rem; }
 .nvhc-minimap__halo { fill: var(--nvhc-gold-500); opacity: .35; }
 .nvhc-minimap__dot { fill: var(--nvhc-pine-700); stroke: var(--nvhc-white); stroke-width: 2.5; }
+
+/* ---------- Hours: open-now status, today's row, sample-hours note ---------- */
+.nvhc-open { font-weight: 700; }
+.nvhc-open--yes { color: var(--nvhc-pine-700); }
+.nvhc-open--no { color: var(--nvhc-critical-800); }
+.nvhc-open-line { margin: 0 0 .5rem; }
+.nvhc-hours .is-today th, .nvhc-hours .is-today td { font-weight: 700; background: var(--nvhc-mint); }
+.nvhc-hours-note { display: inline-block; font-size: .8125rem; font-weight: 600; color: var(--nvhc-demo-800); background: var(--nvhc-demo-50); border: 1px solid var(--nvhc-demo-600); border-radius: 2px; padding: .1rem .45rem; margin-top: .25rem; }
+.nvhc-hours { width: 100%; border-collapse: collapse; border: 0; margin: 0 0 .5rem; font-size: .9375rem; }
+.nvhc-hours th, .nvhc-hours td { border: 0; border-bottom: 1px solid var(--nvhc-border-subtle); padding: .35rem .5rem .35rem 0; text-align: left; font-weight: 400; }
+.nvhc-hours th { width: 45%; }
+.nvhc-hours .is-today th, .nvhc-hours .is-today td { padding-left: .4rem; }

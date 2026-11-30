@@ -67,48 +67,68 @@ function nvhc_map_points( array $posts ) {
 }
 
 /**
- * Pin positions in a frame. Pins that would overlap are nudged sideways; each keeps its true
- * point so a thin leader line can show where it belongs.
+ * Pin positions in a frame. A pin that would overlap an earlier one moves to the nearest free
+ * spot on rings around its true point (8 directions per ring); a short leader line then shows
+ * where it belongs.
  *
  * @return array[] Each: point + x, y (pin) and px, py (true position).
  */
 function nvhc_map_place( array $f, array $points, $r ) {
 	$placed = array();
+	$gap    = 2 * $r + 2;
 	foreach ( $points as $pt ) {
 		list( $px, $py ) = nvhc_map_xy( $f, $pt['lng'], $pt['lat'] );
-		$x               = $px;
-		for ( $guard = 0; $guard < 8; $guard++ ) {
-			$clash = false;
+		$spot            = array( $px, $py );
+		$free            = function ( $x, $y ) use ( &$placed, $gap, $f, $r ) {
+			if ( $x < $r || $y < $r || $x > $f['w'] - $r || $y > $f['h'] - $r ) {
+				return false; // Keep pins inside the frame.
+			}
 			foreach ( $placed as $q ) {
-				if ( hypot( $q['x'] - $x, $q['y'] - $py ) < 2 * $r + 3 ) {
-					$clash = true;
-					break;
+				if ( hypot( $q['x'] - $x, $q['y'] - $y ) < $gap ) {
+					return false;
 				}
 			}
-			if ( ! $clash ) {
-				break;
+			return true;
+		};
+		if ( ! $free( $px, $py ) ) {
+			for ( $ring = 1; $ring <= 6; $ring++ ) {
+				foreach ( array( 0, 45, 315, 90, 270, 135, 225, 180 ) as $deg ) {
+					$x = round( $px + cos( deg2rad( $deg ) ) * $gap * $ring, 1 );
+					$y = round( $py - sin( deg2rad( $deg ) ) * $gap * $ring, 1 );
+					if ( $free( $x, $y ) ) {
+						$spot = array( $x, $y );
+						break 2;
+					}
+				}
 			}
-			$x += 2 * $r + 4;
 		}
-		$placed[] = $pt + array( 'x' => $x, 'y' => $py, 'px' => $px, 'py' => $py );
+		$placed[] = $pt + array( 'x' => $spot[0], 'y' => $spot[1], 'px' => $px, 'py' => $py );
 	}
 	return $placed;
 }
 
-/** One numbered pin (a link to the location page), with a leader line when nudged. */
+/** Leader lines for moved pins (drawn beneath all pins). */
+function nvhc_map_leads( array $placed ) {
+	$out = '';
+	foreach ( $placed as $pt ) {
+		if ( abs( $pt['x'] - $pt['px'] ) > 0.5 || abs( $pt['y'] - $pt['py'] ) > 0.5 ) {
+			$out .= '<line class="nvhc-pin__lead" x1="' . $pt['px'] . '" y1="' . $pt['py'] . '" x2="' . $pt['x'] . '" y2="' . $pt['y'] . '"/><circle class="nvhc-pin__spot" cx="' . $pt['px'] . '" cy="' . $pt['py'] . '" r="2.5"/>';
+		}
+	}
+	return $out ? '<g aria-hidden="true">' . $out . '</g>' : '';
+}
+
+/** One numbered pin (a link to the location page). */
 function nvhc_map_pin( array $pt, $r ) {
-	$x    = $pt['x'];
-	$y    = $pt['y'];
-	$lead = abs( $x - $pt['px'] ) > 0.5 ? '<line class="nvhc-pin__lead" x1="' . $pt['px'] . '" y1="' . $pt['py'] . '" x2="' . $x . '" y2="' . $y . '" aria-hidden="true"/><circle class="nvhc-pin__spot" cx="' . $pt['px'] . '" cy="' . $pt['py'] . '" r="2.5" aria-hidden="true"/>' : '';
 	/* translators: 1: pin number, 2: location name, 3: city */
 	$label = sprintf( __( '%1$d: %2$s, %3$s', 'nvhc' ), $pt['n'], $pt['title'], $pt['city'] );
-	return $lead . sprintf(
+	return sprintf(
 		'<a class="nvhc-pin" href="%1$s" data-loc="%2$d" aria-label="%3$s"><circle cx="%4$s" cy="%5$s" r="%6$s"/><text x="%4$s" y="%5$s" dy=".35em" aria-hidden="true">%7$d</text></a>',
 		esc_url( $pt['url'] ),
 		(int) $pt['id'],
 		esc_attr( $label ),
-		$x,
-		$y,
+		$pt['x'],
+		$pt['y'],
 		$r,
 		(int) $pt['n']
 	);
@@ -143,17 +163,22 @@ function nvhc_location_map( array $posts ) {
 	// State map: outline, orientation label, Las Vegas Valley box (when used), pins outside it.
 	$svg  = '<svg class="nvhc-map__svg nvhc-map__svg--state" viewBox="0 0 ' . $st['w'] . ' ' . $st['h'] . '" role="group" aria-label="' . esc_attr__( 'Map of Nevada', 'nvhc' ) . '">';
 	$svg .= '<path class="nvhc-map__land" d="' . esc_attr( nvhc_map_state_path( $st ) ) . '" aria-hidden="true"/>';
-	list( $rx, $ry ) = nvhc_map_xy( $st, -119.81, 39.53 );
-	$svg .= '<g class="nvhc-map__ref" aria-hidden="true"><circle cx="' . $rx . '" cy="' . $ry . '" r="2.5"/><text x="' . ( $rx + 6 ) . '" y="' . ( $ry + 4 ) . '">Reno</text></g>';
+	// Orientation label for Reno, unless pins already mark the area.
+	if ( ! array_filter( $out, fn( $p ) => abs( $p['lat'] - 39.53 ) < 0.5 && abs( $p['lng'] + 119.81 ) < 0.5 ) ) {
+		list( $rx, $ry ) = nvhc_map_xy( $st, -119.81, 39.53 );
+		$svg            .= '<g class="nvhc-map__ref" aria-hidden="true"><circle cx="' . $rx . '" cy="' . $ry . '" r="2.5"/><text x="' . ( $rx + 6 ) . '" y="' . ( $ry + 4 ) . '">Reno</text></g>';
+	}
 	if ( $in_lv ) {
 		list( $bx, $by ) = nvhc_map_xy( $st, $lv['lng'][0], $lv['lat'][1] );
 		list( $ex, $ey ) = nvhc_map_xy( $st, $lv['lng'][1], $lv['lat'][0] );
-		$svg            .= '<g class="nvhc-map__inset-box" aria-hidden="true"><rect x="' . $bx . '" y="' . $by . '" width="' . round( $ex - $bx, 1 ) . '" height="' . round( $ey - $by, 1 ) . '"/><text x="' . ( $bx - 4 ) . '" y="' . ( $by + 4 ) . '" text-anchor="end">Las Vegas</text></g>';
+		$svg            .= '<g class="nvhc-map__inset-box" aria-hidden="true"><rect x="' . $bx . '" y="' . $by . '" width="' . round( $ex - $bx, 1 ) . '" height="' . round( $ey - $by, 1 ) . '"/><text x="' . round( ( $bx + $ex ) / 2, 1 ) . '" y="' . ( $ey + 13 ) . '" text-anchor="middle">Las Vegas</text></g>';
 	} else {
 		list( $vx, $vy ) = nvhc_map_xy( $st, -115.14, 36.17 );
 		$svg            .= '<g class="nvhc-map__ref" aria-hidden="true"><circle cx="' . $vx . '" cy="' . $vy . '" r="2.5"/><text x="' . ( $vx - 6 ) . '" y="' . ( $vy + 4 ) . '" text-anchor="end">Las Vegas</text></g>';
 	}
-	foreach ( nvhc_map_place( $st, array_values( $out ), 12 ) as $pt ) {
+	$placed = nvhc_map_place( $st, array_values( $out ), 12 );
+	$svg   .= nvhc_map_leads( $placed );
+	foreach ( $placed as $pt ) {
 		$svg .= nvhc_map_pin( $pt, 12 );
 	}
 	$svg .= '</svg>';
@@ -164,12 +189,14 @@ function nvhc_location_map( array $posts ) {
 		$inset .= '<svg class="nvhc-map__svg nvhc-map__svg--inset" viewBox="0 0 ' . $lv['w'] . ' ' . $lv['h'] . '" role="group" aria-labelledby="nvhc-map-lv">';
 		$inset .= '<rect class="nvhc-map__land" x="0" y="0" width="' . $lv['w'] . '" height="' . $lv['h'] . '" aria-hidden="true"/>';
 		$inset .= '<g class="nvhc-map__area" aria-hidden="true">';
-		foreach ( array( array( 'North Las Vegas', -115.17, 36.275 ), array( 'Las Vegas', -115.255, 36.125 ), array( 'Henderson', -114.975, 36.0 ) ) as $a ) {
+		foreach ( array( array( 'North Las Vegas', -115.17, 36.275 ), array( 'Las Vegas', -115.235, 36.06 ), array( 'Henderson', -114.975, 36.0 ) ) as $a ) {
 			list( $ax, $ay ) = nvhc_map_xy( $lv, $a[1], $a[2] );
 			$inset          .= '<text x="' . $ax . '" y="' . $ay . '">' . esc_html( $a[0] ) . '</text>';
 		}
 		$inset .= '</g>';
-		foreach ( nvhc_map_place( $lv, array_values( $in_lv ), 13 ) as $pt ) {
+		$placed = nvhc_map_place( $lv, array_values( $in_lv ), 13 );
+		$inset .= nvhc_map_leads( $placed );
+		foreach ( $placed as $pt ) {
 			$inset .= nvhc_map_pin( $pt, 13 );
 		}
 		$inset .= '</svg></div>';
