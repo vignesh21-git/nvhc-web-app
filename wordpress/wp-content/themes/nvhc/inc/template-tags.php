@@ -71,8 +71,12 @@ function nvhc_initials( $name ) {
 	return mb_strtoupper( $first . $last );
 }
 
-/** Page header block with breadcrumbs, H1 and optional intro. */
-function nvhc_page_header( $title, $intro = '', $eyebrow = '', $lang = '' ) {
+/**
+ * Page header block with breadcrumbs, H1 and optional intro.
+ *
+ * @param string $after Optional pre-escaped HTML after the intro (e.g. header actions).
+ */
+function nvhc_page_header( $title, $intro = '', $eyebrow = '', $lang = '', $after = '' ) {
 	echo '<div class="nvhc-page-header"><div class="nvhc-container">';
 	nvhc_breadcrumbs();
 	if ( $eyebrow ) {
@@ -82,6 +86,7 @@ function nvhc_page_header( $title, $intro = '', $eyebrow = '', $lang = '' ) {
 	if ( $intro ) {
 		echo '<p class="nvhc-lead"' . ( $lang ? ' lang="' . esc_attr( $lang ) . '"' : '' ) . '>' . wp_kses_post( $intro ) . '</p>';
 	}
+	echo $after; // phpcs:ignore WordPress.Security.EscapeOutput -- callers pass escaped HTML.
 	echo '</div></div>';
 }
 

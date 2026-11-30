@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T12:35:29+00:00\n"
+"POT-Creation-Date: 2026-11-30T15:53:52+00:00\n"
 "PO-Revision-Date: 2026-11-30 12:00+0000\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: nvhc\n"
@@ -71,6 +71,7 @@ msgstr "Tipo de ubicación"
 #: archive-nvhc_location.php:25
 #: archive-nvhc_provider.php:22
 #: search.php:11
+#: single-nvhc_service.php:40
 msgid "Service"
 msgstr "Servicio"
 
@@ -217,12 +218,12 @@ msgstr "Página no encontrada"
 msgid "Breadcrumb"
 msgstr "Ruta de navegación"
 
-#: inc/enqueue.php:41
-#: inc/header.php:95
+#: inc/enqueue.php:42
+#: inc/header.php:117
 msgid "Menu"
 msgstr "Menú"
 
-#: inc/enqueue.php:42
+#: inc/enqueue.php:43
 msgid "Close"
 msgstr "Cerrar"
 
@@ -235,8 +236,8 @@ msgid "Nevada Health Centers is a nonprofit community health center."
 msgstr "Nevada Health Centers es un centro de salud comunitario sin fines de lucro."
 
 #: inc/footer.php:21
-#: inc/header.php:89
-#: inc/header.php:106
+#: inc/header.php:111
+#: inc/header.php:128
 msgid "Donate"
 msgstr "Donar"
 
@@ -245,7 +246,7 @@ msgid "Nonprofit Federally Qualified Health Center serving Nevada since 1977."
 msgstr "Centro de Salud Calificado Federalmente, sin fines de lucro, al servicio de Nevada desde 1977."
 
 #: inc/footer.php:34
-#: inc/header.php:62
+#: inc/header.php:84
 msgid "Appointments:"
 msgstr "Citas:"
 
@@ -274,68 +275,69 @@ msgstr "Legal"
 msgid "Nevada Health Centers. Demonstration site — provisional design pending NVHC approval."
 msgstr "Nevada Health Centers. Sitio de demostración — diseño provisional pendiente de aprobación de NVHC."
 
-#: inc/header.php:16
+#: inc/header.php:28
+#: inc/header.php:38
 msgid "Nevada Health Centers — home"
 msgstr "Nevada Health Centers — inicio"
 
-#: inc/header.php:17
+#: inc/header.php:39
 msgid "Nevada Health Centers"
 msgstr ""
 
-#: inc/header.php:18
+#: inc/header.php:40
 msgid "Community health · since 1977"
 msgstr "Salud comunitaria · desde 1977"
 
-#: inc/header.php:26
+#: inc/header.php:48
 msgid "Search this site"
 msgstr "Buscar en este sitio"
 
-#: inc/header.php:27
-#: inc/header.php:28
-#: inc/header.php:85
+#: inc/header.php:49
+#: inc/header.php:50
+#: inc/header.php:107
 msgid "Search"
 msgstr "Buscar"
 
-#: inc/header.php:48
+#: inc/header.php:70
 msgid "Patient Portal"
 msgstr "Portal del paciente"
 
-#: inc/header.php:48
+#: inc/header.php:70
 msgid "(MyChart, opens in a new window)"
 msgstr "(MyChart, se abre en una ventana nueva)"
 
-#: inc/header.php:54
+#: inc/header.php:76
 #: single-nvhc_location.php:35
 msgid "Pharmacy"
 msgstr "Farmacia"
 
-#: inc/header.php:56
+#: inc/header.php:78
 msgid "Careers"
 msgstr "Empleos"
 
-#: inc/header.php:56
+#: inc/header.php:78
 #: inc/navigation.php:48
 #: inc/template-tags.php:34
 #: single-nvhc_location.php:69
 msgid "(opens in a new window)"
 msgstr "(se abre en una ventana nueva)"
 
-#: inc/header.php:76
+#: inc/header.php:98
 msgid "Utility"
 msgstr "Enlaces útiles"
 
-#: inc/header.php:92
-#: inc/header.php:99
+#: inc/header.php:114
+#: inc/header.php:121
 #: single-nvhc_location.php:71
 #: single-nvhc_provider.php:56
 msgid "Request an Appointment"
 msgstr "Pedir una cita"
 
-#: inc/header.php:102
+#: inc/header.php:124
 msgid "Main"
 msgstr "Principal"
 
-#: inc/header.php:104
+#: inc/header.php:126
 msgid "Close menu"
 msgstr "Cerrar menú"
 
@@ -499,7 +501,7 @@ msgid "Providers at this location"
 msgstr "Proveedores en esta ubicación"
 
 #: single-nvhc_location.php:41
-#: single-nvhc_service.php:34
+#: single-nvhc_service.php:98
 msgid "Demonstration data: providers shown are fictional."
 msgstr "Datos de demostración: los proveedores que se muestran son ficticios."
 
@@ -565,6 +567,7 @@ msgid "Where to see this provider"
 msgstr "Dónde consultar a este proveedor"
 
 #: single-nvhc_provider.php:49
+#: single-nvhc_service.php:45
 msgid "At a glance"
 msgstr "En resumen"
 
@@ -598,30 +601,102 @@ msgstr "Disponible"
 msgid "Ask when you call"
 msgstr "Pregunte cuando llame"
 
-#: single-nvhc_service.php:19
+#. translators: %d number of locations
+#: single-nvhc_service.php:27
+#, php-format
+msgid "Offered at %d location"
+msgid_plural "Offered at %d locations"
+msgstr[0] "Se ofrece en %d ubicación"
+msgstr[1] "Se ofrece en %d ubicaciones"
+
+#. translators: %d number of providers
+#: single-nvhc_service.php:31
+#, php-format
+msgid "%d provider"
+msgid_plural "%d providers"
+msgstr[0] "%d proveedor"
+msgstr[1] "%d proveedores"
+
+#: single-nvhc_service.php:34
+#: single-nvhc_service.php:64
+msgid "Find a location"
+msgstr "Buscar una ubicación"
+
+#: single-nvhc_service.php:35
+msgid "Or call"
+msgstr "O llame al"
+
+#: single-nvhc_service.php:47
 msgid "Who it is for"
 msgstr "Para quién es"
 
-#: single-nvhc_service.php:19
+#: single-nvhc_service.php:47
 msgid "What to expect"
 msgstr "Qué esperar"
 
-#: single-nvhc_service.php:23
-#, php-format
-msgid "Where to get %s"
-msgstr "Dónde recibir %s"
+#: single-nvhc_service.php:51
+msgid "Paying for care"
+msgstr "Pago de la atención"
 
-#: single-nvhc_service.php:26
+#: single-nvhc_service.php:52
+msgid "We accept Medicaid, Medicare, Nevada Check Up and most private insurance."
+msgstr "Aceptamos Medicaid, Medicare, Nevada Check Up y la mayoría de los seguros privados."
+
+#: single-nvhc_service.php:54
+msgid "No insurance? Ask about the sliding-fee discount"
+msgstr "¿No tiene seguro? Pregunte por el descuento según ingresos"
+
+#: single-nvhc_service.php:61
+msgid "How to get care"
+msgstr "Cómo recibir atención"
+
+#. translators: %s service name in lowercase, e.g. "pharmacy"
+#: single-nvhc_service.php:66
+#, php-format
+msgid "Choose a health center that offers %s."
+msgstr "Elija un centro de salud que ofrezca %s."
+
+#: single-nvhc_service.php:67
+msgid "See locations"
+msgstr "Ver ubicaciones"
+
+#: single-nvhc_service.php:70
+msgid "Call us"
+msgstr "Llámenos"
+
+#: single-nvhc_service.php:71
+msgid "Make an appointment or ask a question."
+msgstr "Haga una cita o una pregunta."
+
+#: single-nvhc_service.php:75
+msgid "Bring to your visit"
+msgstr "Traiga a su visita"
+
+#: single-nvhc_service.php:76
+msgid "Your insurance card, if you have one, and a photo ID."
+msgstr "Su tarjeta de seguro, si tiene una, y una identificación con foto."
+
+#. translators: %s service name in lowercase
+#: single-nvhc_service.php:83
+#, php-format
+msgid "Locations that offer %s"
+msgstr "Ubicaciones que ofrecen %s"
+
+#: single-nvhc_service.php:89
 msgid "Filter locations by this service"
 msgstr "Filtrar ubicaciones por este servicio"
 
-#: single-nvhc_service.php:28
+#: single-nvhc_service.php:91
 msgid "Call our main line to find where this service is offered:"
 msgstr "Llame a nuestra línea principal para saber dónde se ofrece este servicio:"
 
-#: single-nvhc_service.php:33
+#: single-nvhc_service.php:97
 msgid "Providers offering this service"
 msgstr "Proveedores que ofrecen este servicio"
+
+#: single-nvhc_service.php:108
+msgid "Other services"
+msgstr "Otros servicios"
 
 #: template-parts/cards/card-location.php:27
 msgid "Temporarily closed"

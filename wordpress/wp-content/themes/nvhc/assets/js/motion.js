@@ -22,6 +22,7 @@
 		'.nvhc-facts > li',
 		'.nvhc-detail > div > .nvhc-block',
 		'.nvhc-map',
+		'.nvhc-glance > li', '.nvhc-steps > li', '.nvhc-svc-others > li',
 		'.nvhc-prose--wide > h2, .nvhc-prose--wide > .nvhc-checklist',
 		'.nvhc-donate-band__inner, .nvhc-footer__cols > *'
 	];

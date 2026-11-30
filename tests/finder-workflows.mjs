@@ -60,6 +60,12 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]])
 	await page.click('a:has-text("Filter locations by this service")'); await page.waitForLoadState('networkidle');
 	ok(/service=pharmacy/.test(page.url()) && /^2 locations/.test(await count()), `${vp}: Pharmacy -> locations offering it (${await count()})`);
 
+	// 3b. Service page: header action -> filtered finder; steps, map and other services present.
+	await page.goto(BASE + '/services/pharmacy/', { waitUntil: 'networkidle' });
+	ok((await page.locator('.nvhc-steps > li').count()) === 3 && (await page.locator('#svc-where .nvhc-pin').count()) === 2 && (await page.locator('.nvhc-svc-others a').count()) === 3, `${vp}: pharmacy page shows 3 steps, 2 map pins and 3 other services`);
+	await page.click('.nvhc-svc-hero__actions .nvhc-btn'); await page.waitForLoadState('networkidle');
+	ok(/service=pharmacy/.test(page.url()) && /^2 locations/.test(await count()), `${vp}: service header "Find a location" opens the finder filtered to pharmacy (${await count()})`);
+
 	// 4. Search with synonyms -> top task.
 	await page.goto(BASE + '/?s=dentist', { waitUntil: 'networkidle' });
 	await page.click('#nvhc-top-tasks ~ ul a:has-text("Find a location offering Dental")');
