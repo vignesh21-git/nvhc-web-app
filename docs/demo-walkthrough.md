@@ -42,7 +42,8 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | 7 | Click a provider card | **"Demonstration data — fictional provider"** label (EN + ES); initials avatar, no fake photos; accepting new patients and telehealth | Provider profiles [R 11]; honesty |
 | 8 | **Find a Provider** → tick Spanish + Accepting new patients | Filters combine; each chip removes one filter | Provider finder [R 11] |
 | 9 | Search `dentist` | Synonym "top tasks" point to the Dental service and the locations that offer it | Search with health terms [R 13] |
-| 10 | **Request an Appointment** | Phone path only for now; **no form, no patient health information collected**; the Patient Portal (MyChart) option appears automatically once NVHC confirms the official URL | Privacy [R 15, 21]; integrations [R 14.1] |
+| 10 | **Request an Appointment** | Three clear options: call, Patient Portal, find your health center; "Before your visit" checklist. No booking form. The Patient Portal link goes to a labelled placeholder page until NVHC confirms the MyChart URL; once staff enter it in *Settings → NVHC settings*, every portal link (and the placeholder page itself) goes straight to MyChart | Privacy [R 15, 21]; integrations [R 14.1] |
+| 10a | **Contact Us** → submit the form empty, then type "refill my prescription, DOB 04/12/1980" | Error summary with links to each field, focus moves to it; health and identity details are **blocked before anything is sent**; fix and resend to see the confirmation. In the demo nothing is sent or stored (said on screen) | Forms and privacy controls [R 15, 21]; accessible forms [R 17] |
 | 11 | **Insurance & Payment** → Sliding-Fee | Plain language; facts only from the RFP; notes where NVHC-approved policy text is needed | Health communication |
 | 12 | Resize to phone width (or use DevTools) | Español and Request an Appointment stay visible; Menu opens with Donate first; Escape closes | Mobile [R 7.3, 20] |
 | 13 | Click **Español** | Honest entry page: the translation approach is still being decided; nothing is presented as translated | Language access [R 16] |
@@ -73,7 +74,8 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | "Where's the logo?" | A temporary text wordmark. We won't recreate the logo without official files (S-2). |
 | "Are these your providers?" | No. They're fictional and labelled. Real provider data needs an export or a source from NVHC (D-N10). |
 | "Phone numbers and hours?" | Left blank until verified. The main appointments line is from your public website. |
-| "Can patients book online?" | Not in the demo. Phone and MyChart only, pending NVHC's privacy review of any form (D-N2). |
+| "Can patients book online?" | Not in the demo. Phone and MyChart only, pending NVHC's privacy review of any form (D-N2). The contact form is for general questions only and screens out health details. |
+| "Where do form messages go?" | Nowhere yet: the demo validates but doesn't send or store. Delivery (email or CRM), retention and spam protection are agreed with NVHC before launch. |
 | "Spanish?" | The tool choice is open (D-T2). The site is translation-ready (273 strings prepared), and anything untranslatable will be disclosed [R 16]. |
 | "Maps / near me?" | List-first by design. A maps or geolocation service is an optional, separately costed item (D-T3). |
 | "Hosting?" | Built portable. It runs on standard MySQL/MariaDB hosting; InMotion suitability is still to be confirmed (D-T10). |
@@ -81,5 +83,5 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 ## Do not
 
 - Don't present fictional providers as real, or call the design "NVHC's brand".
-- Don't enter real patient information anywhere (there are no forms, by design).
+- Don't enter real patient information anywhere. The contact form is a demonstration: it blocks health details and doesn't send or store messages.
 - Don't claim full WCAG 2.1 AA conformance yet.

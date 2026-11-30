@@ -1,5 +1,7 @@
 /
 /espanol/
+/careers/
+/patient-portal/
 /accessibility-statement/
 /contact-us/
 /request-an-appointment/

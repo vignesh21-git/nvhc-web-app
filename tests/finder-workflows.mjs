@@ -54,6 +54,25 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]])
 	await page.click('#nvhc-top-tasks ~ ul a:has-text("Find a location offering Dental")');
 	await page.waitForLoadState('networkidle');
 	ok(/service=dental/.test(page.url()), `${vp}: search "dentist" -> top task -> dental locations`);
+
+	// 5. Patient Portal: home tile -> placeholder page (until NVHC configures MyChart) -> appointment options.
+	await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+	await page.click('.nvhc-tile:has-text("Patient Portal")'); await page.waitForLoadState('networkidle');
+	ok(/patient-portal/.test(page.url()) && /Demonstration placeholder/.test(await page.textContent('main')), `${vp}: Patient Portal tile -> labelled placeholder page`);
+	await page.goto(BASE + '/request-an-appointment/', { waitUntil: 'networkidle' });
+	ok((await page.locator('.nvhc-options--steps > .nvhc-option').count()) === 3, `${vp}: appointment page shows 3 options (call, portal, find a center)`);
+
+	// 6. Contact form: errors (incl. health details blocked) -> fix -> confirmation; nothing sent.
+	await page.goto(BASE + '/contact-us/', { waitUntil: 'networkidle' });
+	await page.fill('#nvhc-cf-name', 'Ana'); await page.fill('#nvhc-cf-email', 'ana@'); await page.fill('#nvhc-cf-message', 'Please refill my prescription, DOB 04/12/1980');
+	await Promise.all([page.waitForNavigation(), page.click('.nvhc-contact-form button[type=submit]')]);
+	const summary = await page.textContent('#nvhc-contact-errors');
+	ok(/email address/.test(summary) && /topic/.test(summary) && /For your privacy/.test(summary) && /medical information/.test(summary), `${vp}: contact form lists 4 errors, incl. health details blocked`);
+	ok(await page.evaluate(() => document.activeElement.id === 'nvhc-contact-errors'), `${vp}: focus moves to the error summary`);
+	ok((await page.locator('#nvhc-cf-email[aria-invalid="true"]').count()) === 1 && (await page.inputValue('#nvhc-cf-name')) === 'Ana', `${vp}: invalid fields marked, valid input kept`);
+	await page.fill('#nvhc-cf-email', 'ana@example.com'); await page.selectOption('#nvhc-cf-topic', 'general'); await page.fill('#nvhc-cf-message', 'Is there parking at the Elko center?'); await page.check('#nvhc-cf-ack');
+	await Promise.all([page.waitForNavigation(), page.click('.nvhc-contact-form button[type=submit]')]);
+	ok(/not sent, stored or logged/.test(await page.textContent('#nvhc-contact-confirm')) && await page.evaluate(() => document.activeElement.id === 'nvhc-contact-confirm'), `${vp}: valid message -> focused confirmation (demo: not sent or stored)`);
 	await page.context().close();
 }
 await browser.close();

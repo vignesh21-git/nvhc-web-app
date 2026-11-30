@@ -13,7 +13,7 @@ const PAGES = [
 	'/locations/', '/locations/?where=zzz', '/locations/elko-family-medical-dental-center/',
 	'/locations/ronald-mcdonald-care-mobile/', '/services/', '/services/dental/',
 	'/request-an-appointment/', '/insurance-payment/', '/insurance-payment/sliding-fee-discount/',
-	'/about/', '/donate/', '/contact-us/', '/accessibility-statement/', '/espanol/', '/?s=dentist', '/?s=qqqzzz', '/no-such-page/',
+	'/about/', '/donate/', '/contact-us/', '/patient-portal/', '/careers/', '/accessibility-statement/', '/espanol/', '/?s=dentist', '/?s=qqqzzz', '/no-such-page/',
 ];
 const results = { axe: [], console: [], reflow: [], keyboard: [], nojs: [], links: [], focus: [], spanish: [], states: [], perf: [] };
 let failures = 0;

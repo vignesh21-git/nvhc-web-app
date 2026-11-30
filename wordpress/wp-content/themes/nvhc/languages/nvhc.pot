@@ -1,15 +1,15 @@
-# Copyright (C) 2026
+# Copyright (C) 2026 
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: NVHC (Astra child) — demo 0.1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/nvhc\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T13:15:27+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:23:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: nvhc\n"
@@ -34,7 +34,7 @@ msgstr ""
 
 #: archive-nvhc_location.php:13
 #: inc/breadcrumbs.php:15
-#: search.php:43
+#: search.php:45
 msgid "Find a Location"
 msgstr ""
 
@@ -101,7 +101,7 @@ msgstr ""
 
 #: archive-nvhc_provider.php:14
 #: inc/breadcrumbs.php:14
-#: search.php:44
+#: search.php:46
 msgid "Find a Provider"
 msgstr ""
 
@@ -135,7 +135,7 @@ msgid "Languages spoken"
 msgstr ""
 
 #: archive-nvhc_provider.php:34
-#: single-nvhc_provider.php:46
+#: single-nvhc_provider.php:52
 msgid "Patients seen"
 msgstr ""
 
@@ -148,8 +148,8 @@ msgid "Availability"
 msgstr ""
 
 #: archive-nvhc_provider.php:38
-#: single-nvhc_provider.php:47
-#: template-parts/cards/card-provider.php:31
+#: single-nvhc_provider.php:53
+#: template-parts/cards/card-provider.php:30
 msgid "Accepting new patients"
 msgstr ""
 
@@ -159,7 +159,7 @@ msgstr ""
 
 #: archive-nvhc_service.php:11
 #: inc/breadcrumbs.php:16
-#: single-nvhc_provider.php:34
+#: single-nvhc_provider.php:37
 msgid "Services"
 msgstr ""
 
@@ -214,12 +214,12 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/enqueue.php:22
-#: inc/header.php:83
+#: inc/enqueue.php:38
+#: inc/header.php:95
 msgid "Menu"
 msgstr ""
 
-#: inc/enqueue.php:23
+#: inc/enqueue.php:39
 msgid "Close"
 msgstr ""
 
@@ -232,8 +232,8 @@ msgid "Nevada Health Centers is a nonprofit community health center."
 msgstr ""
 
 #: inc/footer.php:21
-#: inc/header.php:77
-#: inc/header.php:94
+#: inc/header.php:89
+#: inc/header.php:106
 msgid "Donate"
 msgstr ""
 
@@ -242,7 +242,7 @@ msgid "Nonprofit Federally Qualified Health Center serving Nevada since 1977."
 msgstr ""
 
 #: inc/footer.php:34
-#: inc/header.php:50
+#: inc/header.php:62
 msgid "Appointments:"
 msgstr ""
 
@@ -255,7 +255,7 @@ msgid "Patients"
 msgstr ""
 
 #: inc/footer.php:42
-#: single-nvhc_provider.php:31
+#: single-nvhc_provider.php:32
 msgid "About"
 msgstr ""
 
@@ -276,11 +276,11 @@ msgid "Nevada Health Centers — home"
 msgstr ""
 
 #: inc/header.php:17
-msgid "Nevada"
+msgid "Nevada Health Centers"
 msgstr ""
 
 #: inc/header.php:18
-msgid "Health Centers"
+msgid "Community health · since 1977"
 msgstr ""
 
 #: inc/header.php:26
@@ -289,50 +289,50 @@ msgstr ""
 
 #: inc/header.php:27
 #: inc/header.php:28
-#: inc/header.php:73
+#: inc/header.php:85
 msgid "Search"
 msgstr ""
 
-#: inc/header.php:38
+#: inc/header.php:48
 msgid "Patient Portal"
 msgstr ""
 
-#: inc/header.php:38
+#: inc/header.php:48
 msgid "(MyChart, opens in a new window)"
 msgstr ""
 
-#: inc/header.php:42
-#: single-nvhc_location.php:33
+#: inc/header.php:54
+#: single-nvhc_location.php:35
 msgid "Pharmacy"
 msgstr ""
 
-#: inc/header.php:46
+#: inc/header.php:56
 msgid "Careers"
 msgstr ""
 
-#: inc/header.php:46
+#: inc/header.php:56
 #: inc/navigation.php:48
 #: inc/template-tags.php:34
-#: single-nvhc_location.php:61
+#: single-nvhc_location.php:66
 msgid "(opens in a new window)"
 msgstr ""
 
-#: inc/header.php:64
+#: inc/header.php:76
 msgid "Utility"
 msgstr ""
 
-#: inc/header.php:80
-#: inc/header.php:87
-#: single-nvhc_location.php:63
-#: single-nvhc_provider.php:50
+#: inc/header.php:92
+#: inc/header.php:99
+#: single-nvhc_location.php:68
+#: single-nvhc_provider.php:56
 msgid "Request an Appointment"
 msgstr ""
 
-#: inc/header.php:90
+#: inc/header.php:102
 msgid "Main"
 msgstr ""
 
-#: inc/header.php:92
+#: inc/header.php:104
 msgid "Close menu"
 msgstr ""
 
@@ -364,7 +364,15 @@ msgstr ""
 msgid "Footer: Legal"
 msgstr ""
 
-#: inc/template-tags.php:48
+#: inc/template-tags.php:52
+msgid "Sample"
+msgstr ""
+
+#: inc/template-tags.php:52
+msgid "— fictional provider, demonstration data"
+msgstr ""
+
+#: inc/template-tags.php:54
 msgid "Demonstration data — fictional provider"
 msgstr ""
 
@@ -397,15 +405,19 @@ msgstr ""
 msgid "Find a location offering %s"
 msgstr ""
 
-#: search.php:40
-msgid "We could not find anything for that search."
+#: search.php:39
+msgid "No pages matched those exact words, but the top tasks above match your search."
 msgstr ""
 
 #: search.php:42
+msgid "We could not find anything for that search."
+msgstr ""
+
+#: search.php:44
 msgid "Check the spelling or try a simpler word, such as “dental” or “pharmacy”."
 msgstr ""
 
-#: search.php:45
+#: search.php:47
 msgid "Call us:"
 msgstr ""
 
@@ -417,110 +429,115 @@ msgstr ""
 msgid "Temporarily closed:"
 msgstr ""
 
-#: single-nvhc_location.php:30
+#: single-nvhc_location.php:31
 msgid "Services at this location"
 msgstr ""
 
-#: single-nvhc_location.php:33
+#: single-nvhc_location.php:35
 msgid "Appointments"
 msgstr ""
 
-#: single-nvhc_location.php:33
+#: single-nvhc_location.php:35
 msgid "Accessibility and transportation"
 msgstr ""
 
-#: single-nvhc_location.php:37
+#: single-nvhc_location.php:40
 msgid "Providers at this location"
 msgstr ""
 
-#: single-nvhc_location.php:43
+#: single-nvhc_location.php:41
+#: single-nvhc_service.php:34
+msgid "Demonstration data: providers shown are fictional."
+msgstr ""
+
+#: single-nvhc_location.php:48
 #, php-format
 msgid "Details from %1$s, checked %2$s. Information not yet verified is left blank."
 msgstr ""
 
-#: single-nvhc_location.php:43
+#: single-nvhc_location.php:48
 msgid "NVHC public website"
 msgstr ""
 
-#: single-nvhc_location.php:48
+#: single-nvhc_location.php:53
 msgid "Visit and contact"
 msgstr ""
 
-#: single-nvhc_location.php:49
+#: single-nvhc_location.php:54
 msgid "Address"
 msgstr ""
 
-#: single-nvhc_location.php:50
+#: single-nvhc_location.php:55
 #: template-parts/cards/card-location.php:31
 msgid "Mobile program — call for the current schedule."
 msgstr ""
 
-#: single-nvhc_location.php:51
+#: single-nvhc_location.php:56
 msgid "Phone"
 msgstr ""
 
-#: single-nvhc_location.php:51
+#: single-nvhc_location.php:56
 #: template-parts/finder/results.php:63
 msgid "Call our main line:"
 msgstr ""
 
-#: single-nvhc_location.php:52
+#: single-nvhc_location.php:57
 msgid "Hours"
 msgstr ""
 
-#: single-nvhc_location.php:54
+#: single-nvhc_location.php:59
 msgid "Opening hours"
 msgstr ""
 
-#: single-nvhc_location.php:55
+#: single-nvhc_location.php:60
 #: template-parts/cards/card-location.php:37
 msgid "Call for hours"
 msgstr ""
 
-#: single-nvhc_location.php:58
+#: single-nvhc_location.php:63
 msgid "Call for hours."
 msgstr ""
 
-#: single-nvhc_location.php:61
+#: single-nvhc_location.php:66
 #: template-parts/cards/card-location.php:42
 msgid "Get directions"
 msgstr ""
 
-#: single-nvhc_provider.php:38
+#: single-nvhc_provider.php:43
 msgid "Where to see this provider"
 msgstr ""
 
-#: single-nvhc_provider.php:43
+#: single-nvhc_provider.php:49
 msgid "At a glance"
 msgstr ""
 
-#: single-nvhc_provider.php:45
+#: single-nvhc_provider.php:51
 msgid "Languages"
 msgstr ""
 
-#: single-nvhc_provider.php:47
+#: single-nvhc_provider.php:53
 msgid "New patients"
 msgstr ""
 
-#: single-nvhc_provider.php:47
-#: template-parts/cards/card-provider.php:32
+#: single-nvhc_provider.php:53
+#: template-parts/cards/card-provider.php:31
 msgid "Not accepting new patients"
 msgstr ""
 
-#: single-nvhc_provider.php:47
-#: template-parts/cards/card-provider.php:33
+#: single-nvhc_provider.php:53
+#: template-parts/cards/card-provider.php:32
 msgid "Call to confirm availability"
 msgstr ""
 
-#: single-nvhc_provider.php:48
+#: single-nvhc_provider.php:54
 msgid "Telehealth"
 msgstr ""
 
-#: single-nvhc_provider.php:48
+#: single-nvhc_provider.php:54
 msgid "Available"
 msgstr ""
 
-#: single-nvhc_provider.php:48
+#: single-nvhc_provider.php:54
 msgid "Ask when you call"
 msgstr ""
 
@@ -532,25 +549,21 @@ msgstr ""
 msgid "What to expect"
 msgstr ""
 
-#: single-nvhc_service.php:22
+#: single-nvhc_service.php:23
 #, php-format
 msgid "Where to get %s"
 msgstr ""
 
-#: single-nvhc_service.php:25
+#: single-nvhc_service.php:26
 msgid "Filter locations by this service"
 msgstr ""
 
-#: single-nvhc_service.php:27
+#: single-nvhc_service.php:28
 msgid "Call our main line to find where this service is offered:"
 msgstr ""
 
-#: single-nvhc_service.php:30
+#: single-nvhc_service.php:33
 msgid "Providers offering this service"
-msgstr ""
-
-#: single-nvhc_service.php:31
-msgid "Demonstration data: providers shown are fictional."
 msgstr ""
 
 #: template-parts/cards/card-location.php:25
@@ -578,15 +591,15 @@ msgstr ""
 msgid "to %s (opens in a new window)"
 msgstr ""
 
-#: template-parts/cards/card-provider.php:27
+#: template-parts/cards/card-provider.php:26
 msgid "Languages:"
 msgstr ""
 
-#: template-parts/cards/card-provider.php:28
+#: template-parts/cards/card-provider.php:27
 msgid "Locations:"
 msgstr ""
 
-#: template-parts/cards/card-provider.php:34
+#: template-parts/cards/card-provider.php:33
 msgid "Telehealth available"
 msgstr ""
 
