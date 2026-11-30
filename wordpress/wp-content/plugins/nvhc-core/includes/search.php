@@ -29,12 +29,17 @@ function nvhc_core_synonyms() {
 		'doctor' => 'family-medicine', 'checkup' => 'family-medicine', 'check-up' => 'family-medicine', 'primary care' => 'family-medicine',
 		'counseling' => 'behavioral-health', 'counselling' => 'behavioral-health', 'mental health' => 'behavioral-health', 'therapy' => 'behavioral-health', 'therapist' => 'behavioral-health',
 		'prescription' => 'pharmacy', 'medication' => 'pharmacy', 'medicine' => 'pharmacy', 'refill' => 'pharmacy',
+		// Spanish (accent-free: queries are matched without accents).
+		'dentista' => 'dental', 'dientes' => 'dental', 'diente' => 'dental', 'muela' => 'dental', 'odontolog' => 'dental',
+		'medico' => 'family-medicine', 'doctora' => 'family-medicine', 'chequeo' => 'family-medicine', 'medicina familiar' => 'family-medicine', 'atencion primaria' => 'family-medicine', 'pediatr' => 'family-medicine',
+		'salud mental' => 'behavioral-health', 'consejeria' => 'behavioral-health', 'terapia' => 'behavioral-health', 'psicolog' => 'behavioral-health', 'ansiedad' => 'behavioral-health',
+		'farmacia' => 'pharmacy', 'receta' => 'pharmacy', 'medicamento' => 'pharmacy', 'medicina' => 'pharmacy', 'resurtir' => 'pharmacy',
 	);
 }
 
 /** Services promoted for a search query. */
 function nvhc_core_promoted_services( $s ) {
-	$s = strtolower( trim( (string) $s ) );
+	$s = remove_accents( mb_strtolower( trim( (string) $s ) ) ); // "Médico" matches "medico".
 	if ( '' === $s ) {
 		return array();
 	}

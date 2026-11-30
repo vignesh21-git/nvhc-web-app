@@ -146,6 +146,12 @@ add_action(
 
 /** Get a single field value. */
 function nvhc_core_get( $post_id, $key ) {
+	if ( function_exists( 'nvhc_core_is_es' ) && nvhc_core_is_es() ) {
+		$es = (string) get_post_meta( $post_id, $key . '_es', true ); // Spanish version of a text field (falls back to English).
+		if ( '' !== $es ) {
+			return $es;
+		}
+	}
 	return (string) get_post_meta( $post_id, $key, true );
 }
 

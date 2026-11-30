@@ -29,7 +29,7 @@ while ( have_posts() ) :
 				<?php if ( $svcs ) : ?>
 					<div class="nvhc-block">
 					<h2><?php esc_html_e( 'Services at this location', 'nvhc' ); ?></h2>
-					<ul class="nvhc-linklist"><?php foreach ( $svcs as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $s->post_title ) . '</a></li>'; } ?></ul>
+					<ul class="nvhc-linklist"><?php foreach ( $svcs as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( get_the_title( $s ) ) . '</a></li>'; } ?></ul>
 					</div>
 				<?php endif; ?>
 				<?php foreach ( array( '_nvhc_appointment_info' => __( 'Appointments', 'nvhc' ), '_nvhc_pharmacy_info' => __( 'Pharmacy', 'nvhc' ), '_nvhc_access_info' => __( 'Accessibility and transportation', 'nvhc' ) ) as $k => $h ) : $txt = nvhc_core_get( $id, $k ); if ( $txt ) : ?>

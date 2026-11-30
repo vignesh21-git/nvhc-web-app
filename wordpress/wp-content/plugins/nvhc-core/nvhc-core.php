@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'NVHC_CORE_VERSION', '0.1.0' );
 define( 'NVHC_CORE_DIR', __DIR__ );
 
-foreach ( array( 'post-types', 'meta', 'relationships', 'settings', 'alerts', 'hours', 'finder', 'search', 'shortcodes', 'contact-form', 'hardening', 'admin/meta-boxes', 'admin/columns' ) as $nvhc_core_file ) {
+foreach ( array( 'post-types', 'meta', 'relationships', 'settings', 'alerts', 'hours', 'finder', 'search', 'shortcodes', 'contact-form', 'i18n', 'hardening', 'admin/meta-boxes', 'admin/columns' ) as $nvhc_core_file ) {
 	require_once NVHC_CORE_DIR . '/includes/' . $nvhc_core_file . '.php';
 }
 // M7 prep: translation-ready (languages/nvhc-core.pot). Tool choice is D-T2 (unresolved).

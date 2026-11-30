@@ -148,6 +148,7 @@ Back up the database with `php scripts/db-backup.php <label>` (WAL-safe; output 
   - search with health-term synonyms
   - NVHC settings page: phone and the outbound MyChart, scheduling, careers and donation links
   - WP-CLI `nvhc import|export|demo`
+- **Spanish (demo, D-T2 open):** `nvhc-core/includes/i18n.php`. `?lang=es|en` sets a cookie, and the WordPress locale switches to `es_ES`, which loads `themes/nvhc/languages/es_ES.*` and `plugins/nvhc-core/languages/nvhc-core-es_ES.*`. Content in Spanish lives beside the English record and falls back to English when empty: `_nvhc_es_title|excerpt|content` (the "Español" box in the editor), `<field>_es` meta (read through `nvhc_core_get()`), term meta `_nvhc_es_name`, menu item meta `_nvhc_es_title`, and `_nvhc_es_elementor_data` (same element IDs, so the CSS is shared; Elementor's element cache is bypassed for Spanish). After adding strings: run `wp i18n make-pot`, update the `.po` files (for example in Poedit), then run `wp i18n make-mo` and `wp i18n make-php` on each `languages/` folder.
 - **Elementor:** used for editorial pages only (Home, About, Donate, Insurance and Payment), with free widgets. Finders and detail pages are PHP templates.
 
 ## 6. Open items (details in `docs/handover-status.md`, `docs/open-decisions.md`, `docs/deployment-checklist.md`)

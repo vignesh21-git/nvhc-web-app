@@ -14,6 +14,9 @@ const PAGES = [
 	'/locations/ronald-mcdonald-care-mobile/', '/services/', '/services/dental/',
 	'/request-an-appointment/', '/insurance-payment/', '/insurance-payment/sliding-fee-discount/',
 	'/about/', '/donate/', '/contact-us/', '/patient-portal/', '/careers/', '/accessibility-statement/', '/espanol/', '/?s=dentist', '/?s=qqqzzz', '/no-such-page/',
+	// Spanish mode last: ?lang=es sets a cookie that persists in the browser context.
+	'/?lang=es', '/providers/?lang=es', '/locations/elko-family-medical-dental-center/?lang=es', '/services/dental/?lang=es',
+	'/request-an-appointment/?lang=es', '/contact-us/?lang=es', '/espanol/?lang=es',
 ];
 const results = { axe: [], console: [], reflow: [], keyboard: [], nojs: [], links: [], focus: [], spanish: [], states: [], perf: [] };
 let failures = 0;

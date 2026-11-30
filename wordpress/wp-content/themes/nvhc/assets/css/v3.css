@@ -786,3 +786,8 @@ body .nvhc-prose .nvhc-form-confirm h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
 body .nvhc-prose .nvhc-contact-form .nvhc-help { margin-top: 0; margin-bottom: .4rem; font-size: .9375rem; }
 body .nvhc-prose .nvhc-contact-form .nvhc-check { font-weight: 400; font-size: 1rem; }
 .nvhc-option__links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+/* ---------- Spanish mode: disclosure strip above the header ---------- */
+.nvhc-translation-notice { background: var(--nvhc-gold-400); color: var(--nvhc-ink); font-size: .875rem; line-height: 1.45; }
+.nvhc-translation-notice p { margin: 0; padding: .55rem 0; }
+.nvhc-translation-notice a { color: var(--nvhc-ink); font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }

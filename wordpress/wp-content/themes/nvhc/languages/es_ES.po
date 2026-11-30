@@ -1,0 +1,674 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: NVHC (Astra child) — demo 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/nvhc\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Last-Translator: Fat Elephant (automated-quality demo translation)\n"
+"X-NVHC-Note: Automated-quality demo translation; needs human review before launch (RFP 16).\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T11:53:05+00:00\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nvhc\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "NVHC (Astra child) — demo"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Presentation layer for the Nevada Health Centers website demo. Provisional design system pending NVHC approval (docs/design-system.md). Content model lives in the nvhc-core plugin."
+msgstr ""
+
+#: 404.php:11
+msgid "We can’t find that page"
+msgstr "No encontramos esa página"
+
+#: 404.php:11
+msgid "The page may have moved. These links can help you get where you need to go."
+msgstr "Es posible que la página se haya movido. Estos enlaces pueden ayudarle a encontrar lo que busca."
+
+#: archive-nvhc_location.php:13
+#: inc/breadcrumbs.php:15
+#: search.php:45
+msgid "Find a Location"
+msgstr "Buscar una ubicación"
+
+#: archive-nvhc_location.php:13
+msgid "Health centers, mobile programs and WIC offices. Search by city or ZIP code."
+msgstr "Centros de salud, programas móviles y oficinas de WIC. Busque por ciudad o código postal."
+
+#: archive-nvhc_location.php:15
+#: archive-nvhc_provider.php:16
+msgid "Skip to results"
+msgstr "Ir a los resultados"
+
+#: archive-nvhc_location.php:18
+#: archive-nvhc_provider.php:19
+#, php-format
+msgid "Filters (%d applied)"
+msgstr "Filtros (aplicados: %d)"
+
+#: archive-nvhc_location.php:20
+msgid "City or ZIP code"
+msgstr "Ciudad o código postal"
+
+#: archive-nvhc_location.php:20
+msgid "For example: Elko or 89015"
+msgstr "Por ejemplo: Elko o 89015"
+
+#: archive-nvhc_location.php:21
+msgid "Location type"
+msgstr "Tipo de ubicación"
+
+#: archive-nvhc_location.php:24
+#: archive-nvhc_provider.php:22
+#: search.php:11
+msgid "Service"
+msgstr "Servicio"
+
+#: archive-nvhc_location.php:25
+#: archive-nvhc_provider.php:23
+msgid "Any service"
+msgstr "Cualquier servicio"
+
+#: archive-nvhc_location.php:27
+msgid "Open on"
+msgstr "Abierto el"
+
+#: archive-nvhc_location.php:28
+msgid "Any day"
+msgstr "Cualquier día"
+
+#: archive-nvhc_location.php:30
+msgid "Only locations with confirmed hours can match."
+msgstr "Solo aparecen las ubicaciones con horario confirmado."
+
+#: archive-nvhc_location.php:32
+#: archive-nvhc_provider.php:42
+msgid "Show results"
+msgstr "Mostrar resultados"
+
+#: archive-nvhc_location.php:33
+#: archive-nvhc_provider.php:43
+#: template-parts/finder/results.php:20
+msgid "Clear all filters"
+msgstr "Borrar todos los filtros"
+
+#: archive-nvhc_provider.php:14
+#: inc/breadcrumbs.php:14
+#: search.php:46
+msgid "Find a Provider"
+msgstr "Buscar un proveedor"
+
+#: archive-nvhc_provider.php:14
+msgid "Search our providers by name, service, location and language."
+msgstr "Busque a nuestros proveedores por nombre, servicio, ubicación e idioma."
+
+#: archive-nvhc_provider.php:21
+msgid "Provider name"
+msgstr "Nombre del proveedor"
+
+#: archive-nvhc_provider.php:25
+msgid "Specialty"
+msgstr "Especialidad"
+
+#: archive-nvhc_provider.php:26
+msgid "Any specialty"
+msgstr "Cualquier especialidad"
+
+#: archive-nvhc_provider.php:28
+#: search.php:11
+msgid "Location"
+msgstr "Ubicación"
+
+#: archive-nvhc_provider.php:29
+msgid "Any location"
+msgstr "Cualquier ubicación"
+
+#: archive-nvhc_provider.php:31
+msgid "Languages spoken"
+msgstr "Idiomas que habla"
+
+#: archive-nvhc_provider.php:34
+#: single-nvhc_provider.php:52
+msgid "Patients seen"
+msgstr "Pacientes que atiende"
+
+#: archive-nvhc_provider.php:35
+msgid "Any age group"
+msgstr "Cualquier edad"
+
+#: archive-nvhc_provider.php:37
+msgid "Availability"
+msgstr "Disponibilidad"
+
+#: archive-nvhc_provider.php:38
+#: single-nvhc_provider.php:53
+#: template-parts/cards/card-provider.php:30
+msgid "Accepting new patients"
+msgstr "Acepta pacientes nuevos"
+
+#: archive-nvhc_provider.php:39
+msgid "Offers telehealth"
+msgstr "Ofrece telesalud"
+
+#: archive-nvhc_service.php:11
+#: inc/breadcrumbs.php:16
+#: single-nvhc_provider.php:37
+msgid "Services"
+msgstr "Servicios"
+
+#: archive-nvhc_service.php:11
+msgid "Care for the whole family at Nevada Health Centers."
+msgstr "Atención para toda la familia en Nevada Health Centers."
+
+#: archive-nvhc_service.php:18
+#, php-format
+msgid "Find locations offering %s"
+msgstr "Buscar ubicaciones que ofrecen %s"
+
+#: inc/alert-banner.php:21
+msgid "Notice:"
+msgstr "Aviso:"
+
+#: inc/alert-banner.php:22
+msgid "Important:"
+msgstr "Importante:"
+
+#: inc/alert-banner.php:23
+msgid "Alert:"
+msgstr "Alerta:"
+
+#: inc/alert-banner.php:27
+msgid "Site alert"
+msgstr "Alerta del sitio"
+
+#: inc/alert-banner.php:30
+#: template-parts/cards/card-location.php:44
+msgid "Details"
+msgstr "Detalles"
+
+#: inc/alert-banner.php:32
+msgid "Dismiss alert"
+msgstr "Cerrar alerta"
+
+#: inc/breadcrumbs.php:12
+msgid "Home"
+msgstr "Inicio"
+
+#: inc/breadcrumbs.php:30
+#: search.php:15
+msgid "Search results"
+msgstr "Resultados de búsqueda"
+
+#: inc/breadcrumbs.php:32
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+#: inc/breadcrumbs.php:45
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+#: inc/enqueue.php:38
+#: inc/header.php:95
+msgid "Menu"
+msgstr "Menú"
+
+#: inc/enqueue.php:39
+msgid "Close"
+msgstr "Cerrar"
+
+#: inc/footer.php:18
+msgid "Support care for every Nevadan"
+msgstr "Apoye la atención para todos los habitantes de Nevada"
+
+#: inc/footer.php:19
+msgid "Nevada Health Centers is a nonprofit community health center."
+msgstr "Nevada Health Centers es un centro de salud comunitario sin fines de lucro."
+
+#: inc/footer.php:21
+#: inc/header.php:89
+#: inc/header.php:106
+msgid "Donate"
+msgstr "Donar"
+
+#: inc/footer.php:30
+msgid "Nonprofit Federally Qualified Health Center serving Nevada since 1977."
+msgstr "Centro de Salud Calificado Federalmente, sin fines de lucro, al servicio de Nevada desde 1977."
+
+#: inc/footer.php:34
+#: inc/header.php:62
+msgid "Appointments:"
+msgstr "Citas:"
+
+#: inc/footer.php:40
+msgid "Find Care"
+msgstr "Buscar atención"
+
+#: inc/footer.php:41
+msgid "Patients"
+msgstr "Pacientes"
+
+#: inc/footer.php:42
+#: single-nvhc_provider.php:32
+msgid "About"
+msgstr "Acerca de"
+
+#: inc/footer.php:43
+msgid "Get Involved"
+msgstr "Participe"
+
+#: inc/footer.php:56
+msgid "Legal"
+msgstr "Legal"
+
+#: inc/footer.php:58
+msgid "Nevada Health Centers. Demonstration site — provisional design pending NVHC approval."
+msgstr "Nevada Health Centers. Sitio de demostración — diseño provisional pendiente de aprobación de NVHC."
+
+#: inc/header.php:16
+msgid "Nevada Health Centers — home"
+msgstr "Nevada Health Centers — inicio"
+
+#: inc/header.php:17
+msgid "Nevada Health Centers"
+msgstr ""
+
+#: inc/header.php:18
+msgid "Community health · since 1977"
+msgstr "Salud comunitaria · desde 1977"
+
+#: inc/header.php:26
+msgid "Search this site"
+msgstr "Buscar en este sitio"
+
+#: inc/header.php:27
+#: inc/header.php:28
+#: inc/header.php:85
+msgid "Search"
+msgstr "Buscar"
+
+#: inc/header.php:48
+msgid "Patient Portal"
+msgstr "Portal del paciente"
+
+#: inc/header.php:48
+msgid "(MyChart, opens in a new window)"
+msgstr "(MyChart, se abre en una ventana nueva)"
+
+#: inc/header.php:54
+#: single-nvhc_location.php:35
+msgid "Pharmacy"
+msgstr "Farmacia"
+
+#: inc/header.php:56
+msgid "Careers"
+msgstr "Empleos"
+
+#: inc/header.php:56
+#: inc/navigation.php:48
+#: inc/template-tags.php:34
+#: single-nvhc_location.php:66
+msgid "(opens in a new window)"
+msgstr "(se abre en una ventana nueva)"
+
+#: inc/header.php:76
+msgid "Utility"
+msgstr "Enlaces útiles"
+
+#: inc/header.php:92
+#: inc/header.php:99
+#: single-nvhc_location.php:68
+#: single-nvhc_provider.php:56
+msgid "Request an Appointment"
+msgstr "Pedir una cita"
+
+#: inc/header.php:102
+msgid "Main"
+msgstr "Principal"
+
+#: inc/header.php:104
+msgid "Close menu"
+msgstr "Cerrar menú"
+
+#: inc/language-switcher.php:30
+msgid "Language"
+msgstr "Idioma"
+
+#: inc/setup.php:18
+msgid "Primary navigation"
+msgstr ""
+
+#: inc/setup.php:19
+msgid "Footer: Find Care"
+msgstr ""
+
+#: inc/setup.php:20
+msgid "Footer: Patients"
+msgstr ""
+
+#: inc/setup.php:21
+msgid "Footer: About"
+msgstr ""
+
+#: inc/setup.php:22
+msgid "Footer: Get Involved"
+msgstr ""
+
+#: inc/setup.php:23
+msgid "Footer: Legal"
+msgstr ""
+
+#: inc/template-tags.php:52
+msgid "Sample"
+msgstr "Ejemplo"
+
+#: inc/template-tags.php:52
+msgid "— fictional provider, demonstration data"
+msgstr "— proveedor ficticio, datos de demostración"
+
+#: inc/template-tags.php:54
+msgid "Demonstration data — fictional provider"
+msgstr "Datos de demostración — proveedor ficticio"
+
+#: search.php:11
+#: template-parts/finder/results.php:49
+msgid "Page"
+msgstr "Página"
+
+#: search.php:11
+msgid "News"
+msgstr "Noticias"
+
+#: search.php:11
+msgid "Provider"
+msgstr "Proveedor"
+
+#: search.php:18
+#, php-format
+msgid "%1$d result for “%2$s”"
+msgid_plural "%1$d results for “%2$s”"
+msgstr[0] "%1$d resultado para «%2$s»"
+msgstr[1] "%1$d resultados para «%2$s»"
+
+#: search.php:21
+msgid "Top tasks"
+msgstr "Tareas principales"
+
+#: search.php:23
+#, php-format
+msgid "Find a location offering %s"
+msgstr "Buscar una ubicación que ofrece %s"
+
+#: search.php:39
+msgid "No pages matched those exact words, but the top tasks above match your search."
+msgstr "Ninguna página coincide con esas palabras exactas, pero las tareas principales de arriba coinciden con su búsqueda."
+
+#: search.php:42
+msgid "We could not find anything for that search."
+msgstr "No encontramos resultados para esa búsqueda."
+
+#: search.php:44
+msgid "Check the spelling or try a simpler word, such as “dental” or “pharmacy”."
+msgstr "Revise la ortografía o pruebe una palabra más sencilla, como «dental» o «farmacia»."
+
+#: search.php:47
+msgid "Call us:"
+msgstr "Llámenos:"
+
+#: single-nvhc_location.php:26
+msgid "Closure notice"
+msgstr "Aviso de cierre"
+
+#: single-nvhc_location.php:26
+msgid "Temporarily closed:"
+msgstr "Cerrado temporalmente:"
+
+#: single-nvhc_location.php:31
+msgid "Services at this location"
+msgstr "Servicios en esta ubicación"
+
+#: single-nvhc_location.php:35
+msgid "Appointments"
+msgstr "Citas"
+
+#: single-nvhc_location.php:35
+msgid "Accessibility and transportation"
+msgstr "Accesibilidad y transporte"
+
+#: single-nvhc_location.php:40
+msgid "Providers at this location"
+msgstr "Proveedores en esta ubicación"
+
+#: single-nvhc_location.php:41
+#: single-nvhc_service.php:34
+msgid "Demonstration data: providers shown are fictional."
+msgstr "Datos de demostración: los proveedores que se muestran son ficticios."
+
+#: single-nvhc_location.php:48
+#, php-format
+msgid "Details from %1$s, checked %2$s. Information not yet verified is left blank."
+msgstr "Datos de %1$s, revisados el %2$s. La información aún no verificada se deja en blanco."
+
+#: single-nvhc_location.php:48
+msgid "NVHC public website"
+msgstr "el sitio web público de NVHC"
+
+#: single-nvhc_location.php:53
+msgid "Visit and contact"
+msgstr "Visita y contacto"
+
+#: single-nvhc_location.php:54
+msgid "Address"
+msgstr "Dirección"
+
+#: single-nvhc_location.php:55
+#: template-parts/cards/card-location.php:31
+msgid "Mobile program — call for the current schedule."
+msgstr "Programa móvil — llame para conocer el horario actual."
+
+#: single-nvhc_location.php:56
+msgid "Phone"
+msgstr "Teléfono"
+
+#: single-nvhc_location.php:56
+#: template-parts/finder/results.php:63
+msgid "Call our main line:"
+msgstr "Llame a nuestra línea principal:"
+
+#: single-nvhc_location.php:57
+msgid "Hours"
+msgstr "Horario"
+
+#: single-nvhc_location.php:59
+msgid "Opening hours"
+msgstr "Horario de atención"
+
+#: single-nvhc_location.php:60
+#: template-parts/cards/card-location.php:37
+msgid "Call for hours"
+msgstr "Llame para conocer el horario"
+
+#: single-nvhc_location.php:63
+msgid "Call for hours."
+msgstr "Llame para conocer el horario."
+
+#: single-nvhc_location.php:66
+#: template-parts/cards/card-location.php:42
+msgid "Get directions"
+msgstr "Cómo llegar"
+
+#: single-nvhc_provider.php:43
+msgid "Where to see this provider"
+msgstr "Dónde consultar a este proveedor"
+
+#: single-nvhc_provider.php:49
+msgid "At a glance"
+msgstr "En resumen"
+
+#: single-nvhc_provider.php:51
+msgid "Languages"
+msgstr "Idiomas"
+
+#: single-nvhc_provider.php:53
+msgid "New patients"
+msgstr "Pacientes nuevos"
+
+#: single-nvhc_provider.php:53
+#: template-parts/cards/card-provider.php:31
+msgid "Not accepting new patients"
+msgstr "No acepta pacientes nuevos"
+
+#: single-nvhc_provider.php:53
+#: template-parts/cards/card-provider.php:32
+msgid "Call to confirm availability"
+msgstr "Llame para confirmar disponibilidad"
+
+#: single-nvhc_provider.php:54
+msgid "Telehealth"
+msgstr "Telesalud"
+
+#: single-nvhc_provider.php:54
+msgid "Available"
+msgstr "Disponible"
+
+#: single-nvhc_provider.php:54
+msgid "Ask when you call"
+msgstr "Pregunte cuando llame"
+
+#: single-nvhc_service.php:19
+msgid "Who it is for"
+msgstr "Para quién es"
+
+#: single-nvhc_service.php:19
+msgid "What to expect"
+msgstr "Qué esperar"
+
+#: single-nvhc_service.php:23
+#, php-format
+msgid "Where to get %s"
+msgstr "Dónde recibir %s"
+
+#: single-nvhc_service.php:26
+msgid "Filter locations by this service"
+msgstr "Filtrar ubicaciones por este servicio"
+
+#: single-nvhc_service.php:28
+msgid "Call our main line to find where this service is offered:"
+msgstr "Llame a nuestra línea principal para saber dónde se ofrece este servicio:"
+
+#: single-nvhc_service.php:33
+msgid "Providers offering this service"
+msgstr "Proveedores que ofrecen este servicio"
+
+#: template-parts/cards/card-location.php:25
+msgid "Temporarily closed"
+msgstr "Cerrado temporalmente"
+
+#: template-parts/cards/card-location.php:34
+msgid "Phone:"
+msgstr "Teléfono:"
+
+#: template-parts/cards/card-location.php:35
+msgid "Call our main line"
+msgstr "Llame a nuestra línea principal"
+
+#: template-parts/cards/card-location.php:36
+msgid "Today:"
+msgstr "Hoy:"
+
+#: template-parts/cards/card-location.php:38
+msgid "Services:"
+msgstr "Servicios:"
+
+#: template-parts/cards/card-location.php:42
+#, php-format
+msgid "to %s (opens in a new window)"
+msgstr "a %s (se abre en una ventana nueva)"
+
+#: template-parts/cards/card-provider.php:26
+msgid "Languages:"
+msgstr "Idiomas:"
+
+#: template-parts/cards/card-provider.php:27
+msgid "Locations:"
+msgstr "Ubicaciones:"
+
+#: template-parts/cards/card-provider.php:33
+msgid "Telehealth available"
+msgstr "Telesalud disponible"
+
+#: template-parts/cards/card-provider.php:37
+msgid "View profile"
+msgstr "Ver perfil"
+
+#: template-parts/finder/results.php:11
+msgid "provider"
+msgid_plural "providers"
+msgstr[0] "proveedor"
+msgstr[1] "proveedores"
+
+#: template-parts/finder/results.php:11
+msgid "location"
+msgid_plural "locations"
+msgstr[0] "ubicación"
+msgstr[1] "ubicaciones"
+
+#: template-parts/finder/results.php:16
+msgid "We couldn't use one of your filters, so it was ignored."
+msgstr "No pudimos usar uno de sus filtros, así que no se aplicó."
+
+#: template-parts/finder/results.php:19
+#, php-format
+msgid "page %1$d of %2$d"
+msgstr "página %1$d de %2$d"
+
+#: template-parts/finder/results.php:23
+msgid "Active filters"
+msgstr "Filtros activos"
+
+#: template-parts/finder/results.php:25
+#, php-format
+msgid "Remove filter: %s"
+msgstr "Quitar filtro: %s"
+
+#: template-parts/finder/results.php:30
+msgid "Demonstration data: every provider listed here is fictional and does not represent real NVHC staff."
+msgstr "Datos de demostración: todos los proveedores de esta lista son ficticios y no representan al personal real de NVHC."
+
+#: template-parts/finder/results.php:40
+msgid "Results pages"
+msgstr "Páginas de resultados"
+
+#: template-parts/finder/results.php:56
+msgid "No providers match all your filters."
+msgstr "Ningún proveedor coincide con todos sus filtros."
+
+#: template-parts/finder/results.php:56
+msgid "No locations match all your filters."
+msgstr "Ninguna ubicación coincide con todos sus filtros."
+
+#: template-parts/finder/results.php:57
+msgid "Try one of these:"
+msgstr "Pruebe una de estas opciones:"
+
+#: template-parts/finder/results.php:60
+#, php-format
+msgid "Remove “%s”"
+msgstr "Quitar «%s»"
+
+#: template-parts/finder/results.php:62
+msgid "See all providers"
+msgstr "Ver todos los proveedores"
+
+#: template-parts/finder/results.php:62
+msgid "See all locations"
+msgstr "Ver todas las ubicaciones"

@@ -35,7 +35,7 @@ while ( have_posts() ) :
 				<?php if ( $services ) : ?>
 					<div class="nvhc-block">
 					<h2><?php esc_html_e( 'Services', 'nvhc' ); ?></h2>
-					<ul class="nvhc-linklist"><?php foreach ( $services as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( $s->post_title ) . '</a></li>'; } ?></ul>
+					<ul class="nvhc-linklist"><?php foreach ( $services as $s ) { echo '<li><a href="' . esc_url( get_permalink( $s ) ) . '">' . esc_html( get_the_title( $s ) ) . '</a></li>'; } ?></ul>
 					</div>
 				<?php endif; ?>
 				<?php if ( $locations ) : ?>

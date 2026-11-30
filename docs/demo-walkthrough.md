@@ -46,7 +46,7 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | 10a | **Contact Us** → submit the form empty, then type "refill my prescription, DOB 04/12/1980" | Error summary with links to each field, focus moves to it; health and identity details are **blocked before anything is sent**; fix and resend to see the confirmation. In the demo nothing is sent or stored (said on screen) | Forms and privacy controls [R 15, 21]; accessible forms [R 17] |
 | 11 | **Insurance & Payment** → Sliding-Fee | Plain language; facts only from the RFP; notes where NVHC-approved policy text is needed | Health communication |
 | 12 | Resize to phone width (or use DevTools) | Español and Request an Appointment stay visible; Menu opens with Donate first; Escape closes | Mobile [R 7.3, 20] |
-| 13 | Click **Español** | Honest entry page: the translation approach is still being decided; nothing is presented as translated | Language access [R 16] |
+| 13 | On **Find a Provider**, click **Español**, then tick **Español** + **Acepta pacientes nuevos**; open **Servicios → Dental**; search `dentista`; click **English** | The page switches in place and stays in Spanish on every page: menus, finders, filters, cards, forms, service text and the home layout. A banner discloses automated translation and what stays in English (centre, programme and provider names, addresses). Spanish health searches work (`dentista`, `médico`, `receta`). English switches back on the same page | Language access [R 16] |
 | 14 | (Optional) Show `/wp-admin` → Providers → edit one | Native fields, relationship checkboxes, "Demo data" column; editors can manage this without a developer; CSV import/export exists | CMS ease of use [R 8, 11] |
 
 ## Evidence to quote (25 Nov 2026)
@@ -76,7 +76,7 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | "Phone numbers and hours?" | Left blank until verified. The main appointments line is from your public website. |
 | "Can patients book online?" | Not in the demo. Phone and MyChart only, pending NVHC's privacy review of any form (D-N2). The contact form is for general questions only and screens out health details. |
 | "Where do form messages go?" | Nowhere yet: the demo validates but doesn't send or store. Delivery (email or CRM), retention and spam protection are agreed with NVHC before launch. |
-| "Spanish?" | The tool choice is open (D-T2). The site is translation-ready (273 strings prepared), and anything untranslatable will be disclosed [R 16]. |
+| "Spanish?" | Shown working: every interface string (about 250) and the key pages are in Spanish, with the untranslated parts disclosed on screen [R 16]. Staff edit Spanish text in an "Español" box on each page, service, provider and location. It is an automated-quality translation for the demo; high-value content gets human review before launch. The production tool (for example a translation plugin or service) is still open (D-T2). |
 | "Maps / near me?" | List-first by design. A maps or geolocation service is an optional, separately costed item (D-T3). |
 | "Hosting?" | Built portable. It runs on standard MySQL/MariaDB hosting; InMotion suitability is still to be confirmed (D-T10). |
 

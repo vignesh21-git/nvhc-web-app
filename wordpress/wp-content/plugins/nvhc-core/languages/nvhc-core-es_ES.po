@@ -1,0 +1,734 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: NVHC Core (demo) 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nvhc-core\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Last-Translator: Fat Elephant (automated-quality demo translation)\n"
+"X-NVHC-Note: Automated-quality demo translation; needs human review before launch (RFP 16).\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T11:53:05+00:00\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nvhc-core\n"
+
+#. Plugin Name of the plugin
+#: nvhc-core.php
+msgid "NVHC Core (demo)"
+msgstr ""
+
+#. Description of the plugin
+#: nvhc-core.php
+msgid "Content model (Providers, Locations, Services, Site alerts), relationships, finders, settings and data tools for the Nevada Health Centers website demo."
+msgstr ""
+
+#: includes/admin/columns.php:14
+msgid "Demo data"
+msgstr ""
+
+#: includes/admin/columns.php:16
+msgid "Verified on"
+msgstr ""
+
+#: includes/admin/columns.php:25
+#: includes/admin/meta-boxes.php:65
+msgid "Yes"
+msgstr "Sí"
+
+#: includes/admin/meta-boxes.php:14
+msgid "Credentials (e.g. MD, DDS)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:15
+#: includes/finder.php:209
+msgid "Accepting new patients"
+msgstr "Acepta pacientes nuevos"
+
+#: includes/admin/meta-boxes.php:16
+msgid "Telehealth available"
+msgstr "Telesalud disponible"
+
+#: includes/admin/meta-boxes.php:17
+msgid "Scheduling link (future; leave empty)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:18
+msgid "Street address"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:19
+msgid "City"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:20
+msgid "State (2 letters)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:21
+msgid "ZIP code"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:22
+msgid "Phone"
+msgstr "Teléfono"
+
+#: includes/admin/meta-boxes.php:23
+msgid "Hours (JSON, e.g. {\"mon\":[[\"08:00\",\"17:00\"]]}; leave empty if unverified)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:24
+msgid "Hours note"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:25
+msgid "Appointment information"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:26
+msgid "Pharmacy information"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:27
+msgid "Accessibility and transportation"
+msgstr "Accesibilidad y transporte"
+
+#: includes/admin/meta-boxes.php:28
+msgid "Temporary closure notice"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:29
+msgid "Closure start (YYYY-MM-DD)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:30
+msgid "Closure end (YYYY-MM-DD)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:31
+msgid "Public source URL (required for real location data)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:32
+msgid "Verified on (YYYY-MM-DD)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:33
+msgid "Who it is for"
+msgstr "Para quién es"
+
+#: includes/admin/meta-boxes.php:34
+msgid "What to expect"
+msgstr "Qué esperar"
+
+#: includes/admin/meta-boxes.php:35
+msgid "Search synonyms (comma separated)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:36
+msgid "Severity"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:37
+msgid "Show from (YYYY-MM-DD, optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:38
+msgid "Show until (YYYY-MM-DD, optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:39
+msgid "Details link (optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:47
+msgid "Details"
+msgstr "Detalles"
+
+#: includes/admin/meta-boxes.php:49
+msgid "Locations and services"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:50
+msgid "Services offered here"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:51
+msgid "Providers at this location (edit on the provider)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: includes/admin/meta-boxes.php:65
+msgid "No"
+msgstr "No"
+
+#: includes/admin/meta-boxes.php:65
+msgid "Info"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Warning"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:65
+msgid "Critical"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:79
+msgid "Demonstration data"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:79
+msgid "This record is demonstration data (fictional providers must be flagged)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:102
+msgid "None yet."
+msgstr ""
+
+#: includes/contact-form.php:22
+msgid "General question"
+msgstr "Pregunta general"
+
+#: includes/contact-form.php:23
+msgid "Website feedback"
+msgstr "Comentarios sobre el sitio web"
+
+#: includes/contact-form.php:24
+msgid "Donations and giving"
+msgstr "Donaciones"
+
+#: includes/contact-form.php:25
+msgid "Media or partnership enquiry"
+msgstr "Prensa o alianzas"
+
+#: includes/contact-form.php:26
+msgid "Careers"
+msgstr "Empleos"
+
+#: includes/contact-form.php:36
+msgid "a Social Security number"
+msgstr "un número de Seguro Social"
+
+#: includes/contact-form.php:37
+msgid "a date (such as a date of birth)"
+msgstr "una fecha (como una fecha de nacimiento)"
+
+#: includes/contact-form.php:38
+msgid "identity or record details"
+msgstr "datos de identidad o de expediente"
+
+#: includes/contact-form.php:39
+msgid "health information"
+msgstr "información de salud"
+
+#: includes/contact-form.php:64
+msgid "Enter your name."
+msgstr "Escriba su nombre."
+
+#: includes/contact-form.php:66
+msgid "Name must be 80 characters or fewer."
+msgstr "El nombre debe tener 80 caracteres o menos."
+
+#: includes/contact-form.php:69
+msgid "Enter your email address."
+msgstr "Escriba su correo electrónico."
+
+#: includes/contact-form.php:71
+msgid "Enter an email address in the format name@example.com."
+msgstr "Escriba un correo electrónico con el formato nombre@ejemplo.com."
+
+#: includes/contact-form.php:74
+msgid "Choose a topic."
+msgstr "Elija un tema."
+
+#: includes/contact-form.php:77
+msgid "Enter your message."
+msgstr "Escriba su mensaje."
+
+#. translators: %d maximum characters
+#: includes/contact-form.php:80
+#, php-format
+msgid "Message must be %d characters or fewer."
+msgstr "El mensaje debe tener %d caracteres o menos."
+
+#. translators: %s kind of detail found, e.g. "health information"
+#: includes/contact-form.php:85
+#, php-format
+msgid "Your message seems to include %s. For your privacy, please remove it. For medical questions, call your health center."
+msgstr "Parece que su mensaje incluye %s. Por su privacidad, quítelo. Para preguntas médicas, llame a su centro de salud."
+
+#: includes/contact-form.php:89
+msgid "Confirm that your message does not include medical information."
+msgstr "Confirme que su mensaje no incluye información médica."
+
+#: includes/contact-form.php:108
+msgid "Error:"
+msgstr "Error:"
+
+#: includes/contact-form.php:119
+msgid "Your session expired. Please submit the form again."
+msgstr "Su sesión expiró. Envíe el formulario de nuevo."
+
+#: includes/contact-form.php:133
+msgid "Thank you for contacting us"
+msgstr "Gracias por comunicarse con nosotros"
+
+#: includes/contact-form.php:134
+msgid "On the live site, the NVHC team would receive your message and reply by email."
+msgstr "En el sitio real, el equipo de NVHC recibiría su mensaje y le respondería por correo electrónico."
+
+#: includes/contact-form.php:135
+msgid "Demonstration: this message was not sent, stored or logged."
+msgstr "Demostración: este mensaje no se envió, no se guardó ni se registró."
+
+#: includes/contact-form.php:136
+msgid "Send another message"
+msgstr "Enviar otro mensaje"
+
+#: includes/contact-form.php:145
+msgid "Please fix the following"
+msgstr "Corrija lo siguiente"
+
+#: includes/contact-form.php:156
+msgid "All fields are required."
+msgstr "Todos los campos son obligatorios."
+
+#: includes/contact-form.php:158
+msgid "Your name"
+msgstr "Su nombre"
+
+#: includes/contact-form.php:163
+msgid "Email address"
+msgstr "Correo electrónico"
+
+#: includes/contact-form.php:164
+msgid "We will only use this to reply to you."
+msgstr "Solo lo usaremos para responderle."
+
+#: includes/contact-form.php:169
+msgid "Topic"
+msgstr "Tema"
+
+#: includes/contact-form.php:172
+msgid "Choose a topic"
+msgstr "Elija un tema"
+
+#: includes/contact-form.php:179
+msgid "Message"
+msgstr "Mensaje"
+
+#. translators: %d max characters
+#: includes/contact-form.php:180
+#, php-format
+msgid "Do not include medical details, dates of birth or ID numbers. Up to %d characters."
+msgstr "No incluya datos médicos, fechas de nacimiento ni números de identificación. Hasta %d caracteres."
+
+#: includes/contact-form.php:185
+msgid "Leave this field empty"
+msgstr "Deje este campo vacío"
+
+#: includes/contact-form.php:190
+msgid "My message does not include medical information. I understand this form is not for medical questions or emergencies."
+msgstr "Mi mensaje no incluye información médica. Entiendo que este formulario no es para preguntas médicas ni emergencias."
+
+#: includes/contact-form.php:192
+msgid "Send message"
+msgstr "Enviar mensaje"
+
+#: includes/finder.php:210
+msgid "Telehealth"
+msgstr "Telesalud"
+
+#: includes/finder.php:213
+#, php-format
+msgid "Open on %s"
+msgstr "Abierto el %s"
+
+#: includes/hours.php:14
+msgid "Monday"
+msgstr "lunes"
+
+#: includes/hours.php:15
+msgid "Tuesday"
+msgstr "martes"
+
+#: includes/hours.php:16
+msgid "Wednesday"
+msgstr "miércoles"
+
+#: includes/hours.php:17
+msgid "Thursday"
+msgstr "jueves"
+
+#: includes/hours.php:18
+msgid "Friday"
+msgstr "viernes"
+
+#: includes/hours.php:19
+msgid "Saturday"
+msgstr "sábado"
+
+#: includes/hours.php:20
+msgid "Sunday"
+msgstr "domingo"
+
+#: includes/hours.php:83
+msgid "Closed"
+msgstr "Cerrado"
+
+#: includes/i18n.php:187
+msgid "Español (Spanish version)"
+msgstr ""
+
+#: includes/i18n.php:193
+msgid "Shown when visitors choose Español. Leave a field empty to show the English version. Automated translations should be reviewed by a Spanish speaker before launch."
+msgstr ""
+
+#: includes/i18n.php:195
+msgid "Title (Spanish)"
+msgstr ""
+
+#: includes/i18n.php:196
+msgid "Summary (Spanish)"
+msgstr ""
+
+#: includes/i18n.php:197
+msgid "Content (Spanish, HTML allowed)"
+msgstr ""
+
+#: includes/i18n.php:209
+msgid "This page is built with Elementor: its Spanish layout text is stored separately and was created by the demo seed script."
+msgstr ""
+
+#: includes/post-types.php:34
+msgid "Providers"
+msgstr "Proveedores"
+
+#: includes/post-types.php:34
+msgid "Provider"
+msgstr "Proveedor"
+
+#: includes/post-types.php:34
+msgid "Add provider"
+msgstr ""
+
+#: includes/post-types.php:34
+msgid "Edit provider"
+msgstr ""
+
+#: includes/post-types.php:43
+msgid "Locations"
+msgstr "Ubicaciones"
+
+#: includes/post-types.php:43
+msgid "Location"
+msgstr "Ubicación"
+
+#: includes/post-types.php:43
+msgid "Add location"
+msgstr ""
+
+#: includes/post-types.php:43
+msgid "Edit location"
+msgstr ""
+
+#: includes/post-types.php:52
+msgid "Services"
+msgstr "Servicios"
+
+#: includes/post-types.php:52
+#: includes/shortcodes.php:83
+msgid "Service"
+msgstr "Servicio"
+
+#: includes/post-types.php:52
+msgid "Add service"
+msgstr ""
+
+#: includes/post-types.php:52
+msgid "Edit service"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Site alerts"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Site alert"
+msgstr "Alerta del sitio"
+
+#: includes/post-types.php:61
+msgid "Add site alert"
+msgstr ""
+
+#: includes/post-types.php:87
+msgid "Location types"
+msgstr "Tipos de ubicación"
+
+#: includes/post-types.php:87
+#: includes/shortcodes.php:74
+msgid "Location type"
+msgstr "Tipo de ubicación"
+
+#: includes/post-types.php:88
+msgid "Languages"
+msgstr "Idiomas"
+
+#: includes/post-types.php:88
+msgid "Language"
+msgstr "Idioma"
+
+#: includes/post-types.php:89
+msgid "Patient populations"
+msgstr "Grupos de pacientes"
+
+#: includes/post-types.php:89
+msgid "Patient population"
+msgstr "Grupo de pacientes"
+
+#: includes/post-types.php:90
+msgid "Specialties"
+msgstr "Especialidades"
+
+#: includes/post-types.php:90
+msgid "Specialty"
+msgstr "Especialidad"
+
+#: includes/settings.php:14
+msgid "Main appointments phone"
+msgstr ""
+
+#: includes/settings.php:14
+msgid "Shown in the header, footer and appointment page. Use a verified public number."
+msgstr ""
+
+#: includes/settings.php:15
+msgid "Patient Portal (MyChart) URL"
+msgstr ""
+
+#: includes/settings.php:15
+msgid "HTTPS only. While empty, Patient Portal links go to the demo placeholder page /patient-portal/ (D-N8)."
+msgstr ""
+
+#: includes/settings.php:16
+msgid "Careers URL"
+msgstr ""
+
+#: includes/settings.php:16
+msgid "HTTPS only. While empty, the Careers link goes to the demo placeholder page /careers/ (D-N16)."
+msgstr ""
+
+#: includes/settings.php:17
+msgid "Online donation URL (Raiser's Edge)"
+msgstr ""
+
+#: includes/settings.php:17
+msgid "HTTPS only. Donate buttons always go to the internal Donate page; this link is shown there when set (D-N14)."
+msgstr ""
+
+#. translators: %s field label
+#: includes/settings.php:80
+#, php-format
+msgid "%s must be a valid https:// address. The previous value was kept."
+msgstr ""
+
+#: includes/settings.php:88
+#, php-format
+msgid "%s may only contain digits, spaces and . ( ) + -"
+msgstr ""
+
+#: includes/settings.php:102
+msgid "Contact and external links"
+msgstr ""
+
+#: includes/settings.php:128
+#: includes/settings.php:129
+#: includes/settings.php:136
+msgid "NVHC settings"
+msgstr ""
+
+#: includes/shortcodes.php:22
+msgid "Find a Location"
+msgstr "Buscar una ubicación"
+
+#: includes/shortcodes.php:22
+msgid "Search by city or ZIP code"
+msgstr "Busque por ciudad o código postal"
+
+#: includes/shortcodes.php:23
+msgid "Find a Provider"
+msgstr "Buscar un proveedor"
+
+#: includes/shortcodes.php:23
+msgid "Filter by specialty and language"
+msgstr "Filtre por especialidad e idioma"
+
+#: includes/shortcodes.php:24
+msgid "Request an Appointment"
+msgstr "Pedir una cita"
+
+#: includes/shortcodes.php:24
+msgid "Call your health center"
+msgstr "Llame a su centro de salud"
+
+#: includes/shortcodes.php:28
+msgid "Patient Portal"
+msgstr "Portal del paciente"
+
+#: includes/shortcodes.php:28
+msgid "MyChart for existing patients"
+msgstr "MyChart para pacientes actuales"
+
+#: includes/shortcodes.php:30
+#: includes/shortcodes.php:47
+msgid "Our Services"
+msgstr "Nuestros servicios"
+
+#: includes/shortcodes.php:30
+msgid "Family medicine, dental, behavioral health, pharmacy"
+msgstr "Medicina familiar, dental, salud mental y farmacia"
+
+#: includes/shortcodes.php:43
+#: includes/shortcodes.php:190
+msgid "(opens in a new window)"
+msgstr "(se abre en una ventana nueva)"
+
+#: includes/shortcodes.php:48
+msgid "Insurance & Payment"
+msgstr "Seguro y pagos"
+
+#: includes/shortcodes.php:49
+msgid "Sliding-Fee Discount"
+msgstr "Descuento según ingresos"
+
+#: includes/shortcodes.php:50
+msgid "Pharmacy"
+msgstr "Farmacia"
+
+#: includes/shortcodes.php:71
+#: includes/shortcodes.php:151
+msgid "Find a location"
+msgstr "Buscar una ubicación"
+
+#: includes/shortcodes.php:73
+msgid "City or ZIP code"
+msgstr "Ciudad o código postal"
+
+#: includes/shortcodes.php:74
+msgid "All types"
+msgstr "Todos los tipos"
+
+#: includes/shortcodes.php:76
+msgid "Find locations"
+msgstr "Buscar ubicaciones"
+
+#: includes/shortcodes.php:78
+msgid "See all locations"
+msgstr "Ver todas las ubicaciones"
+
+#: includes/shortcodes.php:81
+msgid "Find a provider"
+msgstr "Buscar un proveedor"
+
+#: includes/shortcodes.php:83
+msgid "Any service"
+msgstr "Cualquier servicio"
+
+#: includes/shortcodes.php:85
+msgid "Language spoken"
+msgstr "Idioma que habla"
+
+#: includes/shortcodes.php:85
+msgid "Any language"
+msgstr "Cualquier idioma"
+
+#: includes/shortcodes.php:87
+msgid "Find providers"
+msgstr "Buscar proveedores"
+
+#: includes/shortcodes.php:89
+msgid "See all providers"
+msgstr "Ver todos los proveedores"
+
+#: includes/shortcodes.php:105
+#, php-format
+msgid "Find locations offering %s"
+msgstr "Buscar ubicaciones que ofrecen %s"
+
+#: includes/shortcodes.php:107
+msgid "All services"
+msgstr "Todos los servicios"
+
+#: includes/shortcodes.php:123
+msgid "Call to make an appointment"
+msgstr "Llame para hacer una cita"
+
+#: includes/shortcodes.php:127
+#: includes/shortcodes.php:149
+msgid "Find your health center"
+msgstr "Encuentre su centro de salud"
+
+#: includes/shortcodes.php:129
+msgid "Existing patients: Patient Portal"
+msgstr "Pacientes actuales: Portal del paciente"
+
+#: includes/shortcodes.php:129
+#: includes/shortcodes.php:146
+msgid "(MyChart, opens in a new window)"
+msgstr "(MyChart, se abre en una ventana nueva)"
+
+#: includes/shortcodes.php:131
+msgid "Please do not send medical information through this website."
+msgstr "No envíe información médica a través de este sitio web."
+
+#: includes/shortcodes.php:136
+msgid "Call us"
+msgstr "Llámenos"
+
+#: includes/shortcodes.php:137
+msgid "Call our appointments line to make an appointment."
+msgstr "Llame a nuestra línea de citas para hacer una cita."
+
+#: includes/shortcodes.php:144
+msgid "Use the Patient Portal"
+msgstr "Use el Portal del paciente"
+
+#: includes/shortcodes.php:145
+msgid "Existing patients can sign in to MyChart."
+msgstr "Los pacientes actuales pueden iniciar sesión en MyChart."
+
+#: includes/shortcodes.php:146
+msgid "Open the Patient Portal"
+msgstr "Abrir el Portal del paciente"
+
+#: includes/shortcodes.php:150
+msgid "Search by city or ZIP code for addresses, services and directions."
+msgstr "Busque por ciudad o código postal para ver direcciones, servicios e indicaciones."
+
+#: includes/shortcodes.php:153
+msgid "Please do not send medical information through this website. In an emergency, call 911."
+msgstr "No envíe información médica a través de este sitio web. En caso de emergencia, llame al 911."
+
+#: includes/shortcodes.php:176
+msgid "News"
+msgstr "Noticias"
+
+#: includes/shortcodes.php:190
+msgid "Give online"
+msgstr "Donar en línea"
+
+#: includes/shortcodes.php:192
+msgid "Demonstration note:"
+msgstr "Nota de demostración:"
+
+#: includes/shortcodes.php:192
+msgid "the online donation form (Raiser's Edge) will be connected once NVHC confirms the link or embed approach."
+msgstr "el formulario de donación en línea (Raiser's Edge) se conectará cuando NVHC confirme si será un enlace o un formulario integrado."

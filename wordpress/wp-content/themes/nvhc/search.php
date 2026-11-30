@@ -20,7 +20,7 @@ global $wp_query;
 			<section class="nvhc-panel" aria-labelledby="nvhc-top-tasks" style="margin-bottom:var(--nvhc-space-5)">
 				<h2 id="nvhc-top-tasks"><?php esc_html_e( 'Top tasks', 'nvhc' ); ?></h2>
 				<ul><?php foreach ( $promoted as $s ) : ?>
-					<li><a href="<?php echo esc_url( get_permalink( $s ) ); ?>"><?php echo esc_html( $s->post_title ); ?></a> — <a href="<?php echo esc_url( add_query_arg( 'service', $s->post_name, get_post_type_archive_link( 'nvhc_location' ) ) ); ?>"><?php echo esc_html( sprintf( __( 'Find a location offering %s', 'nvhc' ), $s->post_title ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( get_permalink( $s ) ); ?>"><?php echo esc_html( get_the_title( $s ) ); ?></a> — <a href="<?php echo esc_url( add_query_arg( 'service', $s->post_name, get_post_type_archive_link( 'nvhc_location' ) ) ); ?>"><?php echo esc_html( sprintf( __( 'Find a location offering %s', 'nvhc' ), get_the_title( $s ) ) ); ?></a></li>
 				<?php endforeach; ?></ul>
 			</section>
 		<?php endif; ?>

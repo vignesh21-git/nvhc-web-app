@@ -23,7 +23,7 @@ get_header();
 					</fieldset>
 					<div class="nvhc-field"><label for="f-service"><?php esc_html_e( 'Service', 'nvhc' ); ?></label>
 						<select class="nvhc-select" id="f-service" name="service"><option value=""><?php esc_html_e( 'Any service', 'nvhc' ); ?></option>
-						<?php foreach ( nvhc_core_filter_options( 'nvhc_service' ) as $o ) { echo '<option value="' . esc_attr( $o->post_name ) . '"' . selected( ( $v['service'] ?? '' ) === $o->post_name, true, false ) . '>' . esc_html( $o->post_title ) . '</option>'; } ?></select></div>
+						<?php foreach ( nvhc_core_filter_options( 'nvhc_service' ) as $o ) { echo '<option value="' . esc_attr( $o->post_name ) . '"' . selected( ( $v['service'] ?? '' ) === $o->post_name, true, false ) . '>' . esc_html( get_the_title( $o ) ) . '</option>'; } ?></select></div>
 					<div class="nvhc-field"><label for="f-open"><?php esc_html_e( 'Open on', 'nvhc' ); ?></label>
 						<select class="nvhc-select" id="f-open" name="open" aria-describedby="f-open-help"><option value=""><?php esc_html_e( 'Any day', 'nvhc' ); ?></option>
 						<?php foreach ( nvhc_core_days() as $k => $label ) { echo '<option value="' . esc_attr( $k ) . '"' . selected( ( $v['open'] ?? '' ) === $k, true, false ) . '>' . esc_html( $label ) . '</option>'; } ?></select>

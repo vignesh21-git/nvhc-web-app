@@ -73,6 +73,19 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]])
 	await page.fill('#nvhc-cf-email', 'ana@example.com'); await page.selectOption('#nvhc-cf-topic', 'general'); await page.fill('#nvhc-cf-message', 'Is there parking at the Elko center?'); await page.check('#nvhc-cf-ack');
 	await Promise.all([page.waitForNavigation(), page.click('.nvhc-contact-form button[type=submit]')]);
 	ok(/not sent, stored or logged/.test(await page.textContent('#nvhc-contact-confirm')) && await page.evaluate(() => document.activeElement.id === 'nvhc-contact-confirm'), `${vp}: valid message -> focused confirmation (demo: not sent or stored)`);
+
+	// 7. Spanish: switch stays on the same page, is remembered, filters work, and switches back (last: sets a cookie).
+	await page.goto(BASE + '/providers/', { waitUntil: 'networkidle' });
+	await page.click('.nvhc-lang a[hreflang="es"] >> visible=true'); await page.waitForLoadState('networkidle');
+	ok(/\/providers\/\?lang=es/.test(page.url()) && (await page.getAttribute('html', 'lang')) === 'es-ES' && /Buscar un proveedor/.test(await page.textContent('h1')), `${vp}: Español keeps the provider finder and shows it in Spanish`);
+	ok(await page.locator('.nvhc-translation-notice').isVisible(), `${vp}: Spanish pages disclose automated translation`);
+	await openFilters();
+	await page.check('input[name="language[]"][value="spanish"]'); await page.check('input[name="accepting"]'); await page.click('button:has-text("Mostrar resultados")'); await page.waitForLoadState('networkidle');
+	ok(/^4 proveedores/.test(await count()), `${vp}: Spanish filters work (${await count()})`);
+	await page.goto(BASE + '/services/dental/', { waitUntil: 'networkidle' });
+	ok((await page.getAttribute('html', 'lang')) === 'es-ES' && /Atención dental/.test(await page.textContent('main')), `${vp}: language is remembered on the next page (service content in Spanish)`);
+	await page.click('.nvhc-lang a[hreflang="en"] >> visible=true'); await page.waitForLoadState('networkidle');
+	ok((await page.getAttribute('html', 'lang')) === 'en-US' && /services\/dental/.test(page.url()), `${vp}: English switches back on the same page`);
 	await page.context().close();
 }
 await browser.close();

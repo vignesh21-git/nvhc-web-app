@@ -35,7 +35,7 @@ $heading = $args['heading'] ?? 'h3';
 		<dd><?php echo $phone ? '<a href="' . esc_attr( nvhc_tel_href( $phone ) ) . '">' . esc_html( $phone ) . '</a>' : esc_html__( 'Call our main line', 'nvhc' ) . ' ' . nvhc_main_phone_link(); // phpcs:ignore WordPress.Security.EscapeOutput ?></dd>
 		<dt><?php esc_html_e( 'Today:', 'nvhc' ); ?></dt>
 		<dd><?php echo $today ? esc_html( $today ) : esc_html__( 'Call for hours', 'nvhc' ); ?></dd>
-		<?php if ( $svcs ) : ?><dt><?php esc_html_e( 'Services:', 'nvhc' ); ?></dt> <dd><?php echo esc_html( implode( ' · ', wp_list_pluck( $svcs, 'post_title' ) ) ); ?></dd><?php endif; ?>
+		<?php if ( $svcs ) : ?><dt><?php esc_html_e( 'Services:', 'nvhc' ); ?></dt> <dd><?php echo esc_html( implode( ' · ', array_map( 'get_the_title', $svcs ) ) ); ?></dd><?php endif; ?>
 	</dl>
 	<div class="nvhc-card__actions">
 		<?php if ( $dir ) : ?>
