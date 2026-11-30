@@ -8,7 +8,29 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Text wordmark (not the NVHC logo artwork). */
+/**
+ * NVHC logo (assets/img/nvhc-logo.webp: the 256×102 file from nevadahealthcenters.org, used unaltered).
+ * Falls back to the text wordmark if the file is missing. Vector files and usage rules are still to
+ * come from NVHC (DS-1); until then the logo is never recoloured, so dark areas show it on a light panel.
+ *
+ * @param string $context header|footer.
+ */
+function nvhc_logo( $context = 'header' ) {
+	if ( ! file_exists( NVHC_THEME_DIR . '/assets/img/nvhc-logo.webp' ) ) {
+		nvhc_wordmark();
+		return;
+	}
+	printf(
+		'<a class="nvhc-logo nvhc-logo--%1$s" href="%2$s"><img src="%3$s" width="256" height="102" alt="%4$s"%5$s></a>',
+		esc_attr( $context ),
+		esc_url( home_url( '/' ) ),
+		esc_url( NVHC_THEME_URI . '/assets/img/nvhc-logo.webp?v=' . filemtime( NVHC_THEME_DIR . '/assets/img/nvhc-logo.webp' ) ),
+		esc_attr__( 'Nevada Health Centers — home', 'nvhc' ),
+		'header' === $context ? ' fetchpriority="high"' : ' loading="lazy"'
+	);
+}
+
+/** Text wordmark (fallback when the logo file is missing). */
 function nvhc_wordmark() {
 	printf(
 		'<a class="nvhc-wordmark" href="%1$s"><span class="screen-reader-text">%2$s</span><span class="nvhc-wordmark__top" aria-hidden="true">%3$s</span><span class="nvhc-wordmark__bottom" aria-hidden="true">%4$s</span></a>',
@@ -78,7 +100,7 @@ function nvhc_render_header() {
 		<?php endif; ?>
 		<div class="nvhc-container nvhc-container--wide">
 			<div class="nvhc-masthead">
-				<?php nvhc_wordmark(); ?>
+				<?php nvhc_logo( 'header' ); ?>
 				<?php nvhc_language_switcher( 'desktop' ); ?>
 				<?php nvhc_language_switcher( 'mobile' ); ?>
 				<div class="nvhc-header__actions">

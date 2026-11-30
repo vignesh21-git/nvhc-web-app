@@ -45,7 +45,7 @@
 - **Team:** D-T1 (demo date and audience), D-T2 (translation tool), D-T5 (misspelling-tolerant search, production scope), D-T7 (location sign-off).
 - **NVHC:**
   - V3 palette and fonts approval (DS-1, DS-3)
-  - logo (S-2)
+  - vector logo files and usage rules (S-2; the website PNG/WebP is in use since 30 Nov)
   - MyChart, Careers and donation URLs (D-N8, D-N16, D-N14)
   - appointment and privacy rules (D-N2)
   - service list (D-N3), legal notices (D-N12), Q&A (D-N15), provider data (D-N10)

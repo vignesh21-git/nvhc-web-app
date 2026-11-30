@@ -247,7 +247,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 	const page = await ctx.newPage();
 	const targets = [
-		['/', ['.nvhc-btn--primary', '.nvhc-btn--donate', '.nvhc-nav__toggle', '.nvhc-nav__list > li > a', '.nvhc-tile', '.nvhc-tile--primary', '.nvhc-hero-links a', '.nvhc-footer a', '.nvhc-lang a', '.nvhc-utility a', '.nvhc-alert__dismiss', '.nvhc-btn--donate-solid', '.nvhc-card h3 a']],
+		['/', ['.nvhc-btn--primary', '.nvhc-btn--donate', '.nvhc-nav__toggle', '.nvhc-nav__list > li > a', '.nvhc-tile', '.nvhc-tile--primary', '.nvhc-hero-links a', '.nvhc-footer a:not(.nvhc-logo)', '.nvhc-lang a', '.nvhc-utility a', '.nvhc-alert__dismiss', '.nvhc-btn--donate-solid', '.nvhc-card h3 a']],
 		['/providers/?language%5B%5D=spanish', ['.nvhc-btn--secondary', '.nvhc-chip a', '.nvhc-badge--yes', '.nvhc-badge--neutral', '.nvhc-demo-label', '.nvhc-breadcrumbs a', '.nvhc-filters .nvhc-check', '.nvhc-input']],
 		['/locations/', ['.nvhc-badge--type', '.nvhc-card--location h3 a', '.nvhc-pagination a, .nvhc-card__actions a']],
 		['/locations/elko-family-medical-dental-center/', ['.nvhc-panel a', '.nvhc-source a']],

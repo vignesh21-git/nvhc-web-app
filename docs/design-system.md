@@ -1,6 +1,6 @@
 # NVHC Website: Design System V3 "Sierra Editorial"
 
-> **PROVISIONAL, PENDING NVHC APPROVAL.** These colours, fonts and finishes are Fat Elephant's proposal. They are **not** NVHC's official brand standards (DS-1, DS-3). The wordmark is a text placeholder until NVHC supplies its logo artwork (S-2).
+> **PROVISIONAL, PENDING NVHC APPROVAL.** These colours, fonts and finishes are Fat Elephant's proposal. They are **not** NVHC's official brand standards (DS-1, DS-3). Since 30 Nov 2026 the header and footer use NVHC's logo from its current website (`assets/img/nvhc-logo.webp`, 256×102, unaltered); vector files and usage rules are still to come (S-2, DS-1).
 
 **Status:**
 - Implemented on `feature/phase3-build` on 27 Nov 2026 (commits `6835c72`, `509efa3`, `c1617f1`).
@@ -215,5 +215,5 @@ The other suites also passed:
 
 - **DS-4 photography:** no licensed photography yet. A properly licensed source is needed: NVHC's own photos, a purchased licence, or an approved stock API key. Until then the hero uses original non-photographic art.
 - **DS-1 / DS-3:** NVHC must approve the palette and typefaces.
-- **S-2:** the official logo artwork is still to be supplied.
+- **S-2:** since 30 Nov 2026 the logo from nevadahealthcenters.org (256×102 WebP) replaces the text wordmark, at the team's request. It is never recoloured; on dark backgrounds it sits on a light panel. Vector artwork and usage rules (clear space, minimum size, dark-background version) are still to be supplied.
 - **D-T5:** misspelling tolerance in site search is production scope. The demo handles health-term synonyms only.

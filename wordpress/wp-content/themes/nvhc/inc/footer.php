@@ -26,7 +26,7 @@ function nvhc_render_footer() {
 		<div class="nvhc-container nvhc-container--wide">
 			<div class="nvhc-footer__cols">
 				<div class="nvhc-footer__brand">
-					<?php nvhc_wordmark(); ?>
+					<?php nvhc_logo( 'footer' ); ?>
 					<p class="nvhc-footer__note"><?php esc_html_e( 'Nonprofit Federally Qualified Health Center serving Nevada since 1977.', 'nvhc' ); ?></p>
 					<?php
 					$phone = nvhc_main_phone_link();

@@ -831,3 +831,16 @@ body .nvhc-prose .nvhc-contact-form .nvhc-check { font-weight: 400; font-size: 1
 .nvhc-hours th, .nvhc-hours td { border: 0; border-bottom: 1px solid var(--nvhc-border-subtle); padding: .35rem .5rem .35rem 0; text-align: left; font-weight: 400; }
 .nvhc-hours th { width: 45%; }
 .nvhc-hours .is-today th, .nvhc-hours .is-today td { padding-left: .4rem; }
+
+/* ---------- NVHC logo (image, used unaltered; DS-1 usage rules pending) ---------- */
+.nvhc-logo { display: inline-flex; align-items: center; flex: none; line-height: 0; text-decoration: none; min-height: 48px; }
+.nvhc-logo--header { margin-right: auto; } /* Same role as the text wordmark: pushes language, search and actions to the right. */
+.nvhc-logo img { display: block; width: auto; height: 56px; max-width: none; }
+.nvhc-logo:focus-visible { outline: 2px solid var(--nvhc-ink); outline-offset: 4px; }
+@media (max-width: 79.99em) { .nvhc-logo--header img { height: 48px; } }
+@media (max-width: 63.99em) { .nvhc-logo--header img { height: 42px; } }
+/* Footer is dark: the full-colour logo sits on a light panel rather than being recoloured. */
+.nvhc-logo--footer { background: var(--nvhc-mist); padding: .7rem .9rem; border-radius: 2px; margin-bottom: 1rem; }
+.nvhc-logo--footer img { height: 56px; }
+.nvhc-logo--footer:focus-visible { outline-color: var(--nvhc-gold-400); }
+.nvhc-footer a.nvhc-logo, .nvhc-footer a.nvhc-logo:visited, .nvhc-footer a.nvhc-logo:hover, .nvhc-footer a.nvhc-logo:focus { color: var(--nvhc-ink); text-decoration: none; } /* On its light panel; keeps link colour valid for every state. */

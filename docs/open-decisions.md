@@ -53,7 +53,7 @@ These come from `design-system-v1.md` §10 (V1, now history); V2 is history in `
 
 | ID | Question | Owner | Related | Blocks |
 |---|---|---|---|---|
-| DS-1 | **Official logo files** (vector SVG or EPS) and usage rules (clear space, minimum size, versions for dark backgrounds). The website PNG is only 256×102 px. Until they arrive, a **temporary text-based wordmark** is used (safeguard S-2). | NVHC | D-N9 | Final header and footer branding |
+| DS-1 | **Official logo files** (vector SVG or EPS) and usage rules (clear space, minimum size, versions for dark backgrounds). The website PNG is only 256×102 px. Since 30 Nov 2026 the website logo is used unaltered in the header and footer (light panel on dark), replacing the temporary text wordmark (safeguard S-2). Vector files and rules still needed for launch. | NVHC | D-N9 | Final header and footer branding |
 | DS-2 | Does the **RFP's logo artwork** match the website logo? It isn't included in our requirements brief. | Team, then NVHC | D-N9 | Final logo choice |
 | DS-3 | **Brand colours and fonts:** confirm, replace or adjust the provisional palette and fonts. *(Now V2 palette + Plus Jakarta Sans / Public Sans, R-16; still provisional.)* | NVHC | D-N9 | Final tokens (provisional tokens may be used meanwhile) |
 | DS-4 | **Photography:** existing NVHC photo library and licensing, or approval of a stock or illustration approach. *(Interim: original abstract SVG hero art, no third-party assets.)* | NVHC | [R 10] | Hero and section imagery |

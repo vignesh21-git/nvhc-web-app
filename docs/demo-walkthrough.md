@@ -72,7 +72,7 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | Question | Honest answer |
 |---|---|
 | "Is this our brand?" | Provisional, based on NVHC's current site and logo colours. We need your brand standards and logo files (D-N9, DS-1 to DS-3). |
-| "Where's the logo?" | A temporary text wordmark. We won't recreate the logo without official files (S-2). |
+| "Is that your logo?" | Yes: the logo file from your current website (256×102 px), used unaltered. On the dark footer it sits on a light panel rather than being recoloured. For launch we need your vector logo files and usage rules (DS-1). |
 | "Are these your providers?" | No. They're fictional and labelled. Real provider data needs an export or a source from NVHC (D-N10). |
 | "Phone numbers and hours?" | Real ones only where NVHC publishes them (the main line, and the mobile programs' own numbers). NVHC's site lists no location hours, so three locations show **labelled sample hours** to demonstrate the feature; real hours come from NVHC (D-T7) and can be bulk-imported by CSV. |
 | "Can patients book online?" | Not in the demo. Phone and MyChart only, pending NVHC's privacy review of any form (D-N2). The contact form is for general questions only and screens out health details. |
