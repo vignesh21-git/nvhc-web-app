@@ -844,3 +844,32 @@ body .nvhc-prose .nvhc-contact-form .nvhc-check { font-weight: 400; font-size: 1
 .nvhc-logo--footer img { height: 56px; }
 .nvhc-logo--footer:focus-visible { outline-color: var(--nvhc-gold-400); }
 .nvhc-footer a.nvhc-logo, .nvhc-footer a.nvhc-logo:visited, .nvhc-footer a.nvhc-logo:hover, .nvhc-footer a.nvhc-logo:focus { color: var(--nvhc-ink); text-decoration: none; } /* On its light panel; keeps link colour valid for every state. */
+
+/* ---------- Motion (assets/js/motion.js). Everything below applies only when .nvhc-motion is set:
+   JS running and no reduced-motion preference. Without it every element is simply visible. ---------- */
+:root { --nvhc-ease-out: cubic-bezier(.2, .7, .2, 1); --nvhc-ease-in: cubic-bezier(.4, 0, 1, 1); }
+/* In-page anchor links scroll smoothly via motion.js (not a global scroll-behavior, which would also slow
+   programmatic and focus scrolling). */
+/* Scroll reveal: fade up, staggered within a group; exit is never animated */
+.nvhc-motion [data-reveal] { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .5s var(--nvhc-ease-out) var(--nvhc-stagger, 0ms), transform .6s var(--nvhc-ease-out) var(--nvhc-stagger, 0ms); }
+.nvhc-motion [data-reveal].is-in { opacity: 1; transform: none; }
+.nvhc-motion [data-reveal]:focus-within { opacity: 1; transform: none; transition: none; } /* Keyboard focus never waits for a fade. */
+@media print { .nvhc-motion [data-reveal] { opacity: 1 !important; transform: none !important; } }
+/* Map pins pop in one after another */
+.nvhc-motion .nvhc-pin { transform-box: fill-box; transform-origin: center; transition: opacity .35s var(--nvhc-ease-out) var(--nvhc-pin-delay, 0ms), transform .45s cubic-bezier(.3, 1.4, .5, 1) var(--nvhc-pin-delay, 0ms); }
+.nvhc-motion .nvhc-map:not(.pins-in) .nvhc-pin { opacity: 0; transform: scale(.35); }
+.nvhc-motion .nvhc-map:not(.pins-in) .nvhc-pin:focus-visible { opacity: 1; transform: none; }
+/* Hero depth layers */
+.nvhc-motion .nvhc-depth { will-change: transform; }
+/* Press feedback and soft row highlight */
+.nvhc-btn, .nvhc-tile { transition-property: background-color, border-color, color, box-shadow, transform; }
+.nvhc-btn:active, .nvhc-tile:active { transform: translateY(1px) scale(.985); transition-duration: 80ms; }
+.nvhc-card--location, .nvhc-card--provider { transition: background-color var(--nvhc-motion), box-shadow var(--nvhc-motion); }
+@media (hover: hover) { .nvhc-finder .nvhc-card--location:hover, .nvhc-finder .nvhc-card--provider:hover { background-color: color-mix(in srgb, var(--nvhc-mint) 55%, transparent); } }
+/* Smart sticky header (desktop): tucks away scrolling down, returns scrolling up or on focus */
+@media (min-width: 64em) {
+	.nvhc-sticky-header { scroll-padding-top: calc(var(--nvhc-header-h, 140px) + 1rem); }
+	.nvhc-sticky-header #masthead { position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 60; transition: transform .35s var(--nvhc-ease-out), box-shadow .25s; }
+	.nvhc-sticky-header #masthead.is-stuck { box-shadow: 0 1px 0 var(--nvhc-border-subtle), 0 8px 24px rgba(14, 31, 26, .08); }
+	.nvhc-sticky-header #masthead.is-tucked { transform: translate3d(0, -100%, 0); transition-duration: .25s; transition-timing-function: var(--nvhc-ease-in); }
+}

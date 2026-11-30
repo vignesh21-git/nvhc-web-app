@@ -29,10 +29,11 @@ function nvhc_hero_art() {
 		. '<defs><linearGradient id="nvhcV3Bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F4F40"/><stop offset=".55" stop-color="#173E33"/><stop offset="1" stop-color="#0E1F1A"/></linearGradient>'
 		. '<radialGradient id="nvhcV3Glow" cx="68%" cy="30%" r="45%"><stop offset="0" stop-color="#E3CFA0" stop-opacity=".30"/><stop offset="1" stop-color="#E3CFA0" stop-opacity="0"/></radialGradient></defs>'
 		. '<rect width="700" height="760" fill="url(#nvhcV3Bg)"/><rect width="700" height="760" fill="url(#nvhcV3Glow)"/>'
-		. '<circle cx="470" cy="230" r="64" fill="#E3CFA0" fill-opacity=".16"/><circle cx="470" cy="230" r="64" fill="none" stroke="#E3CFA0" stroke-opacity=".45"/>'
-		. '<g fill="none" stroke="#E3CFA0" stroke-opacity=".20" stroke-width="1">' . $lines . '</g>'
-		. '<path d="M0 640 L140 520 L230 590 L360 440 L470 560 L560 500 L700 610 V760 H0 Z" fill="#0E1F1A" fill-opacity=".55"/>'
-		. '<path d="M0 640 L140 520 L230 590 L360 440 L470 560 L560 500 L700 610" fill="none" stroke="#E3CFA0" stroke-opacity=".55" stroke-width="1.2"/>'
+		// Layers carry data-depth for the scroll-depth effect (motion.js); static without JS or with reduced motion.
+		. '<g class="nvhc-depth" data-depth="-0.07"><circle cx="470" cy="230" r="64" fill="#E3CFA0" fill-opacity=".16"/><circle cx="470" cy="230" r="64" fill="none" stroke="#E3CFA0" stroke-opacity=".45"/></g>'
+		. '<g class="nvhc-depth" data-depth="-0.025" fill="none" stroke="#E3CFA0" stroke-opacity=".20" stroke-width="1">' . $lines . '</g>'
+		. '<g class="nvhc-depth" data-depth="0.035"><path d="M0 640 L140 520 L230 590 L360 440 L470 560 L560 500 L700 610 V800 H0 Z" fill="#0E1F1A" fill-opacity=".55"/>'
+		. '<path d="M0 640 L140 520 L230 590 L360 440 L470 560 L560 500 L700 610" fill="none" stroke="#E3CFA0" stroke-opacity=".55" stroke-width="1.2"/></g>'
 		. '</svg></div>';
 }
 add_shortcode( 'nvhc_hero_art', 'nvhc_hero_art' );

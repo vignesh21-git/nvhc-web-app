@@ -1,5 +1,6 @@
 // NVHC demo: automated browser checks (Playwright + axe-core). Project-local only.
 // Run: npm run test:a11y   (BASE=http://localhost:8080 by default)
+// Runs in reduced-motion mode: checks the resting state visitors read and use. Motion itself is covered by tests/motion.mjs.
 // Automated checks do NOT prove WCAG conformance; manual testing is still required.
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -27,7 +28,7 @@ const browser = await chromium.launch();
 
 // 1. axe + console errors at desktop and mobile
 for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
-	const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: vp.width, height: vp.height } });
 	const page = await ctx.newPage();
 	const errs = [];
 	page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -50,7 +51,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 
 // 2. Reflow at 320 CSS px (SC 1.4.10): no horizontal scrolling
 {
-	const ctx = await browser.newContext({ viewport: { width: 320, height: 640 } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 320, height: 640 } });
 	const page = await ctx.newPage();
 	for (const p of ['/', '/providers/', '/locations/', '/locations/elko-family-medical-dental-center/', '/providers/avery-sample/', '/insurance-payment/']) {
 		await page.goto(BASE + p, { waitUntil: 'networkidle' });
@@ -64,7 +65,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 //     viewport (footer copyright, hero, cards), hero art never overlaps the headline.
 {
 	for (const w of [1440, 1024, 768, 390]) {
-		const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+		const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: w, height: 900 } });
 		const page = await ctx.newPage();
 		const bad = [];
 		for (const p of ['/', '/providers/', '/locations/', '/services/', '/about/', '/request-an-appointment/']) {
@@ -88,7 +89,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 {
 	const issues = [];
 	for (const w of [1024, 1100, 1199, 1200, 1280, 1440]) {
-		const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+		const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: w, height: 900 } });
 		const page = await ctx.newPage();
 		await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 		await page.evaluate(() => document.fonts.ready);
@@ -110,7 +111,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 
 // 3. Keyboard: desktop disclosure menus + mobile menu, Escape closes, focus returns
 {
-	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
 	const page = await ctx.newPage();
 	await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 	await page.keyboard.press('Tab');
@@ -136,7 +137,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 	(await toggle.getAttribute('aria-expanded')) === 'false' ? pass('keyboard', 'Click outside closes sub-menu') : fail('keyboard', 'Click outside did not close sub-menu');
 	await ctx.close();
 
-	const m = await browser.newContext({ viewport: { width: 390, height: 844 } });
+	const m = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
 	const mp = await m.newPage();
 	await mp.goto(BASE + '/', { waitUntil: 'networkidle' });
 	const menuBtn = mp.locator('.nvhc-menu-toggle');
@@ -160,7 +161,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 
 // 4. JavaScript disabled: finders, pagination-free filtering, nav reachable
 {
-	const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 	const page = await ctx.newPage();
 	await page.goto(BASE + '/locations/', { waitUntil: 'load' });
 	await page.fill('#f-where', 'Henderson');
@@ -187,7 +188,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 
 // 5. Broken internal links (crawl demo pages)
 {
-	const ctx = await browser.newContext();
+	const ctx = await browser.newContext({ reducedMotion: 'reduce' });
 	const page = await ctx.newPage();
 	const seen = new Set();
 	for (const p of PAGES.filter((x) => !x.includes('no-such'))) {
@@ -206,7 +207,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 
 // 6. Focus visibility: every focusable element in header + finder shows an outline when focused via keyboard
 {
-	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
 	const page = await ctx.newPage();
 	await page.goto(BASE + '/providers/', { waitUntil: 'networkidle' });
 	let missing = [];
@@ -222,7 +223,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 // 7. Spanish resilience: ~40% longer strings in header/nav/buttons must not overflow at 390px or 1280px
 {
 	for (const w of [390, 1280]) {
-		const ctx = await browser.newContext({ viewport: { width: w, height: 844 } });
+		const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: w, height: 844 } });
 		const page = await ctx.newPage();
 		await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 		await page.evaluate(() => {
@@ -244,7 +245,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 // 8. S-1: contrast in RENDERED component states (default / hover / focus), measured on real elements.
 //    Text vs effective background >= 4.5 (>= 3 for large text); focus outline vs page background >= 3.
 {
-	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
 	const page = await ctx.newPage();
 	const targets = [
 		['/', ['.nvhc-btn--primary', '.nvhc-btn--donate', '.nvhc-nav__toggle', '.nvhc-nav__list > li > a', '.nvhc-tile', '.nvhc-tile--primary', '.nvhc-hero-links a', '.nvhc-footer a:not(.nvhc-logo)', '.nvhc-lang a', '.nvhc-utility a', '.nvhc-alert__dismiss', '.nvhc-btn--donate-solid', '.nvhc-card h3 a']],
@@ -286,7 +287,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 // 8b. Brand regression: no Astra default blue on any button in hover/focus/open state (found in demo-capture review).
 {
 	const blues = ['rgb(4, 92, 180)', 'rgb(4, 108, 214)', 'rgb(8, 70, 133)'];
-	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
 	const page = await ctx.newPage();
 	let hits = [];
 	for (const u of ['/', '/providers/', '/?s=dentist']) {
@@ -300,7 +301,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 			if (blues.includes(c[0]) || blues.includes(c[1])) hits.push(`${u} "${c[2]}" ${c[0]}`);
 		}
 	}
-	const m = await browser.newContext({ viewport: { width: 390, height: 844 } }); const mp = await m.newPage();
+	const m = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } }); const mp = await m.newPage();
 	await mp.goto(BASE + '/', { waitUntil: 'networkidle' }); await mp.click('.nvhc-menu-toggle');
 	for (const b of await mp.$$('#nvhc-site-nav button')) { if (!(await b.isVisible())) continue; await b.hover(); await mp.waitForTimeout(220); const bg = await b.evaluate((e) => getComputedStyle(e).backgroundColor); if (blues.includes(bg)) hits.push(`mobile menu button ${bg}`); }
 	hits.length ? fail('states', `Astra default blue rendered: ${hits.slice(0, 4).join('; ')}`) : pass('states', 'no Astra default blue on any visible button (hover/focus, desktop + open mobile menu)');
@@ -311,7 +312,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 {
 	const budgets = { lcp: 2500, cls: 0.1, kb: 1500, requests: 60 };
 	for (const p of ['/', '/providers/', '/locations/', '/locations/elko-family-medical-dental-center/']) {
-		const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+		const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
 		const page = await ctx.newPage();
 		await page.addInitScript(() => {
 			window.__lcp = 0; window.__cls = 0;

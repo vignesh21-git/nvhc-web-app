@@ -8,7 +8,7 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
 const browser = await chromium.launch();
 
 for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]]) {
-	const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+	const page = await (await browser.newContext({ reducedMotion: 'reduce', viewport: { width, height } })).newPage();
 	const count = async () => (await page.textContent('#nvhc-results-title')).trim();
 	const openFilters = async () => { if (!(await page.evaluate(() => document.querySelector('details.nvhc-filters').open))) await page.click('.nvhc-filters summary'); };
 

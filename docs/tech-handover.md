@@ -124,6 +124,7 @@ If pages render unstyled, with sections running edge to edge, run `elementor flu
 npm ci && PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright npx playwright install chromium
 npm run test:a11y                                    # axe WCAG 2.1/2.2 AA, responsive, Spanish-length stress
 PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/finder-workflows.mjs
+npm run test:motion                                  # scroll reveal, sticky header, focus, reduced motion, no-JS, CLS (motion ON)
 scripts/list-demo-urls.sh && PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/demo-review.mjs
 tests/security.sh                                    # user enumeration, XML-RPC, version disclosure, DB exposure
 tools/wp --path=wordpress eval-file tests/relationships.php
@@ -149,6 +150,7 @@ Back up the database with `php scripts/db-backup.php <label>` (WAL-safe; output 
   - NVHC settings page: phone and the outbound MyChart, scheduling, careers and donation links
   - WP-CLI `nvhc import|export|demo`
 - **Spanish (demo, D-T2 open):** `nvhc-core/includes/i18n.php`. `?lang=es|en` sets a cookie, and the WordPress locale switches to `es_ES`, which loads `themes/nvhc/languages/es_ES.*` and `plugins/nvhc-core/languages/nvhc-core-es_ES.*`. Content in Spanish lives beside the English record and falls back to English when empty: `_nvhc_es_title|excerpt|content` (the "Español" box in the editor), `<field>_es` meta (read through `nvhc_core_get()`), term meta `_nvhc_es_name`, menu item meta `_nvhc_es_title`, and `_nvhc_es_elementor_data` (same element IDs, so the CSS is shared; Elementor's element cache is bypassed for Spanish). After adding strings: run `wp i18n make-pot`, update the `.po` files (for example in Poedit), then run `wp i18n make-mo` and `wp i18n make-php` on each `languages/` folder.
+- **Motion** (`assets/js/motion.js`, styles at the end of `v3.css`): scroll reveal, hero depth layers, smart sticky header (desktop), map pins, count-up, anchor smooth scroll. Only applies with JS and no reduced-motion preference (`.nvhc-motion` on `<html>`); content on screen at load is never hidden; focus reveals instantly. `a11y.mjs` and `finder-workflows.mjs` run in reduced-motion mode (resting state); `motion.mjs` tests the motion itself.
 - **Elementor:** used for editorial pages only (Home, About, Donate, Insurance and Payment), with free widgets. Finders and detail pages are PHP templates.
 
 ## 6. Open items (details in `docs/handover-status.md`, `docs/open-decisions.md`, `docs/deployment-checklist.md`)

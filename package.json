@@ -3,7 +3,8 @@
   "private": true,
   "description": "Project-local accessibility and browser tests for the NVHC demo (Playwright + axe). Browsers live in tools/ms-playwright (git-ignored).",
   "scripts": {
-    "test:a11y": "PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/a11y.mjs"
+    "test:a11y": "PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/a11y.mjs",
+    "test:motion": "PLAYWRIGHT_BROWSERS_PATH=tools/ms-playwright node tests/motion.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
