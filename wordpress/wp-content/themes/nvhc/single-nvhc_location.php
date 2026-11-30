@@ -62,6 +62,7 @@ while ( have_posts() ) :
 				<?php else : ?>
 					<p><?php esc_html_e( 'Call for hours.', 'nvhc' ); ?></p>
 				<?php endif; ?>
+				<?php echo nvhc_location_minimap( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
 				<?php if ( $dir ) : ?>
 					<p><a class="nvhc-btn nvhc-btn--secondary nvhc-btn--block" href="<?php echo esc_url( $dir ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get directions', 'nvhc' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new window)', 'nvhc' ); ?></span><span aria-hidden="true"> ↗</span></a></p>
 				<?php endif; ?>

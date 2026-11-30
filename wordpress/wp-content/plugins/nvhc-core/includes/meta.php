@@ -32,6 +32,8 @@ function nvhc_core_fields() {
 			'_nvhc_closure_end'      => 'date',
 			'_nvhc_source_url'       => 'url',
 			'_nvhc_verified_on'      => 'date',
+			'_nvhc_lat'              => 'lat',
+			'_nvhc_lng'              => 'lng',
 		),
 		'nvhc_service'  => array(
 			'_nvhc_audience' => 'textarea',
@@ -74,6 +76,10 @@ function nvhc_core_sanitize( $type, $value ) {
 			return in_array( $value, array( 'info', 'warning', 'critical' ), true ) ? $value : 'info';
 		case 'hours':
 			return nvhc_core_sanitize_hours( $value );
+		case 'lat':
+		case 'lng':
+			$max = 'lat' === $type ? 90 : 180;
+			return ( is_numeric( $value ) && abs( (float) $value ) <= $max ) ? (string) round( (float) $value, 5 ) : '';
 		case 'textarea':
 			return sanitize_textarea_field( $value );
 		default:

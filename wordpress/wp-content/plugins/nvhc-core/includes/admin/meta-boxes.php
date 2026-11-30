@@ -30,6 +30,8 @@ function nvhc_core_field_labels() {
 		'_nvhc_closure_end' => __( 'Closure end (YYYY-MM-DD)', 'nvhc-core' ),
 		'_nvhc_source_url' => __( 'Public source URL (required for real location data)', 'nvhc-core' ),
 		'_nvhc_verified_on' => __( 'Verified on (YYYY-MM-DD)', 'nvhc-core' ),
+		'_nvhc_lat'         => __( 'Map latitude (e.g. 40.83; approximate is fine)', 'nvhc-core' ),
+		'_nvhc_lng'         => __( 'Map longitude (e.g. -115.76; leave both empty for no map pin)', 'nvhc-core' ),
 		'_nvhc_audience' => __( 'Who it is for', 'nvhc-core' ),
 		'_nvhc_expect' => __( 'What to expect', 'nvhc-core' ),
 		'_nvhc_synonyms' => __( 'Search synonyms (comma separated)', 'nvhc-core' ),

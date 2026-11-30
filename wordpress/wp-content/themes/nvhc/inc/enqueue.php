@@ -30,6 +30,9 @@ add_action(
 		wp_enqueue_style( 'nvhc-base', NVHC_THEME_URI . '/assets/css/base.css', array( 'nvhc-tokens' ), $ver );
 		wp_enqueue_style( 'nvhc-components', NVHC_THEME_URI . '/assets/css/components.css', array( 'nvhc-base' ), $ver );
 		wp_enqueue_style( 'nvhc-v3', NVHC_THEME_URI . '/assets/css/v3.css', array( 'nvhc-components' ), NVHC_THEME_VERSION . '-' . filemtime( NVHC_THEME_DIR . '/assets/css/v3.css' ) );
+		if ( is_post_type_archive( 'nvhc_location' ) ) {
+			wp_enqueue_script( 'nvhc-map', NVHC_THEME_URI . '/assets/js/map.js', array(), NVHC_THEME_VERSION . '-' . filemtime( NVHC_THEME_DIR . '/assets/js/map.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
 		wp_enqueue_script( 'nvhc-navigation', NVHC_THEME_URI . '/assets/js/navigation.js', array(), $ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_localize_script(
 			'nvhc-navigation',

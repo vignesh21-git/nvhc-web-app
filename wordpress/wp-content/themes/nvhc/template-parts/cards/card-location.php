@@ -18,13 +18,14 @@ $dir     = nvhc_core_directions_url( $p->ID );
 $svcs    = nvhc_core_related_posts( $p->ID, '_nvhc_service_id' );
 $is_mob  = has_term( 'mobile-program', 'nvhc_location_type', $p );
 $heading = $args['heading'] ?? 'h3';
+$pin     = function_exists( 'nvhc_map_number' ) ? nvhc_map_number( $p->ID ) : 0;
 ?>
-<article class="nvhc-card nvhc-card--location">
+<article class="nvhc-card nvhc-card--location" data-loc="<?php echo (int) $p->ID; ?>">
 	<ul class="nvhc-badges" style="margin-top:0">
 		<?php foreach ( $types as $t ) : ?><li class="nvhc-badge nvhc-badge--type"><?php echo esc_html( $t ); ?></li><?php endforeach; ?>
 		<?php if ( $closure ) : ?><li class="nvhc-badge nvhc-badge--closed"><span aria-hidden="true">⚠</span> <?php esc_html_e( 'Temporarily closed', 'nvhc' ); ?></li><?php endif; ?>
 	</ul>
-	<<?php echo esc_html( $heading ); ?>><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><?php echo esc_html( $p->post_title ); ?></a></<?php echo esc_html( $heading ); ?>>
+	<<?php echo esc_html( $heading ); ?>><?php if ( $pin ) : ?><span class="nvhc-map-num" aria-hidden="true"><?php echo (int) $pin; ?></span><?php endif; ?><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><?php echo esc_html( $p->post_title ); ?></a></<?php echo esc_html( $heading ); ?>>
 	<?php if ( $street ) : ?>
 		<p class="nvhc-card__meta"><?php echo esc_html( $street ); ?><br><?php echo esc_html( trim( $city . ', ' . $state . ' ' . $zip, ', ' ) ); ?></p>
 	<?php elseif ( $is_mob ) : ?>

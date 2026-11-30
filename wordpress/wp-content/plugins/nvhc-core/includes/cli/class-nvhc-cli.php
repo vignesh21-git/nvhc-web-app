@@ -18,7 +18,7 @@ class NVHC_CLI {
 	public static function columns( $type ) {
 		$c = array(
 			'services'  => array( 'external_id', 'title', 'summary', 'audience', 'expect', 'synonyms', 'demo' ),
-			'locations' => array( 'external_id', 'name', 'type', 'street', 'city', 'state', 'zip', 'phone', 'hours_mon', 'hours_tue', 'hours_wed', 'hours_thu', 'hours_fri', 'hours_sat', 'hours_sun', 'hours_note', 'services', 'appointment_info', 'pharmacy_info', 'access_info', 'closure_text', 'closure_start', 'closure_end', 'source_url', 'verified_on', 'demo' ),
+			'locations' => array( 'external_id', 'name', 'type', 'street', 'city', 'state', 'zip', 'phone', 'hours_mon', 'hours_tue', 'hours_wed', 'hours_thu', 'hours_fri', 'hours_sat', 'hours_sun', 'hours_note', 'services', 'appointment_info', 'pharmacy_info', 'access_info', 'closure_text', 'closure_start', 'closure_end', 'source_url', 'verified_on', 'lat', 'lng', 'demo' ),
 			'providers' => array( 'external_id', 'name', 'credentials', 'specialties', 'languages', 'populations', 'services', 'locations', 'accepting_new', 'telehealth', 'bio', 'demo' ),
 		);
 		return $c[ $type ] ?? null;
@@ -167,6 +167,11 @@ class NVHC_CLI {
 			if ( '' === nvhc_core_sanitize( 'url', $row['source_url'] ) ) {
 				$e[] = 'source_url is required (public, verifiable https URL)';
 			}
+			if ( ( '' === trim( $row['lat'] ) ) !== ( '' === trim( $row['lng'] ) ) ) {
+				$e[] = 'lat and lng must both be set or both be empty';
+			} elseif ( '' !== trim( $row['lat'] ) && ( '' === nvhc_core_sanitize( 'lat', $row['lat'] ) || '' === nvhc_core_sanitize( 'lng', $row['lng'] ) ) ) {
+				$e[] = 'lat/lng must be decimal degrees (lat -90..90, lng -180..180)';
+			}
 			if ( '' === nvhc_core_sanitize( 'date', $row['verified_on'] ) ) {
 				$e[] = 'verified_on is required (YYYY-MM-DD)';
 			}
@@ -202,6 +207,8 @@ class NVHC_CLI {
 				'_nvhc_closure_end'      => nvhc_core_sanitize( 'date', $row['closure_end'] ),
 				'_nvhc_source_url'       => nvhc_core_sanitize( 'url', $row['source_url'] ),
 				'_nvhc_verified_on'      => nvhc_core_sanitize( 'date', $row['verified_on'] ),
+				'_nvhc_lat'              => nvhc_core_sanitize( 'lat', $row['lat'] ),
+				'_nvhc_lng'              => nvhc_core_sanitize( 'lng', $row['lng'] ),
 				'rel'                    => array( '_nvhc_service_id' => $ref( $row['services'], 'nvhc_service', 'service' ) ),
 			);
 		} else {
@@ -348,7 +355,7 @@ class NVHC_CLI {
 			} elseif ( 'locations' === $type ) {
 				$types = wp_get_post_terms( $p->ID, 'nvhc_location_type', array( 'fields' => 'slugs' ) );
 				$hours = nvhc_core_hours( $p->ID );
-				$row  += array( 'name' => $p->post_title, 'type' => $types[0] ?? '', 'street' => $g( '_nvhc_street' ), 'city' => $g( '_nvhc_city' ), 'state' => $g( '_nvhc_state' ), 'zip' => $g( '_nvhc_zip' ), 'phone' => $g( '_nvhc_phone' ), 'hours_note' => $g( '_nvhc_hours_note' ), 'services' => $ext( nvhc_core_get_related( $p->ID, '_nvhc_service_id' ) ), 'appointment_info' => $g( '_nvhc_appointment_info' ), 'pharmacy_info' => $g( '_nvhc_pharmacy_info' ), 'access_info' => $g( '_nvhc_access_info' ), 'closure_text' => $g( '_nvhc_closure_text' ), 'closure_start' => $g( '_nvhc_closure_start' ), 'closure_end' => $g( '_nvhc_closure_end' ), 'source_url' => $g( '_nvhc_source_url' ), 'verified_on' => $g( '_nvhc_verified_on' ) );
+				$row  += array( 'name' => $p->post_title, 'type' => $types[0] ?? '', 'street' => $g( '_nvhc_street' ), 'city' => $g( '_nvhc_city' ), 'state' => $g( '_nvhc_state' ), 'zip' => $g( '_nvhc_zip' ), 'phone' => $g( '_nvhc_phone' ), 'hours_note' => $g( '_nvhc_hours_note' ), 'services' => $ext( nvhc_core_get_related( $p->ID, '_nvhc_service_id' ) ), 'appointment_info' => $g( '_nvhc_appointment_info' ), 'pharmacy_info' => $g( '_nvhc_pharmacy_info' ), 'access_info' => $g( '_nvhc_access_info' ), 'closure_text' => $g( '_nvhc_closure_text' ), 'closure_start' => $g( '_nvhc_closure_start' ), 'closure_end' => $g( '_nvhc_closure_end' ), 'source_url' => $g( '_nvhc_source_url' ), 'verified_on' => $g( '_nvhc_verified_on' ), 'lat' => $g( '_nvhc_lat' ), 'lng' => $g( '_nvhc_lng' ) );
 				foreach ( array_keys( nvhc_core_days() ) as $day ) {
 					$row[ 'hours_' . $day ] = array_key_exists( $day, $hours ) ? ( $hours[ $day ] ? implode( ';', array_map( fn( $r ) => $r[0] . '-' . $r[1], $hours[ $day ] ) ) : 'closed' ) : '';
 				}

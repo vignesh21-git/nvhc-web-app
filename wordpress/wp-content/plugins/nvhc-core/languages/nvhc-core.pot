@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T11:53:05+00:00\n"
+"POT-Creation-Date: 2026-11-30T12:02:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: nvhc-core\n"
@@ -33,7 +33,7 @@ msgid "Verified on"
 msgstr ""
 
 #: includes/admin/columns.php:25
-#: includes/admin/meta-boxes.php:65
+#: includes/admin/meta-boxes.php:67
 msgid "Yes"
 msgstr ""
 
@@ -115,78 +115,86 @@ msgid "Verified on (YYYY-MM-DD)"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:33
-msgid "Who it is for"
+msgid "Map latitude (e.g. 40.83; approximate is fine)"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:34
-msgid "What to expect"
+msgid "Map longitude (e.g. -115.76; leave both empty for no map pin)"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:35
-msgid "Search synonyms (comma separated)"
+msgid "Who it is for"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:36
-msgid "Severity"
+msgid "What to expect"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:37
-msgid "Show from (YYYY-MM-DD, optional)"
+msgid "Search synonyms (comma separated)"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:38
-msgid "Show until (YYYY-MM-DD, optional)"
+msgid "Severity"
 msgstr ""
 
 #: includes/admin/meta-boxes.php:39
+msgid "Show from (YYYY-MM-DD, optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:40
+msgid "Show until (YYYY-MM-DD, optional)"
+msgstr ""
+
+#: includes/admin/meta-boxes.php:41
 msgid "Details link (optional)"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:47
+#: includes/admin/meta-boxes.php:49
 msgid "Details"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:49
+#: includes/admin/meta-boxes.php:51
 msgid "Locations and services"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:50
+#: includes/admin/meta-boxes.php:52
 msgid "Services offered here"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:51
+#: includes/admin/meta-boxes.php:53
 msgid "Providers at this location (edit on the provider)"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:65
+#: includes/admin/meta-boxes.php:67
 msgid "Unknown"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:65
+#: includes/admin/meta-boxes.php:67
 msgid "No"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:65
+#: includes/admin/meta-boxes.php:67
 msgid "Info"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:65
+#: includes/admin/meta-boxes.php:67
 msgid "Warning"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:65
+#: includes/admin/meta-boxes.php:67
 msgid "Critical"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:79
+#: includes/admin/meta-boxes.php:81
 msgid "Demonstration data"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:79
+#: includes/admin/meta-boxes.php:81
 msgid "This record is demonstration data (fictional providers must be flagged)"
 msgstr ""
 
-#: includes/admin/meta-boxes.php:102
+#: includes/admin/meta-boxes.php:104
 msgid "None yet."
 msgstr ""
 

@@ -43,7 +43,7 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['mobile', 390, 844]]
 				overflow: document.documentElement.scrollWidth - W,
 				h1: document.querySelectorAll('h1').length,
 				dupIds, anchors: [...new Set(anchors)], empty, noName, imgs,
-				links: [...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => h.startsWith(location.origin)),
+				links: [...document.querySelectorAll('a[href]')].map((a) => (typeof a.href === 'string' ? a.href : new URL(a.href.baseVal, location.href).href)).filter((h) => h.startsWith(location.origin)),
 				title: document.title,
 			};
 		});

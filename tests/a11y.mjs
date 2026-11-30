@@ -192,7 +192,7 @@ for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile
 	const seen = new Set();
 	for (const p of PAGES.filter((x) => !x.includes('no-such'))) {
 		await page.goto(BASE + p, { waitUntil: 'load' });
-		const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.href));
+		const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => (typeof a.href === 'string' ? a.href : new URL(a.href.baseVal, location.href).href))); // SVG links (map pins) too
 		hrefs.filter((h) => h.startsWith(BASE) && !h.includes('#') && !h.includes('/wp-admin') && !h.includes('/wp-login')).forEach((h) => seen.add(h.split('#')[0]));
 	}
 	let broken = 0;

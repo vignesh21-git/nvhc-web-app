@@ -24,6 +24,14 @@ for (const [vp, width, height] of [['desktop', 1280, 900], ['phone', 390, 844]])
 	ok(/^1 location/.test(await count()) && (await page.locator('.nvhc-active-filters li').count()) === 2, `${vp}: + WIC Office -> ${await count()}, 2 chips`);
 	await page.click('.nvhc-active-filters li:has-text("WIC") a'); await page.waitForLoadState('networkidle');
 	ok(/^3 locations/.test(await count()), `${vp}: removing the WIC chip restores ${await count()}`);
+	await page.goto(BASE + '/locations/', { waitUntil: 'networkidle' });
+	ok((await page.locator('.nvhc-map .nvhc-pin').count()) === 6 && /6 of 7/.test(await page.textContent('.nvhc-map figcaption')), `${vp}: map shows 6 numbered pins (mobile program disclosed, not pinned)`);
+	await page.locator('.nvhc-pin[aria-label^="3:"]').focus();
+	ok(await page.locator('.nvhc-card--location.is-highlighted .nvhc-map-num:text("3")').count() === 1, `${vp}: focusing pin 3 highlights result card 3`);
+	await page.goto(BASE + '/locations/?type%5B%5D=wic-office', { waitUntil: 'networkidle' });
+	ok((await page.locator('.nvhc-pin').count()) === 1, `${vp}: map follows filters (WIC only -> 1 pin)`);
+	await page.click('.nvhc-pin'); await page.waitForLoadState('networkidle');
+	ok(/wic-cambridge/.test(page.url()) && (await page.locator('.nvhc-minimap').count()) === 1, `${vp}: pin opens the location page, which shows its own mini map`);
 	await page.goto(BASE + '/locations/?where=89801', { waitUntil: 'networkidle' });
 	await page.click('.nvhc-card--location h3 a'); await page.waitForLoadState('networkidle');
 	ok(/elko/.test(page.url()) && (await page.locator('.nvhc-card--provider').count()) === 4, `${vp}: ZIP 89801 -> Elko page lists 4 providers automatically`);

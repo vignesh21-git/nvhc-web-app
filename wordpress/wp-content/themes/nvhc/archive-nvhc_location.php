@@ -1,6 +1,7 @@
 <?php
 /**
- * Location finder (/locations/). List-first: city/ZIP text match, type, service, day. No map API (R-4).
+ * Location finder (/locations/). List-first: city/ZIP text match, type, service, day. The results map is
+ * inline SVG (inc/map.php): no map API, tiles or keys (R-4).
  *
  * @package nvhc
  */

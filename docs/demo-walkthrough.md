@@ -36,7 +36,7 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | 1 | Home page | Patient tasks first: four task tiles; Request an Appointment is the one filled tile; Donate is visible but secondary; demo notice banner | Understanding of needs [R 1, 7.2]; UX |
 | 2 | Press **Tab** once, then keep tabbing | "Skip to content" is the first stop; every control shows a thick brown focus ring | Accessibility [R 17] |
 | 3 | Open **Services ▾** with Enter, then press **Esc** | Menus open on click or Enter, not hover; Escape closes and returns focus | Accessibility |
-| 4 | **Find a Location** tile → type `Henderson` → Show results | List-first finder, results count announced, removable filter chip, shareable URL; no map API cost | Location finder [R 12]; architecture |
+| 4 | **Find a Location** tile → point at the map, then type `Henderson` → Show results | Numbered map pins match the result cards (hover or Tab to a pin to highlight its card), with a Las Vegas Valley inset; the map follows the filters. Results count announced, removable filter chip, shareable URL. The map is drawn in the page: **no map API, keys, tracking or recurring cost** | Location finder and mapping [R 12]; architecture |
 | 5 | Try `N. Las Vegas`, then `north las vegas`, then `zzz` | Both spellings match; the empty state suggests next steps and the main phone number | Search UX [R 13] |
 | 6 | Open **Elko Family Medical & Dental Center** | Verified address and source date; "Call for hours" instead of guessed hours; directions link; providers listed automatically | Data integrity; "enter once" relationships [R 11] |
 | 7 | Click a provider card | **"Demonstration data — fictional provider"** label (EN + ES); initials avatar, no fake photos; accepting new patients and telehealth | Provider profiles [R 11]; honesty |
@@ -77,7 +77,7 @@ Each step lists what to click, what to point out, and the evaluation criteria it
 | "Can patients book online?" | Not in the demo. Phone and MyChart only, pending NVHC's privacy review of any form (D-N2). The contact form is for general questions only and screens out health details. |
 | "Where do form messages go?" | Nowhere yet: the demo validates but doesn't send or store. Delivery (email or CRM), retention and spam protection are agreed with NVHC before launch. |
 | "Spanish?" | Shown working: every interface string (about 250) and the key pages are in Spanish, with the untranslated parts disclosed on screen [R 16]. Staff edit Spanish text in an "Español" box on each page, service, provider and location. It is an automated-quality translation for the demo; high-value content gets human review before launch. The production tool (for example a translation plugin or service) is still open (D-T2). |
-| "Maps / near me?" | List-first by design. A maps or geolocation service is an optional, separately costed item (D-T3). |
+| "Maps / near me?" | The map is shown working with no third-party service: pins come from each location's coordinates, which staff edit or bulk-import with the CSV. Exact routes use "Get directions". "Near me" geolocation or an interactive tile map (Google, Mapbox) is an optional, separately costed item (D-T3). |
 | "Hosting?" | Built portable. It runs on standard MySQL/MariaDB hosting; InMotion suitability is still to be confirmed (D-T10). |
 
 ## Do not
